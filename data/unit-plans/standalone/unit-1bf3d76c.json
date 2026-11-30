@@ -1,0 +1,413 @@
+{
+  "id": "unit-1bf3d76c",
+  "levelPlanId": "standalone",
+  "yearLevel": {
+    "value": 10,
+    "aiNotes": ""
+  },
+  "subject": {
+    "value": "9-10 Digital and Design Technologies",
+    "aiNotes": ""
+  },
+  "unitNumber": {
+    "value": "",
+    "aiNotes": ""
+  },
+  "unitTitle": {
+    "value": "Event guide",
+    "aiNotes": ""
+  },
+  "year": {
+    "value": "2027",
+    "aiNotes": ""
+  },
+  "status": {
+    "value": "Draft",
+    "aiNotes": ""
+  },
+  "startWeek": {
+    "value": "",
+    "aiNotes": ""
+  },
+  "finishWeek": {
+    "value": "",
+    "aiNotes": ""
+  },
+  "duration": {
+    "value": "3 weeks",
+    "aiNotes": ""
+  },
+  "unitDescription": {
+    "value": "Students share a brief for a digital event guide. Design Technologies students investigate visitor needs, develop criteria, and design the experience. Digital Technologies students define the problem and program the interactive schedule, then test it. Both groups evaluate their solution against the shared criteria.",
+    "aiNotes": ""
+  },
+  "cohortAndClassConsiderations": {
+    "value": "This band is one class for Digital Technologies and Design Technologies. Students share problems in digital contexts. Design Technologies students design solutions. Digital Technologies students program or develop solutions. The content-description matrix and assessments use both sets of criteria.",
+    "aiNotes": ""
+  },
+  "adjustments": [],
+  "assessments": [
+    {
+      "id": "uassess-7f887140",
+      "assessmentNumber": {
+        "value": 1,
+        "aiNotes": ""
+      },
+      "yearLevel": {
+        "value": 10,
+        "aiNotes": ""
+      },
+      "title": {
+        "value": "Event guide project",
+        "aiNotes": ""
+      },
+      "description": {
+        "value": "Design students submit a designed visitor experience. Digital Technologies students submit a programmed interactive schedule. Both are judged against the shared criteria.",
+        "aiNotes": ""
+      },
+      "technique": {
+        "value": "Project",
+        "aiNotes": ""
+      },
+      "mode": {
+        "value": "Multimodal",
+        "aiNotes": ""
+      },
+      "conditions": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "timing": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "achievementStandard": {
+        "value": "Digital Technologies\nBy the end of Year 10 students develop and modify innovative digital solutions, decompose real-world problems, and critically evaluate alternative solutions against stakeholder elicited user stories. Students acquire, interpret and model complex data with databases and represent documents as content, structure and presentation. They design and validate algorithms and implement them, including in an object-oriented programming language. Students explain how digital systems manage, control and secure access to data; and model cyber security threats and explore a vulnerability. They use advanced features of digital tools to create interactive content, and to plan, collaborate on and manage agile projects. Students apply privacy principles to manage digital footprints.\n\nDesign Technologies\nBy the end of Year 10 students explain how people consider factors that impact on design decisions and the technologies used to design and produce products, services and environments for sustainable living. They explain the contribution of innovation, enterprise skills and emerging technologies to global preferred futures. For one or more of the technologies contexts, students explain the features of technologies and their appropriateness for purpose, and create designed solutions based on an analysis of needs or opportunities. Students create, adapt and refine design ideas, processes and solutions and justify their decisions against developed design criteria that include sustainability. They communicate design ideas, processes and solutions to a range of audiences, including using digital tools. Students independently and collaboratively develop and apply production and project management plans, adjusting processes when necessary. They select and use technologies skilfully and safely to produce designed solutions.",
+        "aiNotes": ""
+      },
+      "moderation": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "contentDescriptions": [
+        {
+          "id": "ucd-d4eca926",
+          "strand": {
+            "value": "Knowledge and understanding",
+            "aiNotes": ""
+          },
+          "subStrand": {
+            "value": "Design Technologies — Technologies and society",
+            "aiNotes": ""
+          },
+          "text": {
+            "value": "analyse how people in design and technologies occupations consider ethical, security and sustainability factors to innovate and improve products, services and environments",
+            "aiNotes": ""
+          },
+          "code": {
+            "value": "AC9TDE10K01",
+            "aiNotes": ""
+          }
+        },
+        {
+          "id": "ucd-b348f16d",
+          "strand": {
+            "value": "Processes and production skills",
+            "aiNotes": ""
+          },
+          "subStrand": {
+            "value": "Digital Technologies — Producing and implementing",
+            "aiNotes": ""
+          },
+          "text": {
+            "value": "implement, modify and debug modular programs, applying selected algorithms and data structures, including in an object-oriented programming language",
+            "aiNotes": ""
+          },
+          "code": {
+            "value": "AC9TDI10P09",
+            "aiNotes": ""
+          }
+        }
+      ]
+    }
+  ],
+  "generalCapabilities": [
+    {
+      "id": "ucap-92aa6a61",
+      "name": {
+        "value": "Critical and creative thinking",
+        "aiNotes": ""
+      },
+      "subElements": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "evidenceNotes": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "subElementChecks": {
+        "cct-inquiring-develop-questions": false,
+        "cct-inquiring-identify-process-evaluate": false,
+        "cct-generating-create-possibilities": false,
+        "cct-generating-consider-alternatives": false,
+        "cct-generating-put-ideas-into-action": false,
+        "cct-analysing-interpret-concepts": false,
+        "cct-analysing-draw-conclusions": false,
+        "cct-analysing-evaluate-actions": false,
+        "cct-reflecting-metacognition": false,
+        "cct-reflecting-transfer-knowledge": false
+      }
+    },
+    {
+      "id": "ucap-3f43491b",
+      "name": {
+        "value": "Digital literacy",
+        "aiNotes": ""
+      },
+      "subElements": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "evidenceNotes": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "subElementChecks": {
+        "dl-safety-manage-online": false,
+        "dl-safety-privacy-identity": false,
+        "dl-safety-wellbeing": false,
+        "dl-investigating-locate": false,
+        "dl-investigating-acquire": false,
+        "dl-investigating-interpret": false,
+        "dl-creating-plan": false,
+        "dl-creating-communicate-collaborate": false,
+        "dl-creating-ip": false,
+        "dl-managing-content": false,
+        "dl-managing-protect": false,
+        "dl-managing-operate": false
+      }
+    },
+    {
+      "id": "ucap-27164682",
+      "name": {
+        "value": "Ethical understanding",
+        "aiNotes": ""
+      },
+      "subElements": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "evidenceNotes": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "subElementChecks": {
+        "eu-concepts-explore": false,
+        "eu-concepts-values-rights": false,
+        "eu-concepts-influences": false,
+        "eu-responding-frameworks": false,
+        "eu-responding-issues": false,
+        "eu-responding-decisions": false
+      }
+    },
+    {
+      "id": "ucap-65b34178",
+      "name": {
+        "value": "Intercultural understanding",
+        "aiNotes": ""
+      },
+      "subElements": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "evidenceNotes": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "subElementChecks": {
+        "iu-reflecting-cultures-identities": false,
+        "iu-reflecting-perspectives": false,
+        "iu-reflecting-influence": false,
+        "iu-engaging-communicate": false,
+        "iu-engaging-perspectives": false,
+        "iu-engaging-empathy": false,
+        "iu-navigating-responses": false,
+        "iu-navigating-biases": false,
+        "iu-navigating-adapt": false
+      }
+    },
+    {
+      "id": "ucap-9a3d7348",
+      "name": {
+        "value": "Literacy",
+        "aiNotes": ""
+      },
+      "subElements": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "evidenceNotes": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "subElementChecks": {
+        "lit-listening": false,
+        "lit-interacting": false,
+        "lit-speaking": false,
+        "lit-understanding-texts": false,
+        "lit-phonological-awareness": false,
+        "lit-phonic-knowledge": false,
+        "lit-fluency": false,
+        "lit-creating-texts": false,
+        "lit-grammar": false,
+        "lit-punctuation": false,
+        "lit-spelling": false,
+        "lit-handwriting-keyboarding": false
+      }
+    },
+    {
+      "id": "ucap-7502a47f",
+      "name": {
+        "value": "Numeracy",
+        "aiNotes": ""
+      },
+      "subElements": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "evidenceNotes": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "subElementChecks": {
+        "num-place-value": false,
+        "num-counting": false,
+        "num-additive": false,
+        "num-multiplicative": false,
+        "num-fractions": false,
+        "num-proportional": false,
+        "num-patterns-algebra": false,
+        "num-money": false,
+        "num-units-measurement": false,
+        "num-geometric-properties": false,
+        "num-positioning": false,
+        "num-measuring-time": false,
+        "num-chance": false,
+        "num-data": false
+      }
+    },
+    {
+      "id": "ucap-9a8849ea",
+      "name": {
+        "value": "Personal and social capability",
+        "aiNotes": ""
+      },
+      "subElements": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "evidenceNotes": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "subElementChecks": {
+        "psc-personal-awareness": false,
+        "psc-emotional-awareness": false,
+        "psc-reflective-practice": false,
+        "psc-goal-setting": false,
+        "psc-emotional-regulation": false,
+        "psc-perseverance": false,
+        "psc-empathy": false,
+        "psc-relational-awareness": false,
+        "psc-community-awareness": false,
+        "psc-communication": false,
+        "psc-collaboration": false,
+        "psc-leadership": false,
+        "psc-decision-making": false,
+        "psc-conflict-resolution": false
+      }
+    }
+  ],
+  "teachingSequence": [
+    {
+      "id": "week-f36de927",
+      "week": {
+        "value": 1,
+        "aiNotes": ""
+      },
+      "keyTeachingExperiences": {
+        "value": "Shared brief, then split practical work. Design pathway produces sketches and criteria. Digital pathway produces a first algorithm and a small program.",
+        "aiNotes": ""
+      },
+      "adjustments": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "resources": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "theory": {
+        "value": "Teach how a shared design problem in a digital context is defined, and how success criteria apply to both a designed solution and a programmed solution.",
+        "aiNotes": ""
+      },
+      "prac": {
+        "value": "Design pathway: investigate visitor needs and sketch the event-guide experience. Digital pathway: define the schedule problem and program a first interactive list. Both groups check their work against the shared criteria.",
+        "aiNotes": ""
+      },
+      "assessment": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "outlineTheme": {
+        "value": "Students meet the event-guide brief. Design students start the visitor experience. Digital Technologies students start the programmed schedule.",
+        "aiNotes": ""
+      },
+      "lessons": [
+        {
+          "id": "lesson-event-guide-1",
+          "lessonNumber": 1,
+          "durationMinutes": 60,
+          "title": "Two pathways for the event guide",
+          "enhancePath": "skill-building",
+          "learningGoal": "Start a designed visitor experience and a programmed schedule for the same brief",
+          "orientate": {
+            "smartStart": "Name one thing a visitor needs from an event guide.",
+            "learningGoalDisplay": "I can start a designed solution and a programmed solution for the same brief."
+          },
+          "enhance": {
+            "activities": [
+              {
+                "id": "lact-event-guide-1",
+                "minutes": 20,
+                "timeLabel": "10-30",
+                "title": "Split practical",
+                "stage": "you-do",
+                "teacherDoes": "Model a sketch and a short program for the same event guide.",
+                "studentsDo": "Design pathway sketches the visitor experience. Digital pathway programs the first schedule list.",
+                "visibleInstructions": "Design students sketch the experience. Digital Technologies students code the schedule list.",
+                "questioning": "How does your product meet the shared criteria?",
+                "scaffolding": "Shared criteria checklist.",
+                "eLearning": "",
+                "transition": "Swap and check the other pathway.",
+                "workbookMaterials": "Criteria checklist",
+                "teacherAnswerKey": "A sketch and a working list both address visitor needs."
+              }
+            ]
+          },
+          "culminate": {
+            "smartFinish": "Write one sentence on what your pathway produced.",
+            "summarise": "Same brief, two products: a designed solution and a programmed solution.",
+            "nextSteps": "Next lesson both groups test their product against the shared criteria."
+          },
+          "resources": "Paper and laptops"
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "value": "",
+    "aiNotes": ""
+  }
+}

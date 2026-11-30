@@ -19,6 +19,7 @@ import {
 	type GenerationUsage
 } from '$lib/gemini-models';
 import { parseJsonLenient } from '$lib/server/repair-json';
+import { combinedPathwayNote } from '$lib/curriculum/combined-digital-design';
 import {
 	inferWorkbookKindFromText,
 	parseMarkdownTableToWorkbook,
@@ -820,9 +821,12 @@ function composeGeneratePrompt(args: {
 		? `This lesson MUST use enhancePath "${forcedPath}".`
 		: 'Choose enhancePath per lesson based on content (skill-building for prac/skill focus; knowledge-building for theory/concept focus). Mix paths across the week when appropriate.';
 
+	const pathwayNote = combinedPathwayNote(String(unit.subject.value));
+
 	const userPrompt = `${singleNote}
 ${pathNote}
 ${reviseNote}
+${pathwayNote}
 
 Each lesson object fields:
 - lessonNumber (number)

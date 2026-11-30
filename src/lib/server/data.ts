@@ -37,6 +37,7 @@ import {
 	unitCompatibleWithFaculty
 } from '$lib/curriculum-match';
 import { achievementStandardForUnit, ensureLevelPlanContentDescriptionsFromCatalogue } from '$lib/content-descriptions';
+import { COMBINED_DIGITAL_DESIGN_PLAN_TYPE } from '$lib/curriculum/combined-digital-design';
 import {
 	getCurriculumForPlanType,
 	resolveFacultyCurriculumPlanType
@@ -170,6 +171,13 @@ export async function createLevelPlanFromFacultyRow(
 		const curriculum = getCurriculumForPlanType(planType);
 		if (!String(plan.levelDescription.value || '').trim()) {
 			plan.levelDescription.value = curriculum.levelDescription;
+		}
+		if (
+			planType === COMBINED_DIGITAL_DESIGN_PLAN_TYPE &&
+			!String(plan.contextAndCohortConsiderations.value || '').trim()
+		) {
+			plan.contextAndCohortConsiderations.value =
+				'This band is one class for Digital Technologies and Design Technologies. Students share problems in digital contexts. Design Technologies students design solutions. Digital Technologies students program or develop solutions. The content-description matrix and assessments use both sets of criteria.';
 		}
 		ensureLevelPlanContentDescriptionsFromCatalogue(plan, planType);
 	}

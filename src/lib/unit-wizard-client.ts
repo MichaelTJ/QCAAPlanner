@@ -1,12 +1,14 @@
 import type { CurriculumPlanTypeId } from '$lib/curriculum/curriculum-catalogue';
+import { isCombinedDigitalDesignText } from '$lib/curriculum/combined-digital-design';
 
-export type WizardSubjectFamily = 'digital' | 'design' | 'engineering';
+export type WizardSubjectFamily = 'digital' | 'design' | 'digital-design' | 'engineering';
 export type WizardYearBand = '7-8' | '9-10' | '10';
 
 export function resolveWizardPlanType(
 	subjectFamily: WizardSubjectFamily,
 	yearBand: WizardYearBand
 ): CurriculumPlanTypeId | null {
+	if (subjectFamily === 'digital-design' && yearBand === '9-10') return '9-10-digital-and-design';
 	if (subjectFamily === 'engineering' && yearBand === '10') return '10-engineering';
 	if (subjectFamily === 'digital' && yearBand === '7-8') return '7-8-digital-technologies';
 	if (subjectFamily === 'digital' && yearBand === '9-10') return '9-10-digital-technologies';
@@ -22,6 +24,8 @@ export function subjectLabelForPlanType(planType: CurriculumPlanTypeId): string 
 		case '7-8-digital-technologies':
 		case '9-10-digital-technologies':
 			return 'Digital Technologies';
+		case '9-10-digital-and-design':
+			return 'Digital and Design Technologies';
 		case '7-8-design':
 		case '9-10-design':
 			return 'Design and Technologies';
@@ -42,7 +46,8 @@ export function inferWizardSubjectAndBand(text: string): {
 } {
 	const value = text.toLowerCase().replace(/–/g, '-');
 	let subjectFamily: WizardSubjectFamily | '' = '';
-	if (value.includes('engineering')) subjectFamily = 'engineering';
+	if (isCombinedDigitalDesignText(value)) subjectFamily = 'digital-design';
+	else if (value.includes('engineering')) subjectFamily = 'engineering';
 	else if (value.includes('digital')) subjectFamily = 'digital';
 	else if (
 		value.includes('design') ||

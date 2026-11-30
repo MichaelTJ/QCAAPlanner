@@ -6,6 +6,7 @@ import {
 } from '$lib/server/generation-examples';
 import type { DescriptionRefineRequest } from '$lib/types';
 import type { GenerationUsage } from '$lib/gemini-models';
+import { pathwayNoteForPlanType } from '$lib/curriculum/combined-digital-design';
 
 function usageFromResult(result: Awaited<ReturnType<typeof generateContentWithCascade>>): GenerationUsage {
 	return {
@@ -43,6 +44,7 @@ Current ${targetLabel}:
 ${request.currentValue || '(Empty — draft a new description aligned to the selected descriptors.)'}
 
 Refine the description so it clearly reflects the selected content descriptors while preserving the core idea of the unit${request.target === 'assessment' ? ' and assessment' : ''}. Write only the refined description text — no headings or labels.
+${pathwayNoteForPlanType(request.planType)}
 ${examplesText ? `\n${examplesText}` : ''}`;
 
 	const result = await generateContentWithCascade({

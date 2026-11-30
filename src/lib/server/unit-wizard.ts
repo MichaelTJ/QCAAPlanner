@@ -10,6 +10,7 @@ import {
 } from '$lib/curriculum/curriculum-catalogue';
 import type { AssessmentMode, AssessmentTechnique } from '$lib/types';
 import type { GenerationUsage } from '$lib/gemini-models';
+import { pathwayNoteForPlanType } from '$lib/curriculum/combined-digital-design';
 
 export type UnitWizardStage = 'draft-unit' | 'suggest-descriptors' | 'suggest-assessments';
 
@@ -109,7 +110,8 @@ Rules:
 			? ` and fit a ${request.durationWeeks}-week unit`
 			: ''
 	}
-- Do not invent content descriptor codes`;
+- Do not invent content descriptor codes
+${pathwayNoteForPlanType(request.planType)}`;
 
 	const result = await generateContentWithCascade({
 		contents: userPrompt,
@@ -158,7 +160,8 @@ Return JSON only:
 Rules:
 - Prefer 4–10 descriptors that clearly match the unit
 - Be selective — do not select everything
-- Codes must appear exactly as listed above`;
+- Codes must appear exactly as listed above
+${pathwayNoteForPlanType(request.planType)}`;
 
 	const result = await generateContentWithCascade({
 		contents: userPrompt,
@@ -219,7 +222,8 @@ Rules:
 - technique and mode must be from the allowed lists exactly
 - contentCodes must be a subset of the selected descriptor codes
 - Cover the selected descriptors across assessments without unnecessary duplication
-- Descriptions: 2–4 sentences each`;
+- Descriptions: 2–4 sentences each
+${pathwayNoteForPlanType(request.planType)}`;
 
 	const result = await generateContentWithCascade({
 		contents: userPrompt,

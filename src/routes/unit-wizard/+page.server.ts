@@ -24,6 +24,8 @@ function planTypeToSubjectBand(planType: string): {
 			return { subjectFamily: 'design', yearBand: '7-8' };
 		case '9-10-digital-technologies':
 			return { subjectFamily: 'digital', yearBand: '9-10' };
+		case '9-10-digital-and-design':
+			return { subjectFamily: 'digital-design', yearBand: '9-10' };
 		case '9-10-design':
 			return { subjectFamily: 'design', yearBand: '9-10' };
 		case '10-engineering':

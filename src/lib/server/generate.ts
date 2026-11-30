@@ -11,6 +11,7 @@ import {
 } from '$lib/server/generation-examples';
 import type { ChunkGenerateRequest, ChunkTeachingWeekContext, GenerateRequest, LevelPlan, UnitPlan } from '$lib/types';
 import type { GenerationUsage } from '$lib/gemini-models';
+import { combinedPathwayNote } from '$lib/curriculum/combined-digital-design';
 
 function summarizeLevelPlan(plan: LevelPlan) {
 	return {
@@ -79,6 +80,7 @@ function summarizeUnitPlanForChunk(
 }
 
 function summarizeUnitPlan(unit: UnitPlan) {
+	const pathwayNote = combinedPathwayNote(String(unit.subject.value));
 	return {
 		unitTitle: unit.unitTitle.value,
 		unitNumber: unit.unitNumber.value,
@@ -100,7 +102,8 @@ function summarizeUnitPlan(unit: UnitPlan) {
 			outlineTheme: w.outlineTheme?.value,
 			theory: w.theory.value,
 			prac: w.prac.value
-		}))
+		})),
+		...(pathwayNote ? { pathwayNote } : {})
 	};
 }
 
@@ -409,6 +412,7 @@ export async function generateChunkContent(request: ChunkGenerateRequest) {
 	const targetUnitTitle = String(request.unitSnapshot?.unitTitle ?? unit.unitTitle.value);
 
 	const densityGuide = `Density requirement: classes run about 3 lessons per week. Content must be substantial enough to fill that teaching time — not one-line themes or thin bullet stubs. Match the length/tone of sampleTeachingWeek in the reference examples when present.`;
+	const pathwayNote = combinedPathwayNote(String(unit.subject.value));
 
 	const modeInstructions =
 		request.mode === 'outline'
@@ -421,7 +425,8 @@ ${
 		? 'Existing outlineTheme values are in chunkOutline — improve them using the user instructions; do not shrink them or ignore the feedback.'
 		: ''
 }
-Do NOT use topics from other units in the band.`
+Do NOT use topics from other units in the band.
+${pathwayNote}`
 			: `Generate detailed weekly content for "${targetUnitTitle}" only — weeks ${request.startWeek}–${request.endWeek} (${weekCount} weeks). Return exactly ${weekCount} objects in order. Object at index 0 is week ${request.startWeek}, index 1 is week ${request.startWeek + 1}, and so on.
 
 For each week N, the detailed content MUST implement the outlineTheme for week N from chunkOutline / teachingOutline in the context — do not use the previous or next week's theme.
@@ -437,7 +442,8 @@ ${
 		? `Previous weeks in this unit already have detailed content in previousWeeksDetail. Continue the progression from those weeks. Do NOT repeat topics, activities, experiences, or assessment tasks already covered — week ${request.startWeek} must be clearly new content building on what came before.`
 		: ''
 }
-Do NOT use topics from other units in the band. For each week return: week number, keyTeachingExperiences, theory, prac, assessment, resources.`;
+Do NOT use topics from other units in the band. For each week return: week number, keyTeachingExperiences, theory, prac, assessment, resources.
+${pathwayNote}`;
 
 	const result = await generateContentWithCascade({
 		contents: `${modeInstructions}

@@ -1,8 +1,11 @@
+import { isCombinedDigitalDesignText } from '$lib/curriculum/combined-digital-design';
+
 export type CurriculumPlanTypeId =
 	| '7-8-digital-technologies'
 	| '7-8-design'
 	| '9-10-design'
 	| '9-10-digital-technologies'
+	| '9-10-digital-and-design'
 	| '10-engineering';
 
 export interface CurriculumContentDescriptor {
@@ -12,6 +15,8 @@ export interface CurriculumContentDescriptor {
 	subStrand: string;
 	text: string;
 	code: string;
+	/** Learning area label used when one catalogue holds more than one subject. */
+	sourceSubject?: string;
 }
 
 export interface CurriculumPlanType {
@@ -567,6 +572,36 @@ const ENGINEERING_DESCRIPTOR_CODES = [
 	'AC9TDI10P12'
 ] as const;
 
+function labelDescriptorsForSubject(
+	sourceSubject: string,
+	descriptors: CurriculumContentDescriptor[]
+): CurriculumContentDescriptor[] {
+	return descriptors.map((descriptor) => ({
+		...descriptor,
+		sourceSubject,
+		strand: descriptor.strand ? `${sourceSubject} — ${descriptor.strand}` : sourceSubject
+	}));
+}
+
+const LEVEL_DESCRIPTION_9_10_DIGITAL_AND_DESIGN = `Students in Digital and Design Technologies share design problems set in digital contexts. The class is taught once. Design Technologies students design a solution: they investigate a need, develop criteria, generate and refine ideas, and produce and evaluate a designed solution. Digital Technologies students develop a solution: they define and decompose the problem, design and validate algorithms, and implement, test, and evaluate a programmed solution. Weekly practical work and assessment name both pathways so neither group only watches the other.
+
+Design Technologies
+${LEVEL_DESCRIPTION_9_10_DESIGN}
+
+Digital Technologies
+${LEVEL_DESCRIPTION_9_10_DIGITAL}`;
+
+const ACHIEVEMENT_STANDARD_9_10_DIGITAL_AND_DESIGN = `Digital Technologies
+${ACHIEVEMENT_STANDARD_9_10_DIGITAL}
+
+Design Technologies
+${ACHIEVEMENT_STANDARD_9_10_DESIGN}`;
+
+const CONTENT_DESCRIPTORS_9_10_DIGITAL_AND_DESIGN: CurriculumContentDescriptor[] = [
+	...labelDescriptorsForSubject('Design Technologies', CONTENT_DESCRIPTORS_9_10_DESIGN),
+	...labelDescriptorsForSubject('Digital Technologies', CONTENT_DESCRIPTORS_9_10_DT)
+];
+
 const CONTENT_DESCRIPTORS_10_ENGINEERING: CurriculumContentDescriptor[] = ENGINEERING_DESCRIPTOR_CODES.map(
 	(code) => {
 		const descriptor = [...CONTENT_DESCRIPTORS_9_10_DESIGN, ...CONTENT_DESCRIPTORS_9_10_DT].find(
@@ -608,6 +643,13 @@ export const CURRICULUM_PLAN_TYPES: Record<CurriculumPlanTypeId, CurriculumPlanT
 		achievementStandard: ACHIEVEMENT_STANDARD_9_10_DIGITAL,
 		contentDescriptors: CONTENT_DESCRIPTORS_9_10_DT
 	},
+	'9-10-digital-and-design': {
+		id: '9-10-digital-and-design',
+		label: '9-10 Digital and Design Technologies',
+		levelDescription: LEVEL_DESCRIPTION_9_10_DIGITAL_AND_DESIGN,
+		achievementStandard: ACHIEVEMENT_STANDARD_9_10_DIGITAL_AND_DESIGN,
+		contentDescriptors: CONTENT_DESCRIPTORS_9_10_DIGITAL_AND_DESIGN
+	},
 	'10-engineering': {
 		id: '10-engineering',
 		label: '10 Engineering',
@@ -619,6 +661,12 @@ export const CURRICULUM_PLAN_TYPES: Record<CurriculumPlanTypeId, CurriculumPlanT
 };
 
 export const CURRICULUM_PLAN_TYPE_LIST = Object.values(CURRICULUM_PLAN_TYPES);
+
+export function isCurriculumPlanTypeId(
+	value: string | null | undefined
+): value is CurriculumPlanTypeId {
+	return !!value && Object.prototype.hasOwnProperty.call(CURRICULUM_PLAN_TYPES, value);
+}
 
 export function getCurriculumForPlanType(planType: CurriculumPlanTypeId): CurriculumPlanType {
 	return CURRICULUM_PLAN_TYPES[planType];
@@ -648,6 +696,9 @@ export function inferCurriculumPlanType(
 	const is78 = band.includes('7') || band.includes('8') || band.includes('7-8');
 	const is910 = band.includes('9') || band.includes('10') || band.includes('9-10');
 
+	if (isCombinedDigitalDesignText(subject)) {
+		return is910 ? '9-10-digital-and-design' : null;
+	}
 	if (isEngineering && band.includes('10')) return '10-engineering';
 	if (isDigital && is78) return '7-8-digital-technologies';
 	if (isDesign && is78) return '7-8-design';
@@ -664,6 +715,10 @@ export function inferCurriculumPlanTypeFromTitle(bandSubjectTitle: string): Curr
 		title.includes('agriculture') ||
 		/\bagri\b/.test(title) ||
 		title.includes('industrial tech');
+	if (isCombinedDigitalDesignText(title)) {
+		const is910 = title.includes('9') || title.includes('10');
+		return is910 ? '9-10-digital-and-design' : null;
+	}
 	if (title.includes('engineering') && title.includes('10')) return '10-engineering';
 	if (title.includes('digital') && (title.includes('7-8') || title.includes('7') || title.includes('8'))) {
 		return '7-8-digital-technologies';
@@ -686,15 +741,7 @@ export function resolveFacultyCurriculumPlanType(
 	yearLevelBand: string,
 	curriculumPlanType?: string | null
 ): CurriculumPlanTypeId | null {
-	if (
-		curriculumPlanType === '7-8-digital-technologies' ||
-		curriculumPlanType === '9-10-digital-technologies' ||
-		curriculumPlanType === '7-8-design' ||
-		curriculumPlanType === '9-10-design' ||
-		curriculumPlanType === '10-engineering'
-	) {
-		return curriculumPlanType;
-	}
+	if (isCurriculumPlanTypeId(curriculumPlanType)) return curriculumPlanType;
 	return (
 		inferCurriculumPlanType(learningAreaSubject, yearLevelBand) ||
 		inferCurriculumPlanTypeFromTitle(`${learningAreaSubject} ${yearLevelBand}`)

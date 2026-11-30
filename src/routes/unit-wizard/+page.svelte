@@ -369,6 +369,13 @@
 		plan.yearLevel.value = yearLevel;
 		plan.duration.value = durationFromWeekCount(durationWeeks);
 		plan.status.value = 'Draft';
+		if (
+			planType === '9-10-digital-and-design' &&
+			!String(plan.cohortAndClassConsiderations.value).trim()
+		) {
+			plan.cohortAndClassConsiderations.value =
+				'Design Technologies students design a solution for the shared digital-context brief. Digital Technologies students program or develop a solution for the same brief. Practical lessons and the assessment give both groups their own product.';
+		}
 		plan.assessments = buildAssessmentsForPlan(yearLevel);
 	}
 
@@ -564,6 +571,7 @@
 				<select bind:value={subjectFamily} disabled={slotLocked && Boolean(prefill?.subjectFamily)}>
 					<option value="">Select…</option>
 					<option value="digital">Digital Technologies</option>
+					<option value="digital-design">Digital and Design Technologies</option>
 					<option value="design">Design and Technologies</option>
 					<option value="engineering">Engineering</option>
 				</select>
@@ -581,13 +589,19 @@
 		<label style="display:block;margin-top:0.75rem;max-width:12rem">
 			Duration (weeks)
 			<select bind:value={durationWeeks}>
-				{#each weekSelectOptions as weeks}
+				{#each weekSelectOptions as weeks (weeks)}
 					<option value={weeks}>{weeks} week{weeks === 1 ? '' : 's'}</option>
 				{/each}
 			</select>
 		</label>
 		{#if planType && curriculum}
 			<p class="meta" style="margin-top:0.75rem">Curriculum: {curriculum.label}</p>
+			{#if planType === '9-10-digital-and-design'}
+				<p class="meta">
+					Design students design a solution. Digital Technologies students program or develop a
+					solution. Choose descriptors from both subjects.
+				</p>
+			{/if}
 		{:else if subjectFamily && yearBand}
 			<p class="error">That subject and year band combination is not in the catalogue yet.</p>
 		{/if}
@@ -624,7 +638,7 @@
 				value={assessmentCount}
 				onchange={(e) => onAssessmentCountChange(Number(e.currentTarget.value))}
 			>
-				{#each ASSESSMENT_COUNT_OPTIONS as n}
+				{#each ASSESSMENT_COUNT_OPTIONS as n (n)}
 					<option value={n}>{n}</option>
 				{/each}
 			</select>
@@ -779,7 +793,7 @@
 						Level band plan
 						<select bind:value={destinationLevelPlanId}>
 							<option value="">Select…</option>
-							{#each compatibleLevelPlans as plan}
+							{#each compatibleLevelPlans as plan (plan.id)}
 								<option value={plan.id}>
 									{plan.title}
 									({plan.emptySlotCount} empty · {plan.unitCount} units)

@@ -2,6 +2,10 @@
 
 Line cap: 300
 
+## 2026-12 — Combined 9–10 is its own catalogue
+
+Digital and Design Technologies 9–10 is not an alias of Digital Technologies or of Design Technologies. The name contains both words, so matching it as whichever check runs first would drop one set of criteria. The catalogue, band plan, units, and instruments carry both, and classwork keeps a design pathway and a digital pathway.
+
 ## 2026-10 — Agent bridge for best-model weeks
 
 Generate/enrich weeks can run outside the Gemini API via `lessons:agent`, using the same prompts and normalisers as the batch. Used so Gemini 3.8 Flash subagents in Cursor can fill weeks when API keys are rate-limited. Batch still owns Flash-Lite enrich and resume state unless `enrich-import` marks the week done.

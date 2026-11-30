@@ -25,3 +25,9 @@ UI Generate uses Standard tier. Batch generate may use Flex on the last successf
 ## Exports
 
 Faculty ZIP and the export page include teacher Word, teacher PowerPoint, and student workbook when a unit has lessons. Those builders are deterministic and do not call Gemini. Learning guides are the only export-time Gemini path.
+
+## Combined 9–10 subject
+
+`9-10-digital-and-design` is its own catalogue: every Years 9–10 Design Technologies descriptor and every Years 9–10 Digital Technologies descriptor, labelled by learning area, plus both achievement standards. A name that contains both "digital" and "design" resolves to it before the single-subject checks. "Digital Technologies" and "Design Technologies" are unchanged.
+
+Units in that subject keep two pathways — Design students design a solution, Digital Technologies students program or develop one — in the level-plan cohort note, the unit cohort note, and the wizard, week, lesson, refine, and learning-guide prompts. The assessment catalogue for the subject includes both A–E sets. Its Word export uses the programmatic document so both criteria are written out. The Digital Technologies template stays for Digital Technologies only.

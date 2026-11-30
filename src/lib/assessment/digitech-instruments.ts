@@ -1,4 +1,5 @@
 import { getCurriculumForPlanType, type CurriculumContentDescriptor } from '$lib/curriculum/curriculum-catalogue';
+import { isCombinedDigitalDesignText } from '$lib/curriculum/combined-digital-design';
 import { planFieldsFromCatalogueDescriptor } from '$lib/content-descriptions';
 import {
 	createDefaultAuthenticationStrategies,
@@ -13,7 +14,12 @@ import { aiField, cloneAiField, type AssessmentCriteriaRow, type AssessmentItem,
 export type DigiTechBand = '7-8' | '9-10';
 
 /** Digital and Design instrument catalogues used for CD pickers + A–E rubrics. */
-export type InstrumentCatalogueKey = 'digital-7-8' | 'digital-9-10' | 'design-7-8' | 'design-9-10';
+export type InstrumentCatalogueKey =
+	| 'digital-7-8'
+	| 'digital-9-10'
+	| 'design-7-8'
+	| 'design-9-10'
+	| 'digital-design-9-10';
 
 export type AssessmentTemplateKind = 'assignment' | 'exam';
 
@@ -550,6 +556,7 @@ export function resolveDigiTechBand(
 	subject = ''
 ): DigiTechBand | null {
 	const subjectLower = subject.toLowerCase();
+	if (isCombinedDigitalDesignText(subject)) return null;
 	if (subjectLower && !subjectLower.includes('digital')) return null;
 	return yearBandFromLevel(yearLevel) || yearBandFromLevel(subject);
 }
@@ -558,7 +565,8 @@ export const INSTRUMENT_CATALOGUE_OPTIONS: { key: InstrumentCatalogueKey; label:
 	{ key: 'digital-7-8', label: '7–8 Digital Technologies' },
 	{ key: 'design-7-8', label: '7–8 Design Technologies' },
 	{ key: 'digital-9-10', label: '9–10 Digital Technologies' },
-	{ key: 'design-9-10', label: '9–10 Design Technologies' }
+	{ key: 'design-9-10', label: '9–10 Design Technologies' },
+	{ key: 'digital-design-9-10', label: '9–10 Digital and Design Technologies' }
 ];
 
 export function instrumentCatalogueLabel(key: InstrumentCatalogueKey): string {
@@ -575,6 +583,10 @@ export function resolveInstrumentCatalogueKey(
 	const band = yearBandFromLevel(yearLevel) || yearBandFromLevel(subject);
 	if (!band) return null;
 
+	if (isCombinedDigitalDesignText(subject)) {
+		return band === '9-10' ? 'digital-design-9-10' : null;
+	}
+
 	if (subjectLower.includes('digital')) {
 		return band === '7-8' ? 'digital-7-8' : 'digital-9-10';
 	}
@@ -584,6 +596,18 @@ export function resolveInstrumentCatalogueKey(
 		return null;
 	}
 	return null;
+}
+
+function labelCriteriaSubject(
+	subject: string,
+	rows: Omit<AssessmentCriteriaRow, 'enabled'>[]
+): Omit<AssessmentCriteriaRow, 'enabled'>[] {
+	const prefix = subject.startsWith('Digital') ? 'dt' : 'de';
+	return rows.map((row) => ({
+		...row,
+		id: `${prefix}-${row.id}`,
+		strand: `${subject} — ${row.strand}`
+	}));
 }
 
 export function getInstrumentCatalogue(key: InstrumentCatalogueKey): InstrumentCatalogue {
@@ -611,6 +635,15 @@ export function getInstrumentCatalogue(key: InstrumentCatalogueKey): InstrumentC
 				key,
 				contentDescriptors: getCurriculumForPlanType('9-10-design').contentDescriptors,
 				criteriaRows: RUBRIC_DESIGN_9_10
+			};
+		case 'digital-design-9-10':
+			return {
+				key,
+				contentDescriptors: getCurriculumForPlanType('9-10-digital-and-design').contentDescriptors,
+				criteriaRows: [
+					...labelCriteriaSubject('Design Technologies', RUBRIC_DESIGN_9_10),
+					...labelCriteriaSubject('Digital Technologies', RUBRIC_9_10)
+				]
 			};
 	}
 }

@@ -1,5 +1,6 @@
 import type { LearningGuideData } from '$lib/learning-guide-data';
 import type { UnitPlan } from '$lib/types';
+import { combinedPathwayNote } from '$lib/curriculum/combined-digital-design';
 
 /** Example format from the approved learning guide template. */
 export const LEARNING_GUIDE_VOCABULARY_EXAMPLE = `OneDrive/Teams: Cloud Storage, OneDrive, Permissions, Channel,
@@ -127,12 +128,14 @@ export function buildLearningGuideVocabularyContext(
 	unit: UnitPlan,
 	guide: LearningGuideData
 ): Record<string, unknown> {
+	const pathwayNote = combinedPathwayNote(String(unit.subject.value));
 	return {
 		unitTitle: unit.unitTitle.value,
 		subject: unit.subject.value,
 		yearLevel: unit.yearLevel.value,
 		term: guide.term,
 		unitDescription: unit.unitDescription.value,
+		...(pathwayNote ? { pathwayNote } : {}),
 		assessments: unit.assessments.map((assessment) => ({
 			title: assessment.title.value,
 			description: assessment.description.value,
@@ -168,6 +171,8 @@ The vocabulary must use this exact format:
 - Do not include headings, labels, bullet points, or markdown
 - Do not wrap the response in code fences
 
+If the context includes pathwayNote, the vocabulary must include terms for both the design pathway and the digital pathway.
+
 Example format (topics will differ for each unit):
 ${LEARNING_GUIDE_VOCABULARY_EXAMPLE}
 
@@ -202,6 +207,7 @@ VOCABULARY rules:
 - 3–6 topic lines covering the main concepts, tools, and skills in the unit
 - Terms should be student-friendly and drawn from the unit content below
 - Use Australian English
+- If the context includes pathwayNote, include terms for both the design pathway and the digital pathway
 
 WEEK SUMMARY rules (critical — the page overflows if these are too long):
 - Include one entry in "weeks" for every teaching week in teachingWeeks (match the week number)
@@ -209,6 +215,7 @@ WEEK SUMMARY rules (critical — the page overflows if these are too long):
 - bullets: exactly ${limits.maxBullets} bullets per week
 - each bullet: max ${limits.maxBulletWords} words — one concise learning objective
 - Distil the week's theory and practical focus; do not copy long sentences from the source
+- If the context includes pathwayNote, the week's objectives must name both pathways when that week teaches both
 - Do not add Teams or resource notes — those are appended automatically after generation
 - Use Australian English
 

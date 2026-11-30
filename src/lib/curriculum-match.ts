@@ -1,7 +1,11 @@
 import { normalizeYearBand } from '$lib/defaults';
-import type { CurriculumPlanTypeId } from '$lib/curriculum/curriculum-catalogue';
+import {
+	isCurriculumPlanTypeId,
+	type CurriculumPlanTypeId
+} from '$lib/curriculum/curriculum-catalogue';
+import { isCombinedDigitalDesignText } from '$lib/curriculum/combined-digital-design';
 
-export type CurriculumSubjectFamily = 'design' | 'digital' | 'engineering' | 'other';
+export type CurriculumSubjectFamily = 'design' | 'digital' | 'digital-design' | 'engineering' | 'other';
 
 export interface CurriculumMatchKey {
 	subjectFamily: CurriculumSubjectFamily;
@@ -32,6 +36,7 @@ function isDesignSubjectAlias(value: string): boolean {
 
 export function parseSubjectFamily(text: string): CurriculumSubjectFamily {
 	const value = normalizeText(text);
+	if (isCombinedDigitalDesignText(value)) return 'digital-design';
 	if (value.includes('engineering')) return 'engineering';
 	if (value.includes('digital')) return 'digital';
 	if (isDesignSubjectAlias(value)) return 'design';
@@ -46,6 +51,8 @@ export function curriculumMatchFromPlanType(
 			return toLabel({ subjectFamily: 'digital', yearBand: '7-8' });
 		case '9-10-digital-technologies':
 			return toLabel({ subjectFamily: 'digital', yearBand: '9-10' });
+		case '9-10-digital-and-design':
+			return toLabel({ subjectFamily: 'digital-design', yearBand: '9-10' });
 		case '7-8-design':
 			return toLabel({ subjectFamily: 'design', yearBand: '7-8' });
 		case '9-10-design':
@@ -81,13 +88,7 @@ export function curriculumMatchFromFaculty(
 	yearLevelBand: string,
 	curriculumPlanType?: CurriculumPlanTypeId | string | null
 ): CurriculumMatchLabel {
-	if (
-		curriculumPlanType === '7-8-digital-technologies' ||
-		curriculumPlanType === '9-10-digital-technologies' ||
-		curriculumPlanType === '7-8-design' ||
-		curriculumPlanType === '9-10-design' ||
-		curriculumPlanType === '10-engineering'
-	) {
+	if (isCurriculumPlanTypeId(curriculumPlanType)) {
 		return curriculumMatchFromPlanType(curriculumPlanType);
 	}
 	const yearBand = normalizeYearBand(yearLevelBand) || parseYearBandFromText(yearLevelBand);
@@ -114,6 +115,8 @@ function subjectFamilyLabel(family: CurriculumSubjectFamily): string {
 			return 'Design Technologies';
 		case 'digital':
 			return 'Digital Technologies';
+		case 'digital-design':
+			return 'Digital and Design Technologies';
 		case 'engineering':
 			return 'Engineering';
 		default:

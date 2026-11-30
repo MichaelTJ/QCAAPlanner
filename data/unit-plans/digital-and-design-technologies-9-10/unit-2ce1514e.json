@@ -1,0 +1,920 @@
+{
+  "id": "unit-2ce1514e",
+  "levelPlanId": "digital-and-design-technologies-9-10",
+  "yearLevel": {
+    "value": 10,
+    "aiNotes": ""
+  },
+  "subject": {
+    "value": "Digital and Design Technologies",
+    "aiNotes": ""
+  },
+  "unitNumber": {
+    "value": 1,
+    "aiNotes": ""
+  },
+  "unitTitle": {
+    "value": "Structural Engineering: Bridge Design and Digital Simulation",
+    "aiNotes": ""
+  },
+  "year": {
+    "value": "2027",
+    "aiNotes": ""
+  },
+  "status": {
+    "value": "Draft",
+    "aiNotes": ""
+  },
+  "startWeek": {
+    "value": "",
+    "aiNotes": ""
+  },
+  "finishWeek": {
+    "value": "",
+    "aiNotes": ""
+  },
+  "duration": {
+    "value": "10 weeks",
+    "aiNotes": ""
+  },
+  "unitDescription": {
+    "value": "In this 10-week unit, students explore structural engineering principles and computational modelling through the shared context of bridge design and simulation. Students investigate how forces, material properties, tension, and compression interact within engineered systems, evaluating how engineered solutions transition from theoretical concepts and digital simulations to physical structures. Working within a shared problem context, students examine authentic engineering challenges to understand how technical, environmental, and economic factors influence safe, sustainable structural designs.\n\nThroughout the unit, students engage in practical tasks aligned with their specific pathway while collaborating on shared design requirements. Design Technologies students apply design thinking to investigate structural needs, produce 2D and 3D graphical representations, construct physical bridge prototypes, and test structural performance under load against criteria for strength and efficiency. Simultaneously, Digital Technologies students apply computational thinking to define simulation parameters, design and validate algorithms, and implement a digital bridge simulation or data-visualisation tool that models force distribution and tests structural integrity. The unit culminates in students evaluating their physical or programmed solutions against technical specifications and project constraints to propose optimized engineering solutions.",
+    "aiNotes": ""
+  },
+  "cohortAndClassConsiderations": {
+    "value": "This unit operates within a combined Year 10 cohort undertaking dual Australian Curriculum pathways—Design Technologies and Digital Technologies—in a unified learning environment. Students share a common, authentic problem context focused on structural engineering and bridge design, enabling interdisciplinary collaboration. Teaching strategies and practical learning experiences are explicitly differentiated to align with discipline-specific achievement standards: Design Technologies students investigate structural force dynamics and material properties to generate graphical representations and evaluate physical bridge prototypes, whereas Digital Technologies students apply computational thinking to design algorithms, model data, and implement interactive digital simulations. Assessment tools and curriculum planning matrices systematically incorporate criteria from both subject strands to ensure equitable engagement, rigorous evaluation, and clear achievement progression for students across both pathways.",
+    "aiNotes": "",
+    "lastGenerated": "2026-11-30T23:34:50.607Z"
+  },
+  "adjustments": [],
+  "assessments": [
+    {
+      "id": "uassess-6bcea5e6",
+      "assessmentNumber": {
+        "value": 1,
+        "aiNotes": ""
+      },
+      "yearLevel": {
+        "value": 10,
+        "aiNotes": ""
+      },
+      "title": {
+        "value": "Assessment 1",
+        "aiNotes": ""
+      },
+      "description": {
+        "value": "In this assessment, students complete an examination that assesses their understanding of the engineering concepts underpinning bridge design. Students also explain the factors engineers must consider when designing bridges, including safety, sustainability, materials selection, and intended use. This assessment focuses on students’ ability to analyse engineering principles and apply theoretical knowledge to real-world design contexts. Students must also know the difference between theory-based engineering and practical-based.",
+        "aiNotes": ""
+      },
+      "technique": {
+        "value": "Project",
+        "aiNotes": ""
+      },
+      "mode": {
+        "value": "Multimodal",
+        "aiNotes": ""
+      },
+      "conditions": {
+        "value": "• 60 minutes (plus 5 minutes reading/planning time)\n• Supervised individual conditions\n• Closed book\n• Short-response and extended-analytical items (total word count up to 600 words)\n• Permitted equipment: standard writing instruments, non-programmable scientific calculator, ruler, and drawing materials for structural diagrams",
+        "aiNotes": "",
+        "lastGenerated": "2026-11-30T23:35:25.993Z"
+      },
+      "timing": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "achievementStandard": {
+        "value": "Digital Technologies\nBy the end of Year 10 students develop and modify innovative digital solutions, decompose real-world problems, and critically evaluate alternative solutions against stakeholder elicited user stories. Students acquire, interpret and model complex data with databases and represent documents as content, structure and presentation. They design and validate algorithms and implement them, including in an object-oriented programming language. Students explain how digital systems manage, control and secure access to data; and model cyber security threats and explore a vulnerability. They use advanced features of digital tools to create interactive content, and to plan, collaborate on and manage agile projects. Students apply privacy principles to manage digital footprints.\n\nDesign Technologies\nBy the end of Year 10 students explain how people consider factors that impact on design decisions and the technologies used to design and produce products, services and environments for sustainable living. They explain the contribution of innovation, enterprise skills and emerging technologies to global preferred futures. For one or more of the technologies contexts, students explain the features of technologies and their appropriateness for purpose, and create designed solutions based on an analysis of needs or opportunities. Students create, adapt and refine design ideas, processes and solutions and justify their decisions against developed design criteria that include sustainability. They communicate design ideas, processes and solutions to a range of audiences, including using digital tools. Students independently and collaboratively develop and apply production and project management plans, adjusting processes when necessary. They select and use technologies skilfully and safely to produce designed solutions.",
+        "aiNotes": ""
+      },
+      "moderation": {
+        "value": "Internal quality assurance and moderation processes ensure consistent, reliable teacher judgements against the Year 9–10 Australian Curriculum achievement standards for both Design Technologies and Digital Technologies criteria:\n\n* **Standardisation:** Prior to assessment, faculty members collaboratively review the Guide to Making Judgements (GTMJ), establishing shared standards for performance indicators across both technical pathways (physical structural design vs. programmatic algorithm validation and digital force simulation).\n* **Monitoring (Week 5):** Teachers conduct a mid-unit progress check of draft work—including Design pathway graphical representations/structural planning and Digital pathway flowcharts/pseudocode—to ensure consistency of formative feedback and equitable task scaffolding across both options.\n* **Cross-marking & Moderation Conferencing (Week 9):** Teachers cross-mark a representative sample of student responses across A–E achievement bands, focusing specifically on critical grade boundaries (A/B and C/D). Shared work samples are reviewed to validate marking consistency for theoretical engineering analysis and practical/programmed solution execution.",
+        "aiNotes": "",
+        "lastGenerated": "2026-11-30T23:35:48.356Z"
+      },
+      "contentDescriptions": [
+        {
+          "id": "ucd-3884f085",
+          "strand": {
+            "value": "Knowledge and understanding",
+            "aiNotes": ""
+          },
+          "subStrand": {
+            "value": "Design Technologies — Technologies and society",
+            "aiNotes": ""
+          },
+          "text": {
+            "value": "analyse how people in design and technologies occupations consider ethical, security and sustainability factors to innovate and improve products, services and environments",
+            "aiNotes": ""
+          },
+          "code": {
+            "value": "AC9TDE10K01",
+            "aiNotes": ""
+          }
+        },
+        {
+          "id": "ucd-cafab4e7",
+          "strand": {
+            "value": "Knowledge and understanding",
+            "aiNotes": ""
+          },
+          "subStrand": {
+            "value": "Design Technologies — Technologies and society",
+            "aiNotes": ""
+          },
+          "text": {
+            "value": "analyse the impact of innovation, enterprise and emerging technologies on designed solutions for global preferred futures",
+            "aiNotes": ""
+          },
+          "code": {
+            "value": "AC9TDE10K02",
+            "aiNotes": ""
+          }
+        },
+        {
+          "id": "ucd-06f29f93",
+          "strand": {
+            "value": "Knowledge and understanding",
+            "aiNotes": ""
+          },
+          "subStrand": {
+            "value": "Design Technologies — Technologies context: Engineering principles and systems",
+            "aiNotes": ""
+          },
+          "text": {
+            "value": "analyse and make judgements on how the characteristics and properties of materials are combined with force, motion and energy to control engineered systems",
+            "aiNotes": ""
+          },
+          "code": {
+            "value": "AC9TDE10K03",
+            "aiNotes": ""
+          }
+        },
+        {
+          "id": "ucd-842b09f4",
+          "strand": {
+            "value": "Knowledge and understanding",
+            "aiNotes": ""
+          },
+          "subStrand": {
+            "value": "Design Technologies — Technologies context: Materials and technologies specialisations",
+            "aiNotes": ""
+          },
+          "text": {
+            "value": "analyse and make judgements on how characteristics and properties of materials, systems, components, tools and equipment can be combined to create designed solutions",
+            "aiNotes": ""
+          },
+          "code": {
+            "value": "AC9TDE10K06",
+            "aiNotes": ""
+          }
+        },
+        {
+          "id": "ucd-bbc14402",
+          "strand": {
+            "value": "Processes and production skills",
+            "aiNotes": ""
+          },
+          "subStrand": {
+            "value": "Design Technologies — Investigating and defining",
+            "aiNotes": ""
+          },
+          "text": {
+            "value": "analyse needs or opportunities for designing; develop design briefs; and investigate, analyse and select materials, systems, components, tools and equipment to create designed solutions",
+            "aiNotes": ""
+          },
+          "code": {
+            "value": "AC9TDE10P01",
+            "aiNotes": ""
+          }
+        },
+        {
+          "id": "ucd-093acdda",
+          "strand": {
+            "value": "Processes and production skills",
+            "aiNotes": ""
+          },
+          "subStrand": {
+            "value": "Design Technologies — Generating and designing",
+            "aiNotes": ""
+          },
+          "text": {
+            "value": "apply innovation and enterprise skills to generate, test, iterate and communicate design ideas, processes and solutions, including using digital tools",
+            "aiNotes": ""
+          },
+          "code": {
+            "value": "AC9TDE10P02",
+            "aiNotes": ""
+          }
+        },
+        {
+          "id": "ucd-f2b01be6",
+          "strand": {
+            "value": "Processes and production skills",
+            "aiNotes": ""
+          },
+          "subStrand": {
+            "value": "Design Technologies — Producing and implementing",
+            "aiNotes": ""
+          },
+          "text": {
+            "value": "select, justify, test and use suitable technologies, skills and processes, and apply safety procedures to safely make designed solutions",
+            "aiNotes": ""
+          },
+          "code": {
+            "value": "AC9TDE10P03",
+            "aiNotes": ""
+          }
+        },
+        {
+          "id": "ucd-a7d2d124",
+          "strand": {
+            "value": "Processes and production skills",
+            "aiNotes": ""
+          },
+          "subStrand": {
+            "value": "Design Technologies — Evaluating",
+            "aiNotes": ""
+          },
+          "text": {
+            "value": "develop design criteria independently including sustainability to evaluate design ideas, processes and solutions",
+            "aiNotes": ""
+          },
+          "code": {
+            "value": "AC9TDE10P04",
+            "aiNotes": ""
+          }
+        },
+        {
+          "id": "ucd-7146156e",
+          "strand": {
+            "value": "Processes and production skills",
+            "aiNotes": ""
+          },
+          "subStrand": {
+            "value": "Design Technologies — Collaborating and managing",
+            "aiNotes": ""
+          },
+          "text": {
+            "value": "develop project plans for intended purposes and audiences to individually and collaboratively manage projects, taking into consideration time, cost, risk, processes and production of designed solutions",
+            "aiNotes": ""
+          },
+          "code": {
+            "value": "AC9TDE10P05",
+            "aiNotes": ""
+          }
+        },
+        {
+          "id": "ucd-25ad90d0",
+          "strand": {
+            "value": "Processes and production skills",
+            "aiNotes": ""
+          },
+          "subStrand": {
+            "value": "Digital Technologies — Generating and designing",
+            "aiNotes": ""
+          },
+          "text": {
+            "value": "validate algorithms and programs by comparing their output against a range of test cases",
+            "aiNotes": ""
+          },
+          "code": {
+            "value": "AC9TDI10P06",
+            "aiNotes": ""
+          }
+        },
+        {
+          "id": "ucd-3c321e13",
+          "strand": {
+            "value": "Processes and production skills",
+            "aiNotes": ""
+          },
+          "subStrand": {
+            "value": "Digital Technologies — Evaluating",
+            "aiNotes": ""
+          },
+          "text": {
+            "value": "evaluate existing and student solutions against the design criteria, user stories, possible future impact and opportunities for enterprise",
+            "aiNotes": ""
+          },
+          "code": {
+            "value": "AC9TDI10P10",
+            "aiNotes": ""
+          }
+        },
+        {
+          "id": "ucd-23d94fe8",
+          "strand": {
+            "value": "Processes and production skills",
+            "aiNotes": ""
+          },
+          "subStrand": {
+            "value": "Digital Technologies — Collaborating and managing",
+            "aiNotes": ""
+          },
+          "text": {
+            "value": "select and use emerging digital tools and advanced features to create and communicate interactive content for a diverse audience",
+            "aiNotes": ""
+          },
+          "code": {
+            "value": "AC9TDI10P11",
+            "aiNotes": ""
+          }
+        },
+        {
+          "id": "ucd-cd585e81",
+          "strand": {
+            "value": "Processes and production skills",
+            "aiNotes": ""
+          },
+          "subStrand": {
+            "value": "Digital Technologies — Collaborating and managing",
+            "aiNotes": ""
+          },
+          "text": {
+            "value": "use simple project management tools to plan and manage individual and collaborative agile projects, accounting for risks and responsibilities",
+            "aiNotes": ""
+          },
+          "code": {
+            "value": "AC9TDI10P12",
+            "aiNotes": ""
+          }
+        }
+      ]
+    }
+  ],
+  "generalCapabilities": [
+    {
+      "id": "ucap-c939264c",
+      "name": {
+        "value": "Critical and creative thinking",
+        "aiNotes": ""
+      },
+      "subElements": {
+        "value": "Inquiring: Identify, process and evaluate information\nGenerating: Create possibilities; Put ideas into action\nAnalysing: Interpret concepts and problems; Draw conclusions and provide reasons; Evaluate actions and outcomes\nReflecting: Transfer knowledge",
+        "aiNotes": ""
+      },
+      "evidenceNotes": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "subElementChecks": {
+        "cct-inquiring-develop-questions": false,
+        "cct-inquiring-identify-process-evaluate": true,
+        "cct-generating-create-possibilities": true,
+        "cct-generating-consider-alternatives": false,
+        "cct-generating-put-ideas-into-action": true,
+        "cct-analysing-interpret-concepts": true,
+        "cct-analysing-draw-conclusions": true,
+        "cct-analysing-evaluate-actions": true,
+        "cct-reflecting-metacognition": false,
+        "cct-reflecting-transfer-knowledge": true
+      }
+    },
+    {
+      "id": "ucap-be3bd924",
+      "name": {
+        "value": "Digital literacy",
+        "aiNotes": ""
+      },
+      "subElements": {
+        "value": "Investigating: Interpret data\nCreating and exchanging: Plan; Create, communicate and collaborate\nManaging and operating: Select and operate tools",
+        "aiNotes": ""
+      },
+      "evidenceNotes": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "subElementChecks": {
+        "dl-safety-manage-online": false,
+        "dl-safety-privacy-identity": false,
+        "dl-safety-wellbeing": false,
+        "dl-investigating-locate": false,
+        "dl-investigating-acquire": false,
+        "dl-investigating-interpret": true,
+        "dl-creating-plan": true,
+        "dl-creating-communicate-collaborate": true,
+        "dl-creating-ip": false,
+        "dl-managing-content": false,
+        "dl-managing-protect": false,
+        "dl-managing-operate": true
+      }
+    },
+    {
+      "id": "ucap-2d4e1ef7",
+      "name": {
+        "value": "Ethical understanding",
+        "aiNotes": ""
+      },
+      "subElements": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "evidenceNotes": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "subElementChecks": {
+        "eu-concepts-explore": false,
+        "eu-concepts-values-rights": false,
+        "eu-concepts-influences": false,
+        "eu-responding-frameworks": false,
+        "eu-responding-issues": false,
+        "eu-responding-decisions": false
+      }
+    },
+    {
+      "id": "ucap-defda69e",
+      "name": {
+        "value": "Intercultural understanding",
+        "aiNotes": ""
+      },
+      "subElements": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "evidenceNotes": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "subElementChecks": {
+        "iu-reflecting-cultures-identities": false,
+        "iu-reflecting-perspectives": false,
+        "iu-reflecting-influence": false,
+        "iu-engaging-communicate": false,
+        "iu-engaging-perspectives": false,
+        "iu-engaging-empathy": false,
+        "iu-navigating-responses": false,
+        "iu-navigating-biases": false,
+        "iu-navigating-adapt": false
+      }
+    },
+    {
+      "id": "ucap-d187eb5a",
+      "name": {
+        "value": "Literacy",
+        "aiNotes": ""
+      },
+      "subElements": {
+        "value": "Speaking and listening: Interacting\nWriting: Creating texts",
+        "aiNotes": ""
+      },
+      "evidenceNotes": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "subElementChecks": {
+        "lit-listening": false,
+        "lit-interacting": true,
+        "lit-speaking": false,
+        "lit-understanding-texts": false,
+        "lit-phonological-awareness": false,
+        "lit-phonic-knowledge": false,
+        "lit-fluency": false,
+        "lit-creating-texts": true,
+        "lit-grammar": false,
+        "lit-punctuation": false,
+        "lit-spelling": false,
+        "lit-handwriting-keyboarding": false
+      }
+    },
+    {
+      "id": "ucap-de10df8d",
+      "name": {
+        "value": "Numeracy",
+        "aiNotes": ""
+      },
+      "subElements": {
+        "value": "Measurement and geometry: Understanding units of measurement; Understanding geometric properties\nStatistics and probability: Interpreting and representing data",
+        "aiNotes": ""
+      },
+      "evidenceNotes": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "subElementChecks": {
+        "num-place-value": false,
+        "num-counting": false,
+        "num-additive": false,
+        "num-multiplicative": false,
+        "num-fractions": false,
+        "num-proportional": false,
+        "num-patterns-algebra": false,
+        "num-money": false,
+        "num-units-measurement": true,
+        "num-geometric-properties": true,
+        "num-positioning": false,
+        "num-measuring-time": false,
+        "num-chance": false,
+        "num-data": true
+      }
+    },
+    {
+      "id": "ucap-8dd98559",
+      "name": {
+        "value": "Personal and social capability",
+        "aiNotes": ""
+      },
+      "subElements": {
+        "value": "Social management: Collaboration; Decision-making",
+        "aiNotes": ""
+      },
+      "evidenceNotes": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "subElementChecks": {
+        "psc-personal-awareness": false,
+        "psc-emotional-awareness": false,
+        "psc-reflective-practice": false,
+        "psc-goal-setting": false,
+        "psc-emotional-regulation": false,
+        "psc-perseverance": false,
+        "psc-empathy": false,
+        "psc-relational-awareness": false,
+        "psc-community-awareness": false,
+        "psc-communication": false,
+        "psc-collaboration": true,
+        "psc-leadership": false,
+        "psc-decision-making": true,
+        "psc-conflict-resolution": false
+      }
+    }
+  ],
+  "teachingSequence": [
+    {
+      "id": "week-8c026efe",
+      "week": {
+        "value": 1,
+        "aiNotes": ""
+      },
+      "keyTeachingExperiences": {
+        "value": "Students commence the unit by exploring structural mechanics and decomposing a bridge design challenge into engineering and computational domains across three lessons. They investigate fundamental forces acting on structures while dividing into pathway-specific analysis tasks for physical material testing and computational parameter definition.",
+        "aiNotes": ""
+      },
+      "adjustments": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "resources": {
+        "value": "Structural mechanics slide deck, physical material testing rigs (spring balances, weights, timber/acrylic samples), digital notebooks (Jupyter/Python or Excel), parameter mapping worksheets.",
+        "aiNotes": ""
+      },
+      "theory": {
+        "value": "Explicit instruction focuses on structural mechanics, detailing how static and dynamic forces—including tension, compression, bending, shear, and torsion—act upon fixed spans. Students explore structural failure modes, loading constraints, and material behaviour under strain to establish core engineering principles (AC9TDE10P01). Simultaneously, the teacher presents problem decomposition techniques, demonstrating how real-world physical systems are abstracted into numerical variables, vectors, node coordinates, and material constants for computational processing (AC9TDI10P01).",
+        "aiNotes": ""
+      },
+      "prac": {
+        "value": "In the practical sessions, Design Technologies students conduct destructive and non-destructive bench tests on physical material samples to observe elasticity, tensile limits, and deformation under load. Concurrently, Digital Technologies students use digital notebooks to construct data definitions, mapping spatial coordinate tables for load nodes and defining force vector variables for digital simulation. Both pathways collaborate to cross-verify physical load limits against initial computational parameter schema.",
+        "aiNotes": ""
+      },
+      "assessment": {
+        "value": "Formative assessment: Teacher observation and entry/exit tickets evaluating Design Technologies students' identification of force vectors on sample spans, and Digital Technologies students' accuracy in defining input data structures and parameter tables.",
+        "aiNotes": ""
+      },
+      "outlineTheme": {
+        "value": "Students are introduced to the structural engineering challenge, investigating how forces including tension, compression, bending, shear, and torsion act upon bridge structures. Design Technologies students investigate real-world engineering needs and analyze how material properties affect structural integrity under load. Concurrently, Digital Technologies students decompose the physical problem into computational parameters, defining data inputs such as node coordinates, force vectors, and material constants needed for digital modeling.",
+        "aiNotes": "",
+        "lastGenerated": "2026-11-30T23:36:54.630Z"
+      },
+      "lessons": []
+    },
+    {
+      "id": "week-ce9004f7",
+      "week": {
+        "value": 2,
+        "aiNotes": ""
+      },
+      "keyTeachingExperiences": {
+        "value": "Across three lessons, students examine common truss geometries (such as Pratt, Howe, and Warren trusses) to understand how vector forces distribute across triangular frameworks. Design Technologies students develop graphical communication techniques, while Digital Technologies students model mathematical logic into structured algorithmic flow representations.",
+        "aiNotes": ""
+      },
+      "adjustments": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "resources": {
+        "value": "Engineering drawing equipment (drafting boards, set squares, fine-liners), algorithmic flowcharting software, vector static mechanics reference sheets, pseudocode syntax guides.",
+        "aiNotes": ""
+      },
+      "theory": {
+        "value": "Theory covers geometric rigidity, member loading, and method-of-joints vector analysis. Students learn how triangular geometries resolve point loads into axial tension and compression across interconnected structural members (AC9TDE10P02). The lesson explicitly covers algorithmic representation techniques using flowcharts and pseudocode to automate joint equilibrium calculations, establishing systematic decision-making logic for program execution (AC9TDI10P02).",
+        "aiNotes": ""
+      },
+      "prac": {
+        "value": "Design Technologies students produce a series of detailed 2D freehand conceptual sketches and proportional scale diagrams of selected truss configurations, applying standard Australian engineering drawing conventions and dimensioning. Concurrently, Digital Technologies students construct structured flowcharts and draft pseudocode algorithms that compute vector force resolution at each structural node based on variable load inputs. The groups cross-examine their work to ensure physical geometric angles match algorithmic coordinate inputs.",
+        "aiNotes": ""
+      },
+      "assessment": {
+        "value": "Formative assessment: Review of Design Technologies scale draft sketches for alignment with drawing standards, alongside desk-check evaluation of Digital Technologies pseudocode logic using sample node values.",
+        "aiNotes": ""
+      },
+      "outlineTheme": {
+        "value": "Students examine common truss configurations, evaluating how geometric patterns distribute structural loads efficiently across interconnected members. Design Technologies students produce detailed 2D freehand conceptual sketches and scale diagrams of selected truss bridge geometries using standard engineering conventions. Meanwhile, Digital Technologies students design algorithms using flowcharts and pseudocode to calculate joint equilibrium and vector force resolution at each structural node.",
+        "aiNotes": "",
+        "lastGenerated": "2026-11-30T23:36:54.630Z"
+      },
+      "lessons": []
+    },
+    {
+      "id": "week-1af3812d",
+      "week": {
+        "value": 3,
+        "aiNotes": ""
+      },
+      "keyTeachingExperiences": {
+        "value": "This week advances technical modeling techniques over three lessons. Design Technologies students transition from manual drafting to 3D Computer-Aided Design (CAD), while Digital Technologies students construct object-oriented programming (OOP) classes to represent physical bridge components in code.",
+        "aiNotes": ""
+      },
+      "adjustments": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "resources": {
+        "value": "CAD software (Fusion 360 / Onshape), Python/VS Code development environment, object-oriented design UML templates, Australian Standard AS 1100 engineering drawing reference guides.",
+        "aiNotes": ""
+      },
+      "theory": {
+        "value": "Explicit instruction details digital modeling conventions, focusing on parametric 3D CAD modeling techniques, orthogonal projection (third-angle), sectional views, and joinery details for physical fabrication (AC9TDE10P03). Simultaneously, the teacher presents object-oriented programming concepts, demonstrating how real-world structural elements—such as Nodes, Members, and Loads—are encapsulated into data structures with attributes and methods to simulate dynamic load conditions (AC9TDI10P03).",
+        "aiNotes": ""
+      },
+      "prac": {
+        "value": "Design Technologies students utilize CAD software to construct precise 3D digital models of their chosen truss design and generate formal 2D orthogonal working drawings featuring critical joint connections and cross-sectional views. Concurrently, Digital Technologies students write program code within an IDE to construct object-oriented data structures, instantiating structural nodes and members with physical properties to support backend force calculations. Both streams verify that digital geometry matches programmed spatial attributes.",
+        "aiNotes": ""
+      },
+      "assessment": {
+        "value": "Formative assessment: Digital submission check of CAD file geometry and orthogonal layout compliance for Design Technologies students; code review and unit testing of object-oriented class declarations for Digital Technologies students.",
+        "aiNotes": ""
+      },
+      "outlineTheme": {
+        "value": "The class moves into advanced representation and computer-based modeling techniques across both engineering strands. Design Technologies students apply CAD software to generate accurate 3D graphical representations and 2D orthogonal drawings showing critical joinery and cross-sections. Simultaneously, Digital Technologies students implement object-oriented data structures to represent structural nodes, structural members, and dynamic load conditions within a software development environment.",
+        "aiNotes": "",
+        "lastGenerated": "2026-11-30T23:36:54.630Z"
+      },
+      "lessons": []
+    },
+    {
+      "id": "week-93f66351",
+      "week": {
+        "value": 4,
+        "aiNotes": ""
+      },
+      "keyTeachingExperiences": {
+        "value": "Over three lessons, students establish detailed project planning and core algorithm implementation strategies tailored to their selected pathways within the shared engineering challenge. Design Technologies students construct comprehensive production management plans and safety risk matrices, while Digital Technologies students translate mathematical vector logic into executable programming loops.",
+        "aiNotes": ""
+      },
+      "adjustments": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "resources": {
+        "value": "Project management plan templates, WHS risk assessment frameworks, Python/IDE software development environment, material costing datasheets, vector mechanics reference tables.",
+        "aiNotes": ""
+      },
+      "theory": {
+        "value": "Explicit instruction covers project management methodologies within engineered design contexts, focusing on sequential action planning, material costings, dynamic resource allocation, and Work Health and Safety (WHS) risk mitigation strategies for workshop fabrication (AC9TDE10P04). Concurrently, instruction addresses algorithmic execution structures, guiding students on translating pseudocode vector dynamics into iterative programming loops, conditional logic, and computational data structures for dynamic force resolution (AC9TDI10P04).",
+        "aiNotes": ""
+      },
+      "prac": {
+        "value": "Design Technologies students formulate detailed project management plans detailing sequential manufacturing schedules, material cutting lists, cost estimations, and formal WHS risk assessments for physical timber joinery. Concurrently, Digital Technologies students write program code in an IDE to implement mathematical force calculation algorithms, constructing main execution loops that process node coordinates and calculate dynamic member tension and compression values. Both groups align project management timelines to ensure synchronization for upcoming testing phases.",
+        "aiNotes": ""
+      },
+      "assessment": {
+        "value": "Formative assessment: Desk check of Design Technologies project management plans and WHS risk assessments; code review of Digital Technologies initial force calculation algorithms for syntactical correctness and logical flow.",
+        "aiNotes": ""
+      },
+      "outlineTheme": {
+        "value": "Students establish detailed project planning and core implementation strategies tailored to their respective solution pathways. Design Technologies students develop comprehensive project management plans, incorporating material costings, sequential production steps, and WHS risk assessments for physical fabrication. Concurrently, Digital Technologies students write program code to execute force calculation algorithms, translating mathematical vector logic into executable simulation loops.",
+        "aiNotes": "",
+        "lastGenerated": "2026-11-30T23:36:54.630Z"
+      },
+      "lessons": []
+    },
+    {
+      "id": "week-f4f8b9a9",
+      "week": {
+        "value": 5,
+        "aiNotes": ""
+      },
+      "keyTeachingExperiences": {
+        "value": "Across three lessons, practical execution commences as students fabricate physical bridge models and build digital user interfaces concurrently in the combined lab environment. Design Technologies students apply precise joinery techniques to construct physical truss bridge prototypes following strict safety protocols, while Digital Technologies students develop interactive graphic routines that visually render real-world dynamic dynamic load distributions.",
+        "aiNotes": ""
+      },
+      "adjustments": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "resources": {
+        "value": "Timber strip materials (balsa/pine), PVA/epoxy adhesives, fine-tooth saws, sanding blocks, clamp sets, personal protective equipment (PPE), Pygame/Tkinter UI graphics libraries.",
+        "aiNotes": ""
+      },
+      "theory": {
+        "value": "Explicit teaching explores precision fabrication techniques, focusing on timber grain alignment, adhesive curing dynamics, lap joinery reinforcement, and material constraints to maximize structural load capacity (AC9TDE10P05). Concurrently, lessons address user interface (UI) and user experience (UX) design principles, explaining graphical rendering pipelines, colour-coded stress visualisations, and event-driven feedback mechanisms for displaying dynamic vector force data (AC9TDI10P05).",
+        "aiNotes": ""
+      },
+      "prac": {
+        "value": "Design Technologies students safely utilize hand tools, sanding jigs, and timber adhesives to fabricate physical truss bridge prototypes in alignment with their 2D CAD scale drawings. Simultaneously, Digital Technologies students build interactive user interfaces and graphics routines, implementing visual stress maps that dynamically colour-code structural members based on programmed force thresholds. The pathways collaborate to ensure digital graphics accurately mirror the dimensions and scale of physical bridge prototypes.",
+        "aiNotes": ""
+      },
+      "assessment": {
+        "value": "Formative assessment: Teacher observation of WHS adherence and joint precision during Design Technologies physical fabrication; code demonstration review of Digital Technologies graphical UI rendering and stress visualization components.",
+        "aiNotes": ""
+      },
+      "outlineTheme": {
+        "value": "Practical execution commences as students fabricate physical models and code digital tools concurrently in the combined lab environment. Design Technologies students utilize specialized hand tools and timber joinery techniques to construct physical truss bridge prototypes following strict safety protocols. Simultaneously, Digital Technologies students build interactive user interfaces and graphics routines that visually render bridge stress maps and real-time load distribution.",
+        "aiNotes": "",
+        "lastGenerated": "2026-11-30T23:36:54.630Z"
+      },
+      "lessons": []
+    },
+    {
+      "id": "week-67f4de87",
+      "week": {
+        "value": 6,
+        "aiNotes": ""
+      },
+      "keyTeachingExperiences": {
+        "value": "Over three lessons, students conduct rigorous testing protocols to capture empirical and computational structural performance data. Design Technologies students perform destructive load testing on their physical timber bridge prototypes, while Digital Technologies students execute formal test cases to validate simulation outputs against physical load data.",
+        "aiNotes": ""
+      },
+      "adjustments": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "resources": {
+        "value": "Destructive load testing rig, digital scales, safety shielding, structural data logging sheets, test case documentation templates, simulation software repository.",
+        "aiNotes": ""
+      },
+      "theory": {
+        "value": "Direct instruction covers structural efficiency evaluation, detailing how mass-to-load capacity ratios quantify engineering performance, alongside failure mode analysis for identifying mechanical weaknesses (AC9TDE10P05). Concurrently, instruction details software validation strategies, focusing on the design of systematic test cases, boundary value analysis, and comparative verification between algorithmic predictions and physical test data (AC9TDI10P04).",
+        "aiNotes": ""
+      },
+      "prac": {
+        "value": "Design Technologies students subject their fabricated physical prototypes to destructive testing using a calibrated load cell or mass rig, recording maximum failure mass, calculating structural efficiency ratios, and identifying structural failure points. Concurrently, Digital Technologies students execute formal test cases in their simulation software, running identical load parameters to compare algorithmic predictions directly against empirical data harvested from physical load tests. Both pathways collaborate to document variance between physical and digital results.",
+        "aiNotes": ""
+      },
+      "assessment": {
+        "value": "Formative assessment: Practical evaluation of Design Technologies testing safety and failure log accuracy; review of Digital Technologies test case execution records and empirical comparative analysis tables.",
+        "aiNotes": ""
+      },
+      "outlineTheme": {
+        "value": "Students conduct rigorous testing protocols to capture empirical and computational structural performance data. Design Technologies students perform destructive load testing on their physical prototypes, recording maximum failure mass and calculating structural efficiency ratios. Meanwhile, Digital Technologies students execute formal test cases to validate simulation outputs, comparing algorithmic predictions directly against empirical data harvested from physical load tests.",
+        "aiNotes": "",
+        "lastGenerated": "2026-11-30T23:36:54.630Z"
+      },
+      "lessons": []
+    },
+    {
+      "id": "week-1a620a78",
+      "week": {
+        "value": 7,
+        "aiNotes": ""
+      },
+      "keyTeachingExperiences": {
+        "value": "Across three lessons, students analyze the critical relationship between theoretical engineering models and real-world structural performance. Design Technologies students investigate physical failure points to evaluate discrepancies between mathematical strain predictions and material behaviors under load. Simultaneously, Digital Technologies students evaluate computational abstraction limits, refining algorithmic logic and debugging numerical discrepancies identified during comparative testing.",
+        "aiNotes": ""
+      },
+      "adjustments": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "resources": {
+        "value": "Digital inspection microscopes, broken prototype components, Python IDE debugging tools, stress-strain datasheets, mathematical discrepancy logs.",
+        "aiNotes": ""
+      },
+      "theory": {
+        "value": "Explicit instruction focuses on mechanical elasticity limits, non-linear stress-strain relationships, and micro-structural material behaviors that cause real-world structures to diverge from ideal theoretical models (AC9TDE10P01). Concurrently, teaching addresses computational abstraction boundaries, floating-point rounding errors, and edge-case logic handling within algorithmic simulation frameworks (AC9TDI10P01). Students explore why static force equations fail to capture dynamic physical failure modes and how mathematical parameters must be calibrated against empirical data.",
+        "aiNotes": ""
+      },
+      "prac": {
+        "value": "Design Technologies students perform macro-level structural failure inspections on destroyed timber members using magnification tools, mapping exact shear and tension fracture patterns against peak load data. Concurrently, Digital Technologies students execute step-through debugging on their program code, adjusting algorithmic weightings and material elasticity variables to eliminate calculation drift. Both pathways collaborate in a joint workshop session to recalculate software input parameters based on observed physical material deformations.",
+        "aiNotes": ""
+      },
+      "assessment": {
+        "value": "Formative assessment: Desk audit of Design Technologies physical failure analysis worksheets and structural error logs, combined with code inspection of Digital Technologies refactored mathematical algorithms and error-handling functions.",
+        "aiNotes": ""
+      },
+      "outlineTheme": {
+        "value": "The cohort analyzes the critical relationship between theoretical engineering models and practical, real-world structural outcomes. Design Technologies students analyze physical failure points to evaluate discrepancies between theoretical calculations and real-world material behaviors under strain. Digital Technologies students evaluate computational abstraction limits, refining algorithmic logic and debugging numerical discrepancies identified during comparative testing.",
+        "aiNotes": "",
+        "lastGenerated": "2026-11-30T23:36:54.630Z"
+      },
+      "lessons": []
+    },
+    {
+      "id": "week-69f78a73",
+      "week": {
+        "value": 8,
+        "aiNotes": ""
+      },
+      "keyTeachingExperiences": {
+        "value": "Over three lessons, students examine macro-level civil engineering considerations, evaluating safety standards, sustainability principles, and ethics in modern infrastructure project design. Design Technologies students conduct life-cycle assessments on structural materials and determine necessary safety factors for sustainable bridge solutions. Concurrently, Digital Technologies students critique data accuracy, system reliability, and privacy implications related to automated structural health monitoring systems.",
+        "aiNotes": ""
+      },
+      "adjustments": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "resources": {
+        "value": "Material Life-Cycle Assessment (LCA) calculators, Australian Standard AS 5100 guidelines, Australian Privacy Principles documentation, Structural Health Monitoring (SHM) case study sheets.",
+        "aiNotes": ""
+      },
+      "theory": {
+        "value": "Direct instruction covers engineering safety factors, environmental life-cycle analysis (LCA), material sustainability indices, and ethical design principles within built environments (AC9TDE10P01). Simultaneously, lessons address real-time data acquisition integrity, sensor reliability in structural health monitoring (SHM), system red-teaming, and adherence to the Australian Privacy Principles when gathering sensor data in public spaces (AC9TDI10D01).",
+        "aiNotes": ""
+      },
+      "prac": {
+        "value": "Design Technologies students undertake a comparative life-cycle assessment evaluating the embodied energy, durability, and recyclability of timber, steel, and composite bridge materials. Concurrently, Digital Technologies students design an architectural plan for an automated structural health monitoring network, mapping data pipelines, evaluating sensor failure risks, and writing data encryption rules to ensure system integrity. Pathways merge findings to draft a joint infrastructure ethics report balancing physical durability with digital security.",
+        "aiNotes": ""
+      },
+      "assessment": {
+        "value": "Formative assessment: Teacher evaluation of Design Technologies material life-cycle calculation sheets, alongside review of Digital Technologies structural health monitoring system designs and privacy impact assessments.",
+        "aiNotes": ""
+      },
+      "outlineTheme": {
+        "value": "Students investigate macro-level engineering considerations, focusing on safety standards, sustainability, and ethics in modern infrastructure. Design Technologies students conduct life-cycle assessments of structural materials and evaluate how safety factors influence sustainable bridge design solutions. Simultaneously, Digital Technologies students critique data accuracy, system reliability, and privacy implications associated with automated structural health monitoring systems.",
+        "aiNotes": "",
+        "lastGenerated": "2026-11-30T23:36:54.630Z"
+      },
+      "lessons": []
+    },
+    {
+      "id": "week-adaec619",
+      "week": {
+        "value": 9,
+        "aiNotes": ""
+      },
+      "keyTeachingExperiences": {
+        "value": "Across three lessons, students finalize and present their dual-pathway engineering solutions while completing documentation for their summative assessment project. Design Technologies students compile fully annotated technical drawing sets, production logs, and physical test data analyses aligned with engineering standards. Concurrently, Digital Technologies students finalize code repositories, algorithmic flowcharts, test case documentation, and simulation user guides.",
+        "aiNotes": ""
+      },
+      "adjustments": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "resources": {
+        "value": "AS 1100 drawing standard checklists, Git software repository management tools, project portfolio templates, Assessment 1 submission guidelines.",
+        "aiNotes": ""
+      },
+      "theory": {
+        "value": "Explicit instruction focuses on formal technical communication, standardized graphical annotation according to AS 1100, and synthesizing physical prototype testing into technical engineering reports (AC9TDE10P03). Simultaneously, instruction covers code repository management, algorithm visualization standards, clear technical writing for user manuals, and formal test documentation structures (AC9TDI10P02).",
+        "aiNotes": ""
+      },
+      "prac": {
+        "value": "Design Technologies students finalize 2D orthogonal working drawings, 3D CAD renders, material costing ledgers, and physical test data reports, organizing them into a technical engineering portfolio. Concurrently, Digital Technologies students clean and comment source code, structure online repositories, update algorithmic flowcharts, and publish a user manual for operating the digital bridge simulation tool. The dual pathways conduct cross-stream peer reviews to verify that physical and digital project deliverables align perfectly.",
+        "aiNotes": ""
+      },
+      "assessment": {
+        "value": "Summative Assessment 1 Submission: Collection and evaluation of Design Technologies physical design portfolios and drawing packages alongside Digital Technologies software repositories, algorithmic documentation, and simulation tools.",
+        "aiNotes": ""
+      },
+      "outlineTheme": {
+        "value": "Students finalize and present their dual-pathway engineering solutions while completing the summative engineering examination project. Design Technologies students compile fully annotated technical drawing sets, production logs, and physical test data analyses aligned with engineering standards. Concurrently, Digital Technologies students finalize code repositories, algorithmic flowcharts, test case documentation, and simulation user guides for final assessment.",
+        "aiNotes": "",
+        "lastGenerated": "2026-11-30T23:36:54.630Z"
+      },
+      "lessons": []
+    },
+    {
+      "id": "week-8b5fee66",
+      "week": {
+        "value": 10,
+        "aiNotes": ""
+      },
+      "keyTeachingExperiences": {
+        "value": "In this final week spanning three lessons, students complete a holistic evaluation of their structural solutions against initial design criteria, structural performance metrics, and sustainability goals. Design Technologies students evaluate physical prototype testing data to propose structural redesigns for enhanced load capacity and reduced environmental impact, while Digital Technologies students evaluate their software system architecture, profiling execution efficiency and detailing algorithmic enhancements. The unit concludes with a joint evaluation presentation where both pathways demonstrate how physical testing and computational modeling interact within professional engineering workflows.",
+        "aiNotes": ""
+      },
+      "adjustments": {
+        "value": "",
+        "aiNotes": ""
+      },
+      "resources": {
+        "value": "Design evaluation matrix templates, CAD software (Fusion 360 / Onshape), Python execution profiling tools (cProfile), system architecture documentation guidelines, structural sustainability databases.",
+        "aiNotes": ""
+      },
+      "theory": {
+        "value": "Explicit instruction focuses on formal design evaluation frameworks, teaching students how to systematically assess prototype performance metrics, structural efficiency ratios, and material life-cycle impacts against project specifications (AC9TDE10P05, AC9TDE10P01). Concurrently, instruction addresses software architecture evaluation, covering runtime computational efficiency, code refactoring strategies, numerical abstraction boundaries, and enterprise digital features such as machine learning integration for structural health monitoring (AC9TDI10P04, AC9TDI10D01). Students explore how empirical failure data and digital telemetry inform iterative engineering design loops.",
+        "aiNotes": ""
+      },
+      "prac": {
+        "value": "Design Technologies students evaluate physical prototype performance using detailed criteria matrices, generating annotated 3D CAD renders and scale drawings that propose optimised truss geometries and sustainable material substitutions. Simultaneously, Digital Technologies students perform static code analysis and performance profiling on their simulation tools, documenting algorithmic bottlenecks and drafting technical specifications for future digital features like GPU-accelerated finite element calculations. Both pathways collaborate to produce a unified final evaluation report synthesising physical load capabilities with programmatic simulation predictions.",
+        "aiNotes": ""
+      },
+      "assessment": {
+        "value": "Formative assessment: Desk audit of Design Technologies evaluation matrices and CAD optimization drawings, alongside review of Digital Technologies architectural evaluation reports and code profiling logs.",
+        "aiNotes": ""
+      },
+      "outlineTheme": {
+        "value": "The unit concludes with a comprehensive evaluation of engineered solutions against established project criteria and constraints. Design Technologies students evaluate physical prototype performance to propose optimized engineering modifications that improve sustainability and load capacity. Concurrently, Digital Technologies students evaluate their software architecture, proposing algorithmic optimizations and future digital features to enhance real-world engineering simulations.",
+        "aiNotes": "",
+        "lastGenerated": "2026-11-30T23:36:54.630Z"
+      },
+      "lessons": []
+    }
+  ],
+  "evaluation": {
+    "value": "",
+    "aiNotes": ""
+  }
+}

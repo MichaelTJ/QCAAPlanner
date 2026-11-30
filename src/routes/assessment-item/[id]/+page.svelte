@@ -315,8 +315,8 @@
 			<div class="card">
 				<p class="meta">
 					No curriculum catalogue for this subject/year. Pick a catalogue from the dropdown above, or
-					set year level and subject to Digital Technologies 7–8 / 9–10 or Design and Technologies
-					7–8 / 9–10.
+					set year level and subject to Digital Technologies 7–8 / 9–10, Design and Technologies
+					7–8 / 9–10, or Digital and Design Technologies 9–10.
 				</p>
 			</div>
 		{/if}
