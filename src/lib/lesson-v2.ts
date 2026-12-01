@@ -219,23 +219,172 @@ function writtenSpec(raw: unknown, lines: number): WorkbookActivity | undefined 
 	});
 }
 
+function explainPaper(raw: unknown): WorkbookActivity | undefined {
+	const row = record(raw);
+	if (!row) return undefined;
+	const because = textOf(row.because);
+	const but = textOf(row.but);
+	const so = textOf(row.so);
+	if (!because && !but && !so) return writtenSpec(raw, 3);
+	const prompt = textOf(row.prompt ?? row.question);
+	if (!prompt) return undefined;
+	const modelAnswer = [
+		because ? `Because: ${because}` : '',
+		but ? `But: ${but}` : '',
+		so ? `So: ${so}` : ''
+	]
+		.filter(Boolean)
+		.join('\n');
+	return parseWorkbookActivity({
+		type: 'stems',
+		prompt,
+		stems: ['Because', 'But', 'So'],
+		modelAnswer
+	});
+}
+
+function applyPaper(raw: unknown): WorkbookActivity | undefined {
+	const row = record(raw);
+	if (!row || !Array.isArray(row.steps)) return writtenSpec(raw, 4);
+	const steps = row.steps
+		.map((step) => {
+			if (typeof step === 'string') return { step, happens: '' };
+			if (step == null || typeof step !== 'object') return { step: '', happens: '' };
+			const item = step as Record<string, unknown>;
+			return { step: textOf(item.step ?? item.given), happens: textOf(item.happens ?? item.outcome) };
+		})
+		.filter((step) => step.step);
+	if (!steps.length) return writtenSpec(raw, 4);
+	const prompt = textOf(row.prompt ?? row.question);
+	if (!prompt) return undefined;
+	const modelAnswer =
+		textOf(row.modelAnswer) ||
+		steps
+			.map((step, index) => `${index + 1}. ${step.step} — ${step.happens}`)
+			.join('\n');
+	return parseWorkbookActivity({
+		type: 'trace',
+		prompt,
+		steps: steps.map((step) => step.step),
+		modelAnswer
+	});
+}
+
+function analysePaper(raw: unknown): WorkbookActivity | undefined {
+	const row = record(raw);
+	const sample = row ? textOf(row.sample) : '';
+	if (!row || !sample) return writtenSpec(raw, 5);
+	const prompt = textOf(row.prompt ?? row.question);
+	if (!prompt) return undefined;
+	const error = textOf(row.error);
+	const fix = textOf(row.fix);
+	const modelAnswer =
+		textOf(row.modelAnswer) ||
+		[error ? `Error: ${error}` : '', fix ? `Fix: ${fix}` : ''].filter(Boolean).join('\n');
+	return parseWorkbookActivity({ type: 'mistake', prompt, sample, modelAnswer });
+}
+
+function evaluatePaper(raw: unknown): WorkbookActivity | undefined {
+	const row = record(raw);
+	const support = row ? listOf(row.for ?? row.pros) : [];
+	const oppose = row ? listOf(row.against ?? row.cons) : [];
+	if (!row || (!support.length && !oppose.length)) return writtenSpec(raw, 6);
+	const prompt = textOf(row.prompt ?? row.question);
+	if (!prompt) return undefined;
+	const decision = textOf(row.decision);
+	const modelAnswer =
+		textOf(row.modelAnswer) ||
+		[
+			support.length ? `For:\n${support.map((line) => `- ${line}`).join('\n')}` : '',
+			oppose.length ? `Against:\n${oppose.map((line) => `- ${line}`).join('\n')}` : '',
+			decision ? `Decision: ${decision}` : ''
+		]
+			.filter(Boolean)
+			.join('\n');
+	return parseWorkbookActivity({
+		type: 'balance',
+		prompt,
+		leftLabel: 'For',
+		rightLabel: 'Against',
+		lines: 3,
+		modelAnswer
+	});
+}
+
+function justifyPaper(raw: unknown): WorkbookActivity | undefined {
+	const row = record(raw);
+	if (!row) return undefined;
+	const claim = textOf(row.claim);
+	const evidence = textOf(row.evidence);
+	const reasoning = textOf(row.reasoning);
+	if (!claim && !evidence && !reasoning) return writtenSpec(raw, 6);
+	const prompt = textOf(row.prompt ?? row.question);
+	if (!prompt) return undefined;
+	const modelAnswer =
+		textOf(row.modelAnswer) ||
+		[
+			claim ? `Claim: ${claim}` : '',
+			evidence ? `Evidence: ${evidence}` : '',
+			reasoning ? `Reasoning: ${reasoning}` : ''
+		]
+			.filter(Boolean)
+			.join('\n');
+	return parseWorkbookActivity({ type: 'cer', prompt, modelAnswer });
+}
+
+function createPaper(raw: unknown): WorkbookActivity | undefined {
+	const row = record(raw);
+	if (!row) return undefined;
+	const goal = textOf(row.goal);
+	const steps = textOf(row.steps);
+	const check = textOf(row.check);
+	if (!goal && !steps && !check) return writtenSpec(raw, 8);
+	const prompt = textOf(row.prompt ?? row.question);
+	if (!prompt) return undefined;
+	const modelAnswer =
+		textOf(row.modelAnswer) ||
+		[goal ? `Goal: ${goal}` : '', steps ? `Steps: ${steps}` : '', check ? `Check: ${check}` : '']
+			.filter(Boolean)
+			.join('\n');
+	return parseWorkbookActivity({
+		type: 'brief',
+		prompt,
+		parts: ['Goal', 'Steps', 'How I will check'],
+		modelAnswer
+	});
+}
+
 function specFor(verb: string, raw: unknown): WorkbookActivity | undefined {
 	if (raw == null) return undefined;
 	if (verb === 'check') return checkSpec(raw);
 	if (verb === 'identify') return matchSpec(raw);
 	if (verb === 'describe') return clozeSpec(raw);
-	const writtenLines: Record<string, number> = {
-		explain: 3,
-		apply: 4,
-		analyse: 5,
-		evaluate: 6,
-		justify: 6,
-		create: 8
-	};
-	return writtenSpec(raw, writtenLines[verb] ?? 3);
+	if (verb === 'explain') return explainPaper(raw);
+	if (verb === 'apply') return applyPaper(raw);
+	if (verb === 'analyse') return analysePaper(raw);
+	if (verb === 'evaluate') return evaluatePaper(raw);
+	if (verb === 'justify') return justifyPaper(raw);
+	if (verb === 'create') return createPaper(raw);
+	return writtenSpec(raw, 3);
 }
 
-function teacherLine(verb: string): string {
+function teacherLine(verb: string, spec: WorkbookActivity): string {
+	switch (spec.type) {
+		case 'stems':
+			return 'Students finish Because, But, and So from the lesson.';
+		case 'trace':
+			return 'Students write what happens at each printed step.';
+		case 'mistake':
+			return 'Students circle the mistake and write the correction.';
+		case 'balance':
+			return 'Students write points for and against, then decide.';
+		case 'cer':
+			return 'Students write a claim, the evidence, and the reasoning.';
+		case 'brief':
+			return 'Students plan a goal, the steps, and how they will check it.';
+		default:
+			break;
+	}
 	switch (verb) {
 		case 'check':
 			return 'Students answer from the lesson they just read. Take the answers up before the next task.';
@@ -264,7 +413,7 @@ function toActivity(
 		timeLabel: clockRange(startMinute, minutes),
 		title: step.title,
 		stage: step.stage,
-		teacherDoes: teacherLine(step.verb),
+		teacherDoes: teacherLine(step.verb, spec),
 		studentsDo: prompt,
 		visibleInstructions: prompt,
 		questioning: '',
@@ -391,19 +540,23 @@ export function buildV2ActivitiesPrompt(input: V2PromptContext & { core: string 
 		'  "check": {"questions":[{"prompt":"","choices":["","","",""],"answer":"B"}]},',
 		'  "identify": {"pairs":[{"left":"word","right":"definition"}]},',
 		'  "describe": {"text":"A short passage with {{1}} and {{2}}.","wordBank":["word","word"]},',
-		'  "explain": {"prompt":"Ask for a couple of sentences.","modelAnswer":"Two sentences."},',
-		'  "apply": {"prompt":"Use the idea in a new situation.","modelAnswer":"Two sentences."},',
-		'  "analyse": {"prompt":"Break the idea into parts and how they relate.","modelAnswer":"Two sentences."},',
-		'  "evaluate": {"prompt":"Judge an example against the idea.","modelAnswer":"Two sentences."},',
-		'  "justify": {"prompt":"Defend a choice using the idea.","modelAnswer":"Two sentences."},',
-		'  "create": {"prompt":"Make something new from the idea.","modelAnswer":"A short paragraph."}',
+		'  "explain": {"prompt":"","because":"","but":"","so":""},',
+		'  "apply": {"prompt":"","steps":[{"step":"printed step","happens":"teacher answer only"}]},',
+		'  "analyse": {"prompt":"","sample":"faulty line\\nfaulty line","error":"","fix":""},',
+		'  "evaluate": {"prompt":"","for":["one point"],"against":["one point"],"decision":""},',
+		'  "justify": {"prompt":"","claim":"","evidence":"","reasoning":""},',
+		'  "create": {"prompt":"","goal":"","steps":"","check":""}',
 		'}',
 		'',
 		'check: one question for each main section, four choices, and the correct letter in a different position each time.',
 		'identify: four different words, each with its own definition.',
 		'describe: two or three gaps written as {{1}}, {{2}}, and the missing words in wordBank in blank order.',
-		'explain through justify: one question each, answered in a couple of sentences.',
-		'create: one task that asks the student to make something new.',
+		'explain: Because, But, and So. Those three fields are the teacher answers. Do not put them in the prompt.',
+		'apply: 3 or 4 steps from the lesson. step is printed. happens is the teacher answer for that step.',
+		'analyse: sample is a short faulty example, one line per row. error and fix are teacher-only.',
+		'evaluate: for, against, and decision are the teacher key. Students write their own points.',
+		'justify: claim, evidence, and reasoning are the teacher key.',
+		'create: goal, steps, and check are the teacher key for a plan the student will make.',
 		'',
 		`Unit: ${input.unitTitle}`,
 		`Lesson ${input.lessonNumber} of ${input.lessonCount}, week ${input.weekNumber}`,

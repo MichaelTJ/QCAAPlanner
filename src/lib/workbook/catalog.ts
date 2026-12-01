@@ -220,6 +220,71 @@ export const WORKBOOK_ACTIVITY_EXAMPLES: Record<WorkbookActivityKind, WorkbookAc
 		lines: 3,
 		modelAnswer: 'Example CTAs: Book a table / Get a quote.'
 	},
+	odd_one_out: {
+		type: 'odd_one_out',
+		title: 'Odd one out',
+		prompt: 'Which item is not a hardware part?',
+		options: ['mCore', 'DC motor', 'Chassis', 'Wait block'],
+		modelAnswer: 'Wait block. It is a program step, not hardware.'
+	},
+	mistake: {
+		type: 'mistake',
+		title: 'Find the mistake',
+		prompt: 'This drive should go forward, then turn. Circle the mistake.',
+		sample: 'Both motors forward\nWAIT 0 seconds\nTurn right',
+		modelAnswer: 'The wait is zero, so the robot never drives forward. Wait about 2 seconds.'
+	},
+	stems: {
+		type: 'stems',
+		title: 'Explain this',
+		prompt: 'Explain why the first drive should be slow.',
+		stems: ['Because', 'But', 'So'],
+		modelAnswer: 'Because high power makes the wheels slip. But too little power will not move the robot. So start low.'
+	},
+	cer: {
+		type: 'cer',
+		title: 'Justify a choice',
+		prompt: 'Justify a low motor power for the first drive.',
+		modelAnswer: 'Claim: Low power is safer. Evidence: High power makes the wheels slip. Reasoning: A slow start is easier to stop.'
+	},
+	balance: {
+		type: 'balance',
+		title: 'Evaluate this',
+		prompt: 'Is full power a good choice for a slow search?',
+		leftLabel: 'For',
+		rightLabel: 'Against',
+		lines: 3,
+		modelAnswer: 'For: The path finishes quickly. Against: The robot is too fast to search. Decision: No.'
+	},
+	frayer: {
+		type: 'frayer',
+		title: 'Describe a term',
+		prompt: 'Describe this term in the four boxes.',
+		term: 'Actuator',
+		modelAnswer: 'Definition: Turns power into motion. Features: Driven by the mCore. Example: DC motor. Non-example: The mCore board.'
+	},
+	trace: {
+		type: 'trace',
+		title: 'Apply this',
+		prompt: 'Write what happens at each step.',
+		steps: ['Both motors at power 80', 'Wait 2 seconds', 'Both motors off'],
+		modelAnswer: '1. The robot creeps forward. 2. It travels a short way. 3. It stops.'
+	},
+	join: {
+		type: 'join',
+		title: 'Draw a line',
+		prompt: 'Draw a line from each word to its meaning. The meanings are jumbled.',
+		left: ['mCore', 'Actuator'],
+		right: ['Turns power into motion', 'The control board'],
+		modelAnswer: '1-B mCore is the control board. 2-A An actuator turns power into motion.'
+	},
+	brief: {
+		type: 'brief',
+		title: 'Plan something new',
+		prompt: 'Plan a straight drive and a stop.',
+		parts: ['Goal', 'Steps', 'How I will check'],
+		modelAnswer: 'Goal: Travel straight, then stop. Steps: Both motors forward, wait, both off. Check: It stops at the end of the path.'
+	},
 	prose: {
 		type: 'prose',
 		title: 'Notes (last resort)',

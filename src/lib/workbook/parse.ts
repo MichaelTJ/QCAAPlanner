@@ -625,6 +625,83 @@ function coerceActivity(kind: WorkbookActivityKind, raw: Record<string, unknown>
 				lines: asPositiveInt(raw.lines, WRITE_LINES_PER_SENTENCE)
 			};
 		}
+		case 'odd_one_out': {
+			const options = asStringArray(raw.options ?? raw.items ?? raw.choices);
+			return {
+				type: 'odd_one_out',
+				...base,
+				options: options.length ? options.slice(0, 4) : ['Option A', 'Option B', 'Option C']
+			};
+		}
+		case 'mistake':
+			return {
+				type: 'mistake',
+				...base,
+				sample: asString(raw.sample ?? raw.text ?? raw.example) || 'Look at this example.'
+			};
+		case 'stems': {
+			const stems = asStringArray(raw.stems);
+			return {
+				type: 'stems',
+				...base,
+				stems: stems.length ? stems.slice(0, 4) : ['Because', 'But', 'So']
+			};
+		}
+		case 'cer':
+			return { type: 'cer', ...base };
+		case 'balance':
+			return {
+				type: 'balance',
+				...base,
+				leftLabel: asString(raw.leftLabel) || 'For',
+				rightLabel: asString(raw.rightLabel) || 'Against',
+				lines: asPositiveInt(raw.lines, 3, 6)
+			};
+		case 'frayer':
+			return {
+				type: 'frayer',
+				...base,
+				term: asString(raw.term ?? raw.word) || 'Term'
+			};
+		case 'trace': {
+			const steps = Array.isArray(raw.steps)
+				? raw.steps
+						.map((step) =>
+							typeof step === 'string'
+								? step
+								: asString(
+										step != null && typeof step === 'object'
+											? ((step as Record<string, unknown>).step ??
+													(step as Record<string, unknown>).given)
+											: step
+									)
+						)
+						.filter(Boolean)
+				: [];
+			return {
+				type: 'trace',
+				...base,
+				steps: steps.length ? steps.slice(0, 6) : ['Step 1', 'Step 2', 'Step 3']
+			};
+		}
+		case 'join': {
+			const left = asStringArray(raw.left ?? raw.terms);
+			const right = asStringArray(raw.right ?? raw.matches);
+			return {
+				type: 'join',
+				...base,
+				left: left.length ? left.slice(0, 6) : ['Item 1', 'Item 2', 'Item 3'],
+				right: right.length ? right.slice(0, 6) : ['Match A', 'Match B', 'Match C']
+			};
+		}
+		case 'brief': {
+			const parts = asStringArray(raw.parts);
+			return {
+				type: 'brief',
+				...base,
+				parts: parts.length ? parts.slice(0, 4) : ['Goal', 'Steps', 'How I will check']
+			};
+		}
 		case 'prose':
 		default:
 			return {

@@ -217,6 +217,35 @@ function workbookPreviewLines(spec: WorkbookActivity): string[] {
 		case 'prose':
 			lines.push(spec.text);
 			break;
+		case 'odd_one_out':
+			lines.push(`Circle the odd one out: ${spec.options.join(' · ')}`);
+			break;
+		case 'mistake':
+			lines.push('Circle the mistake in the sample, then write the correction.');
+			break;
+		case 'stems':
+			lines.push(spec.stems.join(' / '));
+			break;
+		case 'cer':
+			lines.push('Claim · Evidence · Reasoning');
+			break;
+		case 'balance':
+			lines.push(`${spec.leftLabel} / ${spec.rightLabel}, then a decision`);
+			break;
+		case 'frayer':
+			lines.push(`Four boxes for ${spec.term}: definition, features, example, non-example`);
+			break;
+		case 'trace':
+			lines.push('Write what happens at each step:');
+			spec.steps.slice(0, 6).forEach((step) => lines.push(`• ${step}`));
+			break;
+		case 'join':
+			lines.push('Draw a line from each item to its match.');
+			spec.left.forEach((item, index) => lines.push(`${index + 1}. ${item}`));
+			break;
+		case 'brief':
+			lines.push(spec.parts.join(' · '));
+			break;
 		default:
 			lines.push('See student workbook');
 	}

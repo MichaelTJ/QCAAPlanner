@@ -2,6 +2,10 @@
 
 Line cap: 300
 
+## 2026-12 — Printed workbook layouts beyond lined writing
+
+Version 2 can print Because/But/So, a step trace, find-the-mistake, for and against, claim-evidence-reasoning, and a goal/steps/check plan. Odd one out, a four-box definition, and draw-a-line matching are in the workbook catalog as well. Lined writing remains when a task does not use one of those shapes.
+
 ## 2026-12 — Version 2 is the lesson-plans default
 
 Workbook generation writes the lesson first, then activities from identify through create. Version 1 remains on the tab for the one-shot ASPIRE script plus enrich. The overnight batch stays on version 1.

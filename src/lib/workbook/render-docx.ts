@@ -14,6 +14,7 @@ import {
 	convertInchesToTwip
 } from 'docx';
 import { WRITE_LINES_PER_SENTENCE, type WorkbookActivity, type WorkbookCell, type WorkbookSitemapNode } from './types';
+import { renderPaperActivity } from './render-paper';
 
 type DocChild = Paragraph | Table;
 
@@ -1148,6 +1149,17 @@ function renderBody(activity: WorkbookActivity): DocChild[] {
 				...paragraphs(activity.text),
 				...writeLines(Math.max(WRITE_LINES_PER_SENTENCE, activity.lines ?? 4))
 			];
+
+		case 'odd_one_out':
+		case 'mistake':
+		case 'stems':
+		case 'cer':
+		case 'balance':
+		case 'frayer':
+		case 'trace':
+		case 'join':
+		case 'brief':
+			return renderPaperActivity(activity) ?? [];
 
 		default:
 			return [para('Unsupported workbook activity.')];

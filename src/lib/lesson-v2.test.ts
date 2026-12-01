@@ -107,6 +107,71 @@ describe('assembleV2Lesson', () => {
 		}
 	});
 
+	it('turns the upper rungs into paper layouts and still accepts a plain written answer', () => {
+		const lesson = assembleV2Lesson({
+			lessonNumber: 1,
+			core: CORE,
+			activitiesRaw: {
+				...ACTIVITIES,
+				explain: {
+					prompt: 'Explain how the robot starts moving.',
+					because: 'The mCore sends power to the motors.',
+					but: 'The wheels slip if the power is too high.',
+					so: 'A low power keeps the first drive controlled.'
+				},
+				apply: {
+					prompt: 'What happens on this slow drive?',
+					steps: [
+						{ step: 'Both motors at power 80', happens: 'The robot creeps forward.' },
+						{ step: 'Wait 2 seconds', happens: 'It travels a short distance.' }
+					]
+				},
+				analyse: {
+					prompt: 'Find the mistake in this drive plan.',
+					sample: 'WAIT 0 seconds\nThen turn',
+					error: 'The wait is zero, so the robot never drives.',
+					fix: 'Wait long enough for the forward move.'
+				},
+				evaluate: {
+					prompt: 'Is full power a good choice for a slow search?',
+					for: ['It finishes the path quickly.'],
+					against: ['It is too fast to search carefully.'],
+					decision: 'No. Use a low power.'
+				},
+				justify: {
+					prompt: 'Justify a low motor power for the first drive.',
+					claim: 'Low power is the safer first drive.',
+					evidence: 'High power makes the wheels slip.',
+					reasoning: 'A slow start is easier to stop.'
+				},
+				create: {
+					prompt: 'Plan a straight drive and a stop.',
+					goal: 'Travel in a straight line, then stop.',
+					steps: 'Both motors forward, wait, then both motors off.',
+					check: 'The robot stops at the end of the path.'
+				}
+			},
+			resources: 'mBot kits',
+			lastGenerated: '2026-12-01T00:00:00.000Z',
+			model: 'gemini-test'
+		});
+		const kinds = lesson.enhance.activities.map((activity) => activity.workbookSpec?.type);
+		assert.deepEqual(kinds, [
+			'written',
+			'table',
+			'cloze',
+			'stems',
+			'trace',
+			'mistake',
+			'balance',
+			'cer',
+			'brief'
+		]);
+		const explain = lesson.enhance.activities[3];
+		assert.match(explain?.teacherAnswerKey ?? '', /Because: The mCore/);
+		assert.equal(explain?.workbookSpec?.type === 'stems' ? explain.workbookSpec.stems.join(',') : '', 'Because,But,So');
+	});
+
 	it('rejects a reply that does not climb the ladder', () => {
 		assert.throws(
 			() =>

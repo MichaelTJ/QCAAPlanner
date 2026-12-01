@@ -22,6 +22,15 @@ export const WORKBOOK_ACTIVITY_KINDS = [
 	'storyboard',
 	'annotate',
 	'sort',
+	'odd_one_out',
+	'mistake',
+	'stems',
+	'cer',
+	'balance',
+	'frayer',
+	'trace',
+	'join',
+	'brief',
 	'media',
 	'prose'
 ] as const;
@@ -75,7 +84,8 @@ export const WORKBOOK_ACTIVITY_CATALOG: WorkbookActivityMeta[] = [
 		label: 'Written response',
 		whenToUse:
 			'Numbered reasons, short sentences, long justifications, 3-2-1 exit tickets — lines with optional starter/sections.',
-		whenNotToUse: 'Do not use when the response is a filled table, tick list, or diagram.',
+		whenNotToUse:
+			'Do not use for a table, tick list, diagram, odd one out, find-the-mistake, Because/But/So, claim-evidence-reasoning, for/against, a four-box definition, a step trace, line matching, or a goal/steps/check plan.',
 		minutes: 6,
 		grouping: 'solo'
 	},
@@ -199,6 +209,83 @@ export const WORKBOOK_ACTIVITY_CATALOG: WorkbookActivityMeta[] = [
 		whenToUse: 'Record prompt → output → critique/refine when using generative AI.',
 		whenNotToUse: 'Do not use for non-AI tasks.',
 		minutes: 8,
+		grouping: 'solo'
+	},
+	{
+		kind: 'odd_one_out',
+		label: 'Odd one out',
+		whenToUse:
+			'Three or four items where one does not belong. Students circle that box and write why.',
+		whenNotToUse: 'Do not use when every item is a definition to match, or when the answer is a paragraph.',
+		minutes: 4,
+		grouping: 'solo'
+	},
+	{
+		kind: 'mistake',
+		label: 'Find the mistake',
+		whenToUse:
+			'A short faulty sample (steps, code, or a claim). Students circle the error and write the correction.',
+		whenNotToUse: 'Do not use for a correct worked example, or when there is nothing to circle.',
+		minutes: 5,
+		grouping: 'solo'
+	},
+	{
+		kind: 'stems',
+		label: 'Because / But / So',
+		whenToUse: 'Explain one idea in three linked sentences: Because, But, So.',
+		whenNotToUse: 'Do not use for a list of unrelated facts or a long design.',
+		minutes: 5,
+		grouping: 'solo'
+	},
+	{
+		kind: 'cer',
+		label: 'Claim, evidence, reasoning',
+		whenToUse: 'Justify a choice in three boxes: claim, evidence from the lesson, reasoning.',
+		whenNotToUse: 'Do not use for a tick list or a match.',
+		minutes: 5,
+		grouping: 'solo'
+	},
+	{
+		kind: 'balance',
+		label: 'For and against',
+		whenToUse: 'Judge an idea by writing points for and against, then a decision.',
+		whenNotToUse: 'Do not use when there is only one side, or when students only tick a scale.',
+		minutes: 5,
+		grouping: 'either'
+	},
+	{
+		kind: 'frayer',
+		label: 'Four-box definition',
+		whenToUse:
+			'Describe one term in four boxes: definition, features, example, non-example.',
+		whenNotToUse: 'Do not use to match several words, or to fill gaps in a paragraph.',
+		minutes: 6,
+		grouping: 'solo'
+	},
+	{
+		kind: 'trace',
+		label: 'Step trace',
+		whenToUse:
+			'Apply a procedure. Each step is printed. Students write what happens on that step.',
+		whenNotToUse: 'Do not use when the student must invent the steps. That is a plan.',
+		minutes: 5,
+		grouping: 'solo'
+	},
+	{
+		kind: 'join',
+		label: 'Draw a line',
+		whenToUse:
+			'Match each item to one partner by drawing a line. Put the partners in a jumbled order.',
+		whenNotToUse: 'Do not use for more than six pairs. Do not also print a letter bank.',
+		minutes: 4,
+		grouping: 'solo'
+	},
+	{
+		kind: 'brief',
+		label: 'Goal, steps, check',
+		whenToUse: 'Create something new. Students write the goal, the steps, and how they will check it.',
+		whenNotToUse: 'Do not use for a one-sentence explanation.',
+		minutes: 6,
 		grouping: 'solo'
 	},
 	{
@@ -428,6 +515,62 @@ export interface WorkbookProse extends WorkbookBase {
 	lines?: number;
 }
 
+/** Circle the one item that does not belong, then say why. */
+export interface WorkbookOddOneOut extends WorkbookBase {
+	type: 'odd_one_out';
+	options: string[];
+}
+
+/** A faulty sample to circle, then a correction. */
+export interface WorkbookMistake extends WorkbookBase {
+	type: 'mistake';
+	sample: string;
+}
+
+/** Labeled sentence stems, usually Because / But / So. */
+export interface WorkbookStems extends WorkbookBase {
+	type: 'stems';
+	stems: string[];
+}
+
+/** Claim, evidence, and reasoning, each in its own box. */
+export interface WorkbookCer extends WorkbookBase {
+	type: 'cer';
+}
+
+/** Two columns and a decision line. */
+export interface WorkbookBalance extends WorkbookBase {
+	type: 'balance';
+	leftLabel: string;
+	rightLabel: string;
+	lines: number;
+}
+
+/** Definition, features, example, and non-example for one term. */
+export interface WorkbookFrayer extends WorkbookBase {
+	type: 'frayer';
+	term: string;
+}
+
+/** Printed steps. Students write what happens at each one. */
+export interface WorkbookTrace extends WorkbookBase {
+	type: 'trace';
+	steps: string[];
+}
+
+/** Numbered items on the left, lettered partners on the right. Students draw lines. */
+export interface WorkbookJoin extends WorkbookBase {
+	type: 'join';
+	left: string[];
+	right: string[];
+}
+
+/** Goal, steps, and a check for something the student will make. */
+export interface WorkbookBrief extends WorkbookBase {
+	type: 'brief';
+	parts: string[];
+}
+
 export type WorkbookActivity =
 	| WorkbookTable
 	| WorkbookWritten
@@ -447,7 +590,16 @@ export type WorkbookActivity =
 	| WorkbookSitemap
 	| WorkbookAiPromptLog
 	| WorkbookMedia
-	| WorkbookProse;
+	| WorkbookProse
+	| WorkbookOddOneOut
+	| WorkbookMistake
+	| WorkbookStems
+	| WorkbookCer
+	| WorkbookBalance
+	| WorkbookFrayer
+	| WorkbookTrace
+	| WorkbookJoin
+	| WorkbookBrief;
 
 export function resolveWorkbookKind(value: unknown): WorkbookActivityKind | undefined {
 	const raw = String(value ?? '')
@@ -505,7 +657,25 @@ Nest children under parents — not a flat sibling list.`,
 	media: `{"type":"media","title","prompt","modelAnswer","medium":"youtube"|"website","name","creator"?,"url"?,"searchTerms"?,"lines"?}
 youtube: searchTerms ONLY — never invent youtube.com URLs. website: url only from stimulusBank.`,
 	prose: `{"type":"prose","title","prompt","modelAnswer","text","lines"?}
-Almost never correct — only if no other kind fits.`
+Almost never correct — only if no other kind fits.`,
+	odd_one_out: `{"type":"odd_one_out","title","prompt","modelAnswer","options":[string,string,string,string]}
+3 or 4 options. modelAnswer names the odd one and why. Do not mark it on the sheet.`,
+	mistake: `{"type":"mistake","title","prompt","modelAnswer","sample":"faulty lines separated by newlines"}
+sample is what the student circles. modelAnswer names the error and the fix.`,
+	stems: `{"type":"stems","title","prompt","modelAnswer","stems":["Because","But","So"]}
+Students write on the lines. modelAnswer holds the three sentences.`,
+	cer: `{"type":"cer","title","prompt","modelAnswer"}
+Three boxes print: Claim, Evidence, Reasoning. modelAnswer fills them for the teacher.`,
+	balance: `{"type":"balance","title","prompt","modelAnswer","leftLabel"?,"rightLabel"?,"lines"?}
+Default labels are For and Against. modelAnswer lists both sides and the decision.`,
+	frayer: `{"type":"frayer","title","prompt","modelAnswer","term"}
+Four boxes: Definition, Features, Example, Non-example. term is printed. modelAnswer fills the boxes.`,
+	trace: `{"type":"trace","title","prompt","modelAnswer","steps":[string]}
+steps are printed and locked. modelAnswer is what happens at each step, in order.`,
+	join: `{"type":"join","title","prompt","modelAnswer","left":[string],"right":[string]}
+right MUST already be jumbled, not paired in order with left. modelAnswer uses the printed letters, such as "1-C, 2-A". Same count both sides, 3 to 6.`,
+	brief: `{"type":"brief","title","prompt","modelAnswer","parts"?:["Goal","Steps","How I will check"]}
+Students fill each part. modelAnswer is the teacher plan.`
 };
 
 /** Kind-specific enrich snippet (one activity). */
@@ -551,12 +721,22 @@ export function workbookChoosePassPrompt(): string {
    (Provide a bank to scramble; slots are empty — never print items already ranked.)
 5. Tick list of criteria/features? → checklist
 6. Fill missing words inside an English sentence? → cloze
-7. Rate on a numbered scale then justify? → continuum
-8. Only-A / both / only-B compare? → overlap
-9. Open sketch with required labels (not UI chrome)? → graphic
-10. Numbered reasons / short or long writing / 3-2-1 sections? → written
+7. Circle the one item that does not belong, then say why? → odd_one_out
+8. A short faulty sample to circle and correct? → mistake
+9. Explain in Because / But / So? → stems
+10. Justify with a claim, evidence, and reasoning? → cer
+11. Weigh for and against, then decide? → balance
+12. One term in four boxes (definition, features, example, non-example)? → frayer
+13. Given steps, students write what happens? → trace
+14. Draw a line from each item to a jumbled partner? → join
+    right is already jumbled. modelAnswer is "1-C, 2-A" using the printed letters.
+15. Plan something to make (goal, steps, check)? → brief
+16. Rate on a numbered scale then justify? → continuum
+17. Only-A / both / only-B compare? → overlap
+18. Open sketch with required labels (not UI chrome)? → graphic
+19. Numbered reasons / short or long writing / 3-2-1 sections? → written
     (For 3-2-1 use sections: [{label, lines}, …] — not a flat numbered list.)
-11. Nothing else fits → prose (rare)
+20. Nothing else fits → prose (rare)
 
 Rules:
 - title must be the student-facing heading for THIS task (never the filler "Workbook task").
