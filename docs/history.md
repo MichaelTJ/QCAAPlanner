@@ -2,13 +2,17 @@
 
 Line cap: 300
 
+## 2026-12 — Batch wait writes version 2 workbooks
+
+`npm run lessons:batch:wait` writes the lesson and the workbook together, then keeps going through rate limits. It uses `data/lesson-batch-v2-progress.json` and does not run the old enrich pass. The other batch commands stay on version 1.
+
 ## 2026-12 — Printed workbook layouts beyond lined writing
 
 Version 2 can print Because/But/So, a step trace, find-the-mistake, for and against, claim-evidence-reasoning, and a goal/steps/check plan. Odd one out, a four-box definition, and draw-a-line matching are in the workbook catalog as well. Lined writing remains when a task does not use one of those shapes.
 
 ## 2026-12 — Version 2 is the lesson-plans default
 
-Workbook generation writes the lesson first, then activities from identify through create. Version 1 remains on the tab for the one-shot ASPIRE script plus enrich. The overnight batch stays on version 1.
+Workbook generation writes the lesson first, then activities from identify through create. Version 1 remains on the tab for the one-shot ASPIRE script plus enrich.
 
 ## 2026-12 — Combined 9–10 is its own catalogue
 

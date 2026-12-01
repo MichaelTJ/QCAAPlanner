@@ -15,7 +15,8 @@
  *   npm run lessons:batch
  *   npm run lessons:batch:status
  *   npm run lessons:batch -- --dry-run
- *   npm run lessons:batch:wait
+ *   npm run lessons:batch:wait          version 2 workbooks; waits through rate limits
+ *   npm run lessons:batch:v2:status
  *   npm run lessons:batch:upgrade
  *   npm run lessons:batch:upgrade:wait
  *   npm run lessons:batch -- --unit unit-7-1-digital-literacy
@@ -52,7 +53,7 @@ import {
 } from './lesson-batch-shared';
 
 const ROOT = process.cwd();
-const PROGRESS_PATH = path.join(ROOT, 'data', 'lesson-batch-progress.json');
+let PROGRESS_PATH = path.join(ROOT, 'data', 'lesson-batch-progress.json');
 const BATCH_MODELS = MODEL_CASCADE.map((model) => ({ id: model.id, label: model.label }));
 const ENRICH_MODELS = ENRICH_MODEL_CASCADE.map((model) => ({ id: model.id, label: model.label }));
 const ENRICH_IDS = new Set(ENRICH_MODELS.map((model) => model.id));
@@ -178,9 +179,13 @@ async function generateWeek(
 	plan: UnitPlan,
 	weekNumber: number,
 	mode: 'generate' | 'enrich',
-	models?: CascadeModel[]
+	models?: CascadeModel[],
+	useV2 = false
 ) {
-	return generateWeekLessons(weekRequest(plan, weekNumber, mode, models));
+	return generateWeekLessons({
+		...weekRequest(plan, weekNumber, mode, models),
+		...(useV2 ? { generator: 'v2' as const } : {})
+	});
 }
 
 function resetDailyQuota(progress: ProgressFile) {
@@ -363,6 +368,7 @@ async function main() {
 	const dryRun = argFlag('dry-run');
 	const statusOnly = argFlag('status');
 	const wait = argFlag('wait');
+	const useV2 = argFlag('v2');
 	const force = argFlag('force');
 	const upgrade = argFlag('upgrade');
 	const onlyUnit = argValue('unit');
@@ -378,6 +384,9 @@ async function main() {
 			log(`  ${model}: too many requests on every key (per-minute limit). Waiting ${formatWait(waitMs)} then retrying (${round}/3)…`)
 	});
 
+	if (useV2) {
+		PROGRESS_PATH = path.join(ROOT, 'data', 'lesson-batch-v2-progress.json');
+	}
 	const progress = await loadProgress();
 	resetDailyQuota(progress);
 	if (progress.exhaustedModels?.length && !Object.keys(progress.unavailableUntil ?? {}).length) {
@@ -395,7 +404,9 @@ async function main() {
 	}
 
 	log(
-		`API accounts: ${geminiAccountCount()}. Pacing: ${paceMs / 1000}s between calls per model per key (--pace-sec); per-minute 429s wait and retry, daily 429s skip the model until Pacific midnight. Generate: ${BATCH_MODELS.map((m) => m.id).join(' → ')}. First week Standard ${LESSON_REQUEST_TIMEOUT_MS / 1000}s; later weeks Flex ${FLEX_REQUEST_TIMEOUT_MS / 60000} min on last success. Enrich: ${ENRICH_MODELS.map((m) => m.id).join(' → ')} Standard ${ENRICH_ACTIVITY_TIMEOUT_MS / 1000}s/activity. Units: ${filtered.length}. Progress: ${PROGRESS_PATH}`
+		useV2
+			? `Version 2 workbooks. API accounts: ${geminiAccountCount()}. Pacing: ${paceMs / 1000}s between calls per model per key. Generate writes the lesson and the workbook together — no separate enrich pass. Models: ${BATCH_MODELS.map((m) => m.id).join(' → ')}. Units: ${filtered.length}. Progress: ${PROGRESS_PATH}`
+			: `API accounts: ${geminiAccountCount()}. Pacing: ${paceMs / 1000}s between calls per model per key (--pace-sec); per-minute 429s wait and retry, daily 429s skip the model until Pacific midnight. Generate: ${BATCH_MODELS.map((m) => m.id).join(' → ')}. First week Standard ${LESSON_REQUEST_TIMEOUT_MS / 1000}s; later weeks Flex ${FLEX_REQUEST_TIMEOUT_MS / 60000} min on last success. Enrich: ${ENRICH_MODELS.map((m) => m.id).join(' → ')} Standard ${ENRICH_ACTIVITY_TIMEOUT_MS / 1000}s/activity. Units: ${filtered.length}. Progress: ${PROGRESS_PATH}`
 	);
 
 	let pendingGenerate = 0;
@@ -437,7 +448,7 @@ async function main() {
 						wp.enrich = 'pending';
 						delete wp.enrichModel;
 					}
-				} else if (hasLessons && wp.generate !== 'done') {
+				} else if (!useV2 && hasLessons && wp.generate !== 'done') {
 					wp.generate = 'done';
 				}
 			}
@@ -445,6 +456,7 @@ async function main() {
 				wp.generateModel = week.lessons?.find((lesson) => lesson.generatedWith)?.generatedWith;
 			}
 			if (
+				!useV2 &&
 				hasLessons &&
 				wp.generate === 'done' &&
 				wp.enrich !== 'done' &&
@@ -454,20 +466,38 @@ async function main() {
 				wp.enrich = 'done';
 				wp.enrichModel = week.lessons[0].enrichedWith;
 			}
-			if (!wp.enrichModel) {
+			if (!wp.enrichModel && !useV2) {
 				wp.enrichModel = week.lessons?.find((lesson) => lesson.enrichedWith)?.enrichedWith;
+			}
+			if (useV2) {
+				const v2Lessons =
+					hasLessons &&
+					(week.lessons ?? []).every((lesson) => lesson.generatorVersion === 'v2');
+				if (!(force && !upgrade)) {
+					if (v2Lessons) {
+						wp.generate = 'done';
+						wp.generateModel =
+							week.lessons?.find((lesson) => lesson.generatedWith)?.generatedWith ??
+							wp.generateModel;
+					} else {
+						wp.generate = wp.generate === 'error' ? 'error' : 'pending';
+						delete wp.generateModel;
+					}
+				}
+				wp.enrich = 'skipped';
 			}
 			const treatAsPendingUpgrade = upgrade && weekNeedsUpgrade(wp);
 			if (wp.generate !== 'done' || treatAsPendingUpgrade) pendingGenerate += 1;
-			else if (wp.enrich !== 'done') pendingEnrich += 1;
+			else if (wp.enrich !== 'done' && wp.enrich !== 'skipped') pendingEnrich += 1;
 			else if (weekNeedsUpgrade(wp)) doneNeedsUpgrade += 1;
 			else doneBest += 1;
 		}
 	}
 
-	if (!progress.lastGenerateModel) {
+	if (!progress.lastGenerateModel || (useV2 && doneBest === 0)) {
 		const ids = Object.values(progress.units).flatMap((entry) =>
 			Object.values(entry.weeks)
+				.filter((wp) => wp.generate === 'done')
 				.map((wp) => wp.generateModel)
 				.filter((id): id is string => Boolean(id))
 		);
@@ -630,7 +660,7 @@ async function main() {
 								? `  Week ${weekNumber} enrich with ${modelLabel} (one activity at a time)…`
 								: `  Week ${weekNumber} generate with ${modelLabel}…`
 						);
-						const result = await generateWeek(plan, weekNumber, mode, models);
+						const result = await generateWeek(plan, weekNumber, mode, models, useV2);
 						week.lessons = result.lessons;
 						plan.teachingSequence = plan.teachingSequence.slice();
 						await saveUnitPlan(plan);
@@ -638,6 +668,7 @@ async function main() {
 							wp.generate = 'done';
 							wp.generateModel = result.model;
 							progress.lastGenerateModel = result.model;
+							if (useV2) wp.enrich = 'skipped';
 						} else {
 							wp.enrich = 'done';
 							wp.enrichModel = result.model;
@@ -779,7 +810,7 @@ async function main() {
 				if (stop === 'quota') return;
 			}
 			if (wp.generate !== 'done') continue;
-			if (wp.enrich !== 'done') {
+			if (!useV2 && wp.enrich !== 'done') {
 				const stop = await runStep('enrich');
 				if (stop === 'quota') return;
 			}

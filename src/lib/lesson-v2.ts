@@ -1,3 +1,4 @@
+import { combinedPathwayNote } from './curriculum/combined-digital-design';
 import { createId, LESSON_ACTIVITY_MAX_MINUTES, LESSON_DURATION_MINUTES } from './defaults';
 import type { LessonActivity, LessonActivityStage, LessonPlan } from './types';
 import { parseWorkbookActivity } from './workbook/parse';
@@ -507,6 +508,7 @@ export function buildV2CorePrompt(input: V2PromptContext): string {
 		`Unit: ${input.unitTitle}`,
 		`Year: ${input.yearLevel}`,
 		`Subject: ${input.subject}`,
+		combinedPathwayNote(input.subject),
 		input.description ? `Unit description:\n${input.description}` : '',
 		`Week ${input.weekNumber}`,
 		input.outlineTheme ? `Outline: ${input.outlineTheme}` : '',
@@ -558,6 +560,7 @@ export function buildV2ActivitiesPrompt(input: V2PromptContext & { core: string 
 		'justify: claim, evidence, and reasoning are the teacher key.',
 		'create: goal, steps, and check are the teacher key for a plan the student will make.',
 		'',
+		combinedPathwayNote(input.subject),
 		`Unit: ${input.unitTitle}`,
 		`Lesson ${input.lessonNumber} of ${input.lessonCount}, week ${input.weekNumber}`,
 		input.nextWeekOutlineTheme ? `Next week: ${input.nextWeekOutlineTheme}` : '',

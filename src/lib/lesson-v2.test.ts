@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { assembleV2Lesson, coreFromModelText, V2_LADDER } from './lesson-v2';
+import {
+	assembleV2Lesson,
+	buildV2ActivitiesPrompt,
+	buildV2CorePrompt,
+	coreFromModelText,
+	V2_LADDER,
+	type V2PromptContext
+} from './lesson-v2';
 
 const CORE = `## Motors and the mCore
 
@@ -66,6 +73,49 @@ describe('coreFromModelText', () => {
 	it('unwraps a fence and a JSON markdown field', () => {
 		assert.equal(coreFromModelText('```markdown\n## Hello\n```'), '## Hello');
 		assert.equal(coreFromModelText('{"markdown":"## Hello"}'), '## Hello');
+	});
+});
+
+function promptContext(subject: string): V2PromptContext {
+	return {
+		unitTitle: 'Shared problem',
+		yearLevel: '9-10',
+		subject,
+		description: '',
+		weekNumber: 1,
+		lessonNumber: 1,
+		lessonCount: 3,
+		outlineTheme: '',
+		keyTeachingExperiences: '',
+		theory: '',
+		prac: '',
+		assessment: '',
+		resources: '',
+		nextWeekOutlineTheme: '',
+		priorLessons: [],
+		aiNotes: ''
+	};
+}
+
+describe('version 2 prompts on a combined subject', () => {
+	it('names both pathways for Digital and Design and stays quiet for one subject', () => {
+		const combined = promptContext('Digital and Design Technologies');
+		const prompts = [
+			buildV2CorePrompt(combined),
+			buildV2ActivitiesPrompt({ ...combined, core: CORE })
+		];
+		for (const prompt of prompts) {
+			assert.match(prompt, /Design pathway/);
+			assert.match(prompt, /Digital pathway/);
+			assert.match(prompt, /AC9TDE/);
+			assert.match(prompt, /AC9TDI/);
+		}
+		const digital = promptContext('Digital Technologies');
+		assert.doesNotMatch(buildV2CorePrompt(digital), /Design pathway/);
+		assert.doesNotMatch(
+			buildV2ActivitiesPrompt({ ...digital, core: CORE }),
+			/Design pathway/
+		);
 	});
 });
 
