@@ -2,6 +2,10 @@
 
 Line cap: 300
 
+## 2026-12 — Manual Arts band plans removed
+
+The Year 9–10 Manual Arts wood and metal band plans are no longer in the faculty. The overnight lesson batch already skipped them, and it still does.
+
 ## 2026-12 — Batch wait writes version 2 workbooks
 
 `npm run lessons:batch:wait` writes the lesson and the workbook together, then keeps going through rate limits. It uses `data/lesson-batch-v2-progress.json` and does not run the old enrich pass. The other batch commands stay on version 1.

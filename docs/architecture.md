@@ -18,7 +18,7 @@ UI Generate uses Standard tier. Batch generate may use Flex on the last successf
 
 ## Batch and agent bridge
 
-`scripts/generate-dt-lessons.ts` walks Digital / Design Technologies units, including the combined 9–10 subject, and not Manual Arts. Version 1 commands resume from `data/lesson-batch-progress.json`. `lessons:batch:wait` resumes from `data/lesson-batch-v2-progress.json`. Upgrade regenerates on 3.8 → 3.7 and re-enriches with Flash-Lite.
+`scripts/generate-dt-lessons.ts` walks the Digital Technologies and Design Technologies band plans, including the combined 9–10 subject. Manual Arts is not in the faculty. Version 1 commands resume from `data/lesson-batch-progress.json`. `lessons:batch:wait` resumes from `data/lesson-batch-v2-progress.json`. Upgrade regenerates on 3.8 → 3.7 and re-enriches with Flash-Lite.
 
 `scripts/lessons-agent.ts` writes the same prompts for an external model (e.g. Cursor subagent), then imports replies through the same parse path. Prompt/response files go under `data/agent-lessons/` (gitignored). Shared helpers live in `scripts/lesson-batch-shared.ts`.
 
