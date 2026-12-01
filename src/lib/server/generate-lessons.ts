@@ -18,6 +18,7 @@ import {
 	type GenerationResult,
 	type GenerationUsage
 } from '$lib/gemini-models';
+import { generateWeekLessonsV2 } from '$lib/server/generate-lessons-v2';
 import { parseJsonLenient } from '$lib/server/repair-json';
 import { combinedPathwayNote } from '$lib/curriculum/combined-digital-design';
 import {
@@ -620,6 +621,9 @@ ${MATERIALS_REQUIREMENTS}`;
 }
 
 export async function generateWeekLessons(request: LessonGenerateRequest) {
+	if (request.generator === 'v2') {
+		return generateWeekLessonsV2(request);
+	}
 	const settings = await getSettings();
 	const [levelPlan, unit] = await Promise.all([
 		getLevelPlan(request.levelPlanId),

@@ -63,6 +63,7 @@
 	let rangeUsage = $state<GenerationUsage | null>(null);
 	let rangeFinished = $state(false);
 
+	let generator = $state<'v1' | 'v2'>('v2');
 	let generatingLessonId = $state<string | null>(null);
 	let runMode = $state<'idle' | 'all' | 'range' | 'lesson' | 'enrich-all' | 'enrich-range' | 'enrich-lesson'>(
 		'idle'
@@ -323,7 +324,8 @@
 					weekContext: weekContext(week),
 					...(nextTheme ? { nextWeekOutlineTheme: nextTheme } : {}),
 					priorLessons: collectPriorLessons(opts.weekNumber),
-					existingLessons: opts.existingLessons ?? week.lessons ?? []
+					existingLessons: opts.existingLessons ?? week.lessons ?? [],
+					generator
 				})
 			});
 			const data = await res.json();
@@ -670,9 +672,10 @@
 		</button>
 	</div>
 	<p class="meta">
-		Generates {LESSONS_PER_WEEK} × {LESSON_DURATION_MINUTES}-min ASPIRE lessons per week after weekly
-		detail exists. Keep each Enhance activity to {LESSON_ACTIVITY_MAX_MINUTES} minutes or less. Include
-		teacherDoes and studentsDo so teacher and student documents can be derived later.
+		Generates {LESSONS_PER_WEEK} × {LESSON_DURATION_MINUTES}-min lessons per week after weekly detail
+		exists. Version 2 writes the lesson first, then workbook activities from identify up to create.
+		Version 1 writes the ASPIRE script, then enriches each activity. Keep each Enhance activity to
+		{LESSON_ACTIVITY_MAX_MINUTES} minutes or less.
 	</p>
 
 	{#if !hasWeeks || !hasWeeklyDetail}
@@ -681,6 +684,18 @@
 			assessment, or resources), then generate lesson plans.
 		</p>
 	{/if}
+
+	<div class="version-picker">
+		<span class="meta">Workbook version</span>
+		<label>
+			<input type="radio" name="workbook-version" value="v1" bind:group={generator} disabled={busy} />
+			Version 1 — ASPIRE script, then enrich each activity
+		</label>
+		<label>
+			<input type="radio" name="workbook-version" value="v2" bind:group={generator} disabled={busy} />
+			Version 2 — write the lesson, then activities from identify up to create
+		</label>
+	</div>
 
 	<label>
 		AI notes / feedback
@@ -891,6 +906,20 @@
 								<textarea bind:value={lesson.learningGoal} rows="2"></textarea>
 							</label>
 
+							<details open={Boolean(lesson.lessonContent)}>
+								<summary>Lesson</summary>
+								<label>
+									Lesson content
+									<textarea
+										rows="8"
+										value={lesson.lessonContent ?? ''}
+										oninput={(event) => {
+											lesson.lessonContent = event.currentTarget.value;
+										}}
+									></textarea>
+								</label>
+							</details>
+
 							<h4>Orientate</h4>
 							<label>
 								SMART start
@@ -1096,6 +1125,22 @@
 	.lesson-title-field {
 		flex: 1 1 12rem;
 		min-width: 10rem;
+	}
+
+	.version-picker {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		margin: 0.75rem 0;
+	}
+
+	.version-picker label {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: 0.45rem;
+		font-size: 0.9rem;
+		font-weight: 600;
 	}
 
 	.lesson-card h4 {

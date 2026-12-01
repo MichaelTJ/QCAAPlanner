@@ -14,12 +14,12 @@ import {
 	TableCell,
 	TableRow,
 	TextRun,
+	VerticalAlign,
 	WidthType,
 	convertInchesToTwip
 } from 'docx';
 import type {
 	LessonActivity,
-	LessonActivityStage,
 	LessonEnhancePath,
 	LessonPlan,
 	TeachingWeek,
@@ -29,25 +29,14 @@ import {
 	exitTicketFromSmartFinish,
 	workbookActivityFromLessonFields
 } from '$lib/workbook/parse';
-import {
-	renderWorkbookActivity,
-	renderWorkbookModelAnswer
-} from '$lib/workbook/render-docx';
+import { handwritingLines, renderWorkbookActivity } from '$lib/workbook/render-docx';
+import type { WorkbookActivity } from '$lib/workbook/types';
 
 type DocChild = Paragraph | Table;
 
 const PATH_LABEL: Record<LessonEnhancePath, string> = {
 	'skill-building': 'Skill-building (I Do / We Do / You Do)',
 	'knowledge-building': 'Knowledge-building (vocabulary / guided notes / generative)'
-};
-
-const STAGE_LABEL: Record<LessonActivityStage, string> = {
-	'i-do': 'I Do',
-	'we-do': 'We Do',
-	'you-do': 'You Do',
-	vocabulary: 'Vocabulary',
-	'guided-notes': 'Guided notes',
-	generative: 'Generative'
 };
 
 /** Teacher-management phrases that must not appear on the student sheet. */
@@ -86,23 +75,53 @@ function asICanGoal(lesson: LessonPlan): string {
 	return `I can ${goal.charAt(0).toLowerCase()}${goal.slice(1)}`;
 }
 
-function run(content: string, opts: { bold?: boolean; italics?: boolean; size?: number } = {}) {
+const INK = '1B3A4B';
+const MUTED = '5C7280';
+const PAGE = 9000;
+
+const READ = { fill: 'E7F3F7', accent: '1F6F8B' };
+const START = { fill: 'F3F0FA', accent: '5C4D7A' };
+const FINISH = { fill: 'F8F1E7', accent: '9A5B2F' };
+const ANSWER = { fill: 'FBF6E8', accent: '8A6A2F' };
+
+const ACTIVITY_BAND = {
+	recall: { fill: 'E7F3F7', accent: '1F6F8B', label: 'Recall' },
+	use: { fill: 'E6F5F0', accent: '0E7C66', label: 'Use' },
+	judge: { fill: 'FBF3E4', accent: 'B86E00', label: 'Judge' },
+	make: { fill: 'F8EBEB', accent: '9C3B4A', label: 'Make' }
+} as const;
+
+function run(
+	content: string,
+	opts: { bold?: boolean; italics?: boolean; size?: number; color?: string } = {}
+) {
 	return new TextRun({
 		text: content,
 		font: 'Arial',
 		size: opts.size ?? 22,
 		bold: opts.bold,
-		italics: opts.italics
+		italics: opts.italics,
+		color: opts.color
 	});
 }
 
 function para(
 	content: string,
-	opts: { bold?: boolean; italics?: boolean; after?: number; before?: number } = {}
+	opts: { bold?: boolean; italics?: boolean; after?: number; before?: number; size?: number; color?: string } = {}
 ): Paragraph {
 	return new Paragraph({
 		spacing: { after: opts.after ?? 120, before: opts.before ?? 0 },
-		children: [run(content, { bold: opts.bold, italics: opts.italics })]
+		children: [run(content, opts)]
+	});
+}
+
+function rich(
+	children: TextRun[],
+	opts: { after?: number; before?: number } = {}
+): Paragraph {
+	return new Paragraph({
+		spacing: { after: opts.after ?? 80, before: opts.before ?? 0 },
+		children
 	});
 }
 
@@ -118,52 +137,134 @@ function heading(content: string, level: (typeof HeadingLevel)[keyof typeof Head
 	return new Paragraph({
 		heading: level,
 		spacing: { before: level === HeadingLevel.HEADING_4 ? 280 : 240, after: 120 },
-		children: [run(content, { bold: true, size })]
+		children: [run(content, { bold: true, size, color: INK })]
 	});
 }
 
-function thinBoxBorders() {
-	const edge = { style: BorderStyle.SINGLE, size: 8, color: '666666' };
-	return { top: edge, bottom: edge, left: edge, right: edge };
+function kicker(label: string, color = INK): Paragraph {
+	return new Paragraph({
+		spacing: { before: 280, after: 80 },
+		children: [run(label.toUpperCase(), { bold: true, size: 18, color })]
+	});
 }
 
-/** Label + bordered box around the student-facing workbook widget (teacher preview). */
-function boxedStudentWorkbook(children: DocChild[]): DocChild[] {
-	if (!children.length) return [];
-	const width = 9000;
-	return [
-		para('Student workbook component', { bold: true, before: 140, after: 60 }),
-		new Table({
-			width: { size: width, type: WidthType.DXA },
-			columnWidths: [width],
-			rows: [
-				new TableRow({
-					cantSplit: true,
-					children: [
-						new TableCell({
-							borders: thinBoxBorders(),
-							width: { size: width, type: WidthType.DXA },
-							shading: { fill: 'F5F5F5', type: ShadingType.CLEAR, color: 'auto' },
-							margins: {
-								top: convertInchesToTwip(0.12),
-								bottom: convertInchesToTwip(0.12),
-								left: convertInchesToTwip(0.14),
-								right: convertInchesToTwip(0.14)
-							},
-							children
-						})
-					]
-				})
-			]
-		}),
-		para(' ', { after: 60 })
-	];
+type PanelTone = { fill: string; accent: string };
+
+function panel(children: DocChild[], tone: PanelTone): Table {
+	return new Table({
+		width: { size: PAGE, type: WidthType.DXA },
+		columnWidths: [PAGE],
+		rows: [
+			new TableRow({
+				children: [
+					new TableCell({
+						borders: {
+							top: { style: BorderStyle.SINGLE, size: 4, color: tone.accent },
+							bottom: { style: BorderStyle.SINGLE, size: 4, color: tone.accent },
+							right: { style: BorderStyle.SINGLE, size: 4, color: tone.accent },
+							left: { style: BorderStyle.SINGLE, size: 20, color: tone.accent }
+						},
+						width: { size: PAGE, type: WidthType.DXA },
+						margins: {
+							top: convertInchesToTwip(0.06),
+							bottom: convertInchesToTwip(0.08),
+							left: convertInchesToTwip(0.14),
+							right: convertInchesToTwip(0.12)
+						},
+						children: children.length ? children : [para(' ')]
+					})
+				]
+			})
+		]
+	});
+}
+
+function markdownRuns(line: string, color = INK): TextRun[] {
+	const source = workbookWording(line).replace(/`([^`]+)`/g, '$1');
+	const runs: TextRun[] = [];
+	const pattern = /\*\*([^*]+)\*\*|\*([^*]+)\*/g;
+	let cursor = 0;
+	for (const match of source.matchAll(pattern)) {
+		const index = match.index ?? 0;
+		if (index > cursor) runs.push(run(source.slice(cursor, index), { color }));
+		if (match[1]) runs.push(run(match[1], { bold: true, color }));
+		else if (match[2]) runs.push(run(match[2], { italics: true, color }));
+		cursor = index + match[0].length;
+	}
+	if (cursor < source.length) runs.push(run(source.slice(cursor), { color }));
+	return runs.length ? runs : [run(source, { color })];
+}
+
+function activityBand(activity: LessonActivity): (typeof ACTIVITY_BAND)[keyof typeof ACTIVITY_BAND] {
+	const title = activity.title.toLowerCase();
+	if (/^check\b|match the words|\bremember\b|\bidentify\b|\bdescribe\b/.test(title)) {
+		return ACTIVITY_BAND.recall;
+	}
+	if (/\bexplain\b|\bapply\b/.test(title)) return ACTIVITY_BAND.use;
+	if (/\banalyse\b|\banalyze\b|\bevaluate\b|\bjustify\b/.test(title)) return ACTIVITY_BAND.judge;
+	if (/\bcreate\b/.test(title)) return ACTIVITY_BAND.make;
+	if (activity.stage === 'vocabulary') return ACTIVITY_BAND.recall;
+	if (activity.stage === 'guided-notes' || activity.stage === 'i-do' || activity.stage === 'we-do') {
+		return ACTIVITY_BAND.use;
+	}
+	return ACTIVITY_BAND.judge;
 }
 
 function paragraphsFrom(content: string): Paragraph[] {
 	const trimmed = text(content);
 	if (!trimmed) return [];
 	return trimmed.split(/\r?\n/).map((line) => para(line || ' '));
+}
+
+/** True when two workbook strings are the same once spacing is ignored. */
+function sameWorkbookText(left: string, right: string): boolean {
+	const norm = (value: string) => value.replace(/\s+/g, ' ').trim().toLowerCase();
+	const a = norm(left);
+	const b = norm(right);
+	return a !== '' && a === b;
+}
+
+/** The lesson students read, set apart from the tasks that follow it. */
+function lessonContentBlocks(source: string): DocChild[] {
+	const raw = text(source);
+	if (!raw) return [];
+	const body: DocChild[] = [
+		rich(
+			[
+				run('READ', { bold: true, size: 18, color: '000000' }),
+				run('    The lesson', { size: 18, color: '000000' })
+			],
+			{ after: 120 }
+		)
+	];
+	for (const line of raw.replaceAll('\r\n', '\n').split('\n')) {
+		const trimmed = line.trim();
+		if (!trimmed || /^(-{3,}|\*{3,})$/.test(trimmed)) continue;
+		const headingMatch = /^(#{1,3})\s+(.*)$/.exec(trimmed);
+		if (headingMatch?.[2]) {
+			body.push(
+				para(workbookWording(headingMatch[2].replace(/[#*_]/g, '')), {
+					bold: true,
+					size: headingMatch[1].length <= 2 ? 26 : 22,
+					color: '000000',
+					before: 140,
+					after: 60
+				})
+			);
+			continue;
+		}
+		const isBullet = /^[-*]\s+/.test(trimmed);
+		body.push(
+			new Paragraph({
+				spacing: { after: 80 },
+				children: [
+					...(isBullet ? [run('•  ', { color: '000000' })] : []),
+					...markdownRuns(trimmed.replace(/^[-*]\s+/, ''), '000000')
+				]
+			})
+		);
+	}
+	return [panel(body, READ)];
 }
 
 function labeled(label: string, content: string): Paragraph[] {
@@ -246,16 +347,27 @@ function pageBreak(): Paragraph {
 	return new Paragraph({ children: [new PageBreak()] });
 }
 
-function writingLines(count: number): Paragraph[] {
-	return Array.from({ length: count }, () =>
-		new Paragraph({
-			spacing: { after: 160 },
-			border: {
-				bottom: { style: BorderStyle.SINGLE, size: 6, color: '888888', space: 1 }
-			},
-			children: [run(' ')]
-		})
-	);
+function writingLines(count: number): Table[] {
+	return [handwritingLines(count)];
+}
+
+/** Lines of handwriting for a short written task. Ladder titles set the count. */
+function writingRoom(title: string): number | undefined {
+	const name = title.trim().toLowerCase();
+	if (/^(describe|remember)\b/.test(name)) return 1;
+	if (/^explain\b/.test(name)) return 3;
+	if (/^apply\b/.test(name)) return 4;
+	if (/^(analyse|analyze)\b/.test(name)) return 5;
+	if (/^(evaluate|justify)\b/.test(name)) return 6;
+	if (/^create\b/.test(name)) return 8;
+	return undefined;
+}
+
+function withWritingRoom(activity: LessonActivity, spec: WorkbookActivity): WorkbookActivity {
+	if (spec.type !== 'written' || spec.numbered || spec.sections?.length) return spec;
+	const lines = writingRoom(activity.title);
+	if (lines == null) return spec;
+	return { ...spec, lines };
 }
 
 export function weeksWithLessons(plan: UnitPlan): TeachingWeek[] {
@@ -286,18 +398,12 @@ function looksLikeStageAlias(label: string): boolean {
 	);
 }
 
-function activityMeta(activity: LessonActivity): string {
-	const stage = STAGE_LABEL[activity.stage] ?? activity.stage;
+function activityTiming(activity: LessonActivity): string {
 	const rawLabel = text(activity.timeLabel);
-	// Prefer a real clock range; otherwise minutes. Never reprint stage text from timeLabel.
-	const timing = looksLikeClockRange(rawLabel)
-		? rawLabel
-		: activity.minutes
-			? `${activity.minutes} min`
-			: rawLabel && !looksLikeStageAlias(rawLabel)
-				? rawLabel
-				: '';
-	return [timing, stage].filter(Boolean).join('  ·  ');
+	if (looksLikeClockRange(rawLabel)) return rawLabel;
+	if (activity.minutes) return `${activity.minutes} min`;
+	if (rawLabel && !looksLikeStageAlias(rawLabel)) return rawLabel;
+	return '';
 }
 
 function resolveActivityWidget(activity: LessonActivity) {
@@ -318,11 +424,12 @@ function pageNumberFooter(label: string): Footer {
 			new Paragraph({
 				alignment: AlignmentType.RIGHT,
 				children: [
-					run(`${label}  ·  Page `, { size: 16, italics: true }),
+					run(`${label}  ·  Page `, { size: 16, italics: true, color: MUTED }),
 					new TextRun({
 						children: [PageNumber.CURRENT],
 						font: 'Arial',
-						size: 16
+						size: 16,
+						color: MUTED
 					})
 				]
 			})
@@ -338,80 +445,253 @@ function coverPage(opts: {
 	extra?: string[];
 }): Paragraph[] {
 	return [
-		para(opts.school, { bold: true, after: 80 }),
-		para(opts.eyebrow, { after: 200 }),
+		para(opts.school, { bold: true, after: 40, color: READ.accent, size: 20 }),
+		para(opts.eyebrow, { after: 160, color: MUTED, size: 18 }),
 		new Paragraph({
-			spacing: { after: 200 },
-			children: [run(opts.title, { bold: true, size: 40 })]
+			border: { bottom: { style: BorderStyle.SINGLE, size: 16, color: INK, space: 8 } },
+			spacing: { after: 160 },
+			children: [run(opts.title, { bold: true, size: 48, color: INK })]
 		}),
-		para(opts.subtitle, { after: 200 }),
-		...((opts.extra ?? []).map((line) => para(line)))
+		para(opts.subtitle, { after: 200, color: MUTED }),
+		...((opts.extra ?? []).map((line) => para(line, { color: INK, after: 60 })))
 	];
+}
+
+function lessonBanner(weekLabel: string, lesson: LessonPlan, extra = ''): Table {
+	const goal = asICanGoal(lesson);
+	const duration = lesson.durationMinutes || 60;
+	const meta = [weekLabel, `Lesson ${lesson.lessonNumber}`, `${duration} min`, extra]
+		.filter(Boolean)
+		.join('   ·   ');
+	return panel(
+		[
+			para(meta.toUpperCase(), { bold: true, size: 16, color: '000000', after: 60 }),
+			para(lesson.title || 'Untitled lesson', { bold: true, size: 36, color: '000000', after: 60 }),
+			...(goal ? [para(goal, { italics: true, size: 22, color: '000000', after: 20 })] : [])
+		],
+		{ fill: INK, accent: INK }
+	);
+}
+
+function activityBanner(index: number, activity: LessonActivity): Table {
+	const band = activityBand(activity);
+	const timing = activityTiming(activity);
+	const numberWidth = 900;
+	const textWidth = PAGE - numberWidth;
+	return new Table({
+		width: { size: PAGE, type: WidthType.DXA },
+		columnWidths: [numberWidth, textWidth],
+		rows: [
+			new TableRow({
+				cantSplit: true,
+				children: [
+					new TableCell({
+						borders: {
+							top: { style: BorderStyle.SINGLE, size: 4, color: band.accent },
+							bottom: { style: BorderStyle.SINGLE, size: 4, color: band.accent },
+							left: { style: BorderStyle.SINGLE, size: 4, color: band.accent },
+							right: { style: BorderStyle.NIL, size: 0, color: band.accent }
+						},
+						width: { size: numberWidth, type: WidthType.DXA },
+						shading: { fill: band.accent, type: ShadingType.CLEAR, color: 'auto' },
+						margins: { top: 80, bottom: 80, left: 60, right: 40 },
+						verticalAlign: VerticalAlign.CENTER,
+						children: [
+							new Paragraph({
+								alignment: AlignmentType.CENTER,
+								children: [
+									run(String(index + 1).padStart(2, '0'), {
+										bold: true,
+										size: 28,
+										color: 'FFFFFF'
+									})
+								]
+							})
+						]
+					}),
+					new TableCell({
+						borders: {
+							top: { style: BorderStyle.SINGLE, size: 4, color: band.accent },
+							bottom: { style: BorderStyle.SINGLE, size: 4, color: band.accent },
+							right: { style: BorderStyle.SINGLE, size: 4, color: band.accent },
+							left: { style: BorderStyle.NIL, size: 0, color: band.accent }
+						},
+						width: { size: textWidth, type: WidthType.DXA },
+						shading: { fill: band.accent, type: ShadingType.CLEAR, color: 'auto' },
+						margins: { top: 70, bottom: 70, left: 140, right: 120 },
+						children: [
+							para(activity.title || 'Activity', {
+								bold: true,
+								size: 24,
+								color: 'FFFFFF',
+								after: 20
+							}),
+							para([band.label, timing].filter(Boolean).join('   ·   '), {
+								size: 16,
+								color: 'F4FBFC',
+								after: 0
+							})
+						]
+					})
+				]
+			})
+		]
+	});
+}
+
+/** Word drops the gap between two tables unless a real paragraph sits between them. */
+function blockGap(): Paragraph {
+	return new Paragraph({
+		spacing: { before: 200, after: 280 },
+		children: [run('\u00a0', { size: 8 })]
+	});
 }
 
 /**
  * Teacher activity block.
  * teacherDoes is generated but intentionally not printed for now (kept in JSON for later).
  */
-function teacherActivity(activity: LessonActivity): DocChild[] {
-	const title = activity.title || 'Activity';
-	const meta = activityMeta(activity);
-	const workbookSpec = resolveActivityWidget(activity);
-	const headingText = meta ? `${title}  (${meta})` : title;
-
-	const blocks: DocChild[] = [
-		heading(headingText, HeadingLevel.HEADING_4),
-		// Questioning first — teacher leads with planned Q&A
-		...questioningBlocks(activity.questioning),
-		// teacherDoes deliberately omitted from Word (still stored on the lesson JSON)
-		...labeled('Students do', workbookWording(activity.studentsDo)),
-		...labeled('Visible instructions', workbookWording(activity.visibleInstructions)),
-		...labeled('Scaffolding / definitions', workbookWording(activity.scaffolding))
+function answerPanel(answer: string): DocChild[] {
+	const body = paragraphsFrom(answer);
+	if (!body.length) return [];
+	return [
+		panel(
+			[
+				rich(
+					[
+						run('ANSWERS', { bold: true, size: 18, color: ANSWER.accent }),
+						run('    Teacher only', { italics: true, size: 18, color: MUTED })
+					],
+					{ after: 80 }
+				),
+				...body
+			],
+			ANSWER
+		),
+		blockGap()
 	];
+}
 
-	if (workbookSpec) {
-		const kindLabel = activity.workbookKind || workbookSpec.type;
-		blocks.push(
-			...boxedStudentWorkbook([
-				para(`Kind: ${kindLabel}`, { italics: true, after: 80 }),
-				...renderWorkbookActivity(workbookSpec)
-			])
-		);
-		blocks.push(...renderWorkbookModelAnswer(workbookSpec));
-	} else if (text(activity.workbookMaterials)) {
-		blocks.push(
-			...boxedStudentWorkbook([
-				...paragraphsFrom(workbookWording(activity.workbookMaterials ?? ''))
-			])
+function workbookCard(activity: LessonActivity, index: number): DocChild[] {
+	const workbookSpec = resolveActivityWidget(activity);
+	const ready = workbookSpec ? withWritingRoom(activity, workbookSpec) : undefined;
+	const band = activityBand(activity);
+	const inner: DocChild[] = [];
+	if (ready) inner.push(...renderWorkbookActivity(ready));
+	else if (text(activity.workbookMaterials)) {
+		inner.push(...paragraphsFrom(workbookWording(activity.workbookMaterials ?? '')));
+	} else {
+		inner.push(
+			para('This activity has no workbook yet.', { italics: true, color: MUTED, after: 60 }),
+			...writingLines(3)
 		);
 	}
+	return [activityBanner(index, activity), panel(inner, band), para(' ', { after: 40 })];
+}
 
-	blocks.push(
-		...labeled('Teacher answer key', answerKeyText(activity)),
+function teacherActivity(activity: LessonActivity, index: number): DocChild[] {
+	const workbookSpec = resolveActivityWidget(activity);
+	const widgetPrompt = workbookSpec?.prompt ?? '';
+	const studentsDo = text(activity.studentsDo);
+	const visible = text(activity.visibleInstructions);
+	return [
+		...workbookCard(activity, index),
+		...questioningBlocks(activity.questioning),
+		...(sameWorkbookText(studentsDo, widgetPrompt)
+			? []
+			: labeled('Students do', workbookWording(studentsDo))),
+		...(sameWorkbookText(visible, widgetPrompt) || sameWorkbookText(visible, studentsDo)
+			? []
+			: labeled('Visible instructions', workbookWording(visible))),
+		...labeled('Scaffolding', workbookWording(activity.scaffolding)),
+		...answerPanel(answerKeyText(activity)),
 		...labeled('Transition', workbookWording(activity.transition))
-	);
-	return blocks;
+	];
+}
+
+/** Coloured title bar, same shape as an activity heading. */
+function sectionTitleBar(title: string, subtitle: string, accent: string): Table {
+	return new Table({
+		width: { size: PAGE, type: WidthType.DXA },
+		columnWidths: [PAGE],
+		rows: [
+			new TableRow({
+				cantSplit: true,
+				children: [
+					new TableCell({
+						borders: {
+							top: { style: BorderStyle.SINGLE, size: 4, color: accent },
+							bottom: { style: BorderStyle.SINGLE, size: 4, color: accent },
+							left: { style: BorderStyle.SINGLE, size: 4, color: accent },
+							right: { style: BorderStyle.SINGLE, size: 4, color: accent }
+						},
+						width: { size: PAGE, type: WidthType.DXA },
+						shading: { fill: accent, type: ShadingType.CLEAR, color: 'auto' },
+						margins: { top: 70, bottom: 70, left: 140, right: 120 },
+						children: [
+							para(title, {
+								bold: true,
+								size: 24,
+								color: 'FFFFFF',
+								after: subtitle ? 20 : 0
+							}),
+							...(subtitle ? [para(subtitle, { size: 16, color: 'F4FBFC', after: 0 })] : [])
+						]
+					})
+				]
+			})
+		]
+	});
+}
+
+function startPanel(textValue: string, lines: DocChild[] = []): DocChild[] {
+	const body = paragraphsFrom(studentSafe(textValue));
+	if (!body.length && !lines.length) return [];
+	return [
+		sectionTitleBar('Start', 'Before the lesson', START.accent),
+		panel([...body, ...lines], START)
+	];
+}
+
+function finishPanel(parts: Array<{ label: string; value: string }>, lines: DocChild[] = []): DocChild[] {
+	const body = parts.flatMap((part) => {
+		const rows = paragraphsFrom(studentSafe(part.value));
+		if (!rows.length) return [];
+		return [para(part.label, { bold: true, color: FINISH.accent, before: 80, after: 40 }), ...rows];
+	});
+	if (!body.length && !lines.length) return [];
+	return [
+		panel(
+			[
+				rich(
+					[
+						run('FINISH', { bold: true, size: 18, color: FINISH.accent }),
+						run('    Close the lesson', { size: 18, color: MUTED })
+					],
+					{ after: 40 }
+				),
+				...body,
+				...lines
+			],
+			FINISH
+		)
+	];
 }
 
 function teacherLesson(weekLabel: string, lesson: LessonPlan): DocChild[] {
 	const path = PATH_LABEL[lesson.enhancePath] ?? lesson.enhancePath;
-	const duration = lesson.durationMinutes || 60;
-	const goal = asICanGoal(lesson);
 	return [
-		heading(
-			`${weekLabel}  ·  Lesson ${lesson.lessonNumber}: ${lesson.title || 'Untitled'}`,
-			HeadingLevel.HEADING_2
-		),
-		para(`${duration} minutes  ·  ${path}`),
-		...(goal ? labeled('Learning goal', goal) : []),
-		heading('Orientate (0–10 min)', HeadingLevel.HEADING_3),
-		...labeled('SMART start', workbookWording(lesson.orientate?.smartStart ?? '')),
-		heading('Enhance (10–50 min)', HeadingLevel.HEADING_3),
-		...(lesson.enhance?.activities ?? []).flatMap(teacherActivity),
-		heading('Culminate (50–60 min)', HeadingLevel.HEADING_3),
-		...labeled('SMART finish', workbookWording(lesson.culminate?.smartFinish ?? '')),
-		...labeled('Summarise', workbookWording(lesson.culminate?.summarise ?? '')),
-		...labeled('Next steps', workbookWording(lesson.culminate?.nextSteps ?? '')),
+		para(' ', { after: 80 }),
+		lessonBanner(weekLabel, lesson, path),
+		...startPanel(lesson.orientate?.smartStart ?? ''),
+		...lessonContentBlocks(lesson.lessonContent ?? ''),
+		kicker('Activities', INK),
+		...(lesson.enhance?.activities ?? []).flatMap((activity, index) => teacherActivity(activity, index)),
+		...finishPanel([
+			{ label: 'Smart finish', value: lesson.culminate?.smartFinish ?? '' },
+			{ label: 'Summarise', value: lesson.culminate?.summarise ?? '' },
+			{ label: 'Next', value: lesson.culminate?.nextSteps ?? '' }
+		]),
 		...labeled('Resources', workbookWording(lesson.resources))
 	];
 }
@@ -438,9 +718,8 @@ function stripRedundantWidgetInstructions(prompt: string, spec: NonNullable<Retu
 	return next.replace(/\s{2,}/g, ' ').replace(/\s+([,.;])/g, '$1').trim();
 }
 
-/** Student payload: goal, task prompt, rendered component only — no teacher scripts. */
-function studentActivity(activity: LessonActivity): DocChild[] {
-	const title = activity.title || 'Activity';
+/** Student payload: the activity card, plus any instruction the widget does not already show. */
+function studentActivity(activity: LessonActivity, index: number): DocChild[] {
 	const workbookSpec = resolveActivityWidget(activity);
 	let prompt =
 		studentSafe(activity.visibleInstructions) ||
@@ -448,74 +727,37 @@ function studentActivity(activity: LessonActivity): DocChild[] {
 	if (prompt && workbookSpec) {
 		prompt = stripRedundantWidgetInstructions(prompt, workbookSpec);
 	}
-	// Prefer the widget's own prompt if the activity instruction was only redundant setup
 	if (!prompt && workbookSpec?.prompt) {
 		prompt = studentSafe(workbookSpec.prompt);
 	}
-
-	const blocks: DocChild[] = [
-		para(title, { bold: true, before: 160, after: 80 })
-	];
-
-	// Don't reprint prompt if the widget will print the same (or near-same) prompt
 	const widgetPrompt = workbookSpec?.prompt ? studentSafe(workbookSpec.prompt) : '';
 	const shouldPrintPrompt =
 		Boolean(prompt) &&
 		(!widgetPrompt || prompt.toLowerCase() !== widgetPrompt.toLowerCase());
-
-	if (shouldPrintPrompt) {
-		blocks.push(...paragraphsFrom(prompt));
-	}
-
-	if (workbookSpec) {
-		blocks.push(...renderWorkbookActivity(workbookSpec));
-	} else {
-		blocks.push(
-			para(
-				'(No workbook component — regenerate with Enrich materials so this activity gets a catalog kind.)',
-				{ italics: true, after: 60 }
-			)
-		);
-		blocks.push(...writingLines(3));
-	}
-	return blocks;
-}
-
-function studentSmartStart(lesson: LessonPlan): DocChild[] {
-	const start = studentSafe(lesson.orientate?.smartStart ?? '');
-	const rankingHint = /rank/i.test(start);
-	const blocks: DocChild[] = [
-		para('SMART start', { bold: true, before: 80, after: 60 }),
-		...paragraphsFrom(start)
+	return [
+		...(shouldPrintPrompt ? paragraphsFrom(prompt) : []),
+		...workbookCard(activity, index)
 	];
-	if (rankingHint) {
-		// Prefer a ranking widget if the start describes ranking without a bank — still give lines
-		blocks.push(...writingLines(6));
-	} else {
-		blocks.push(...writingLines(4));
-	}
-	return blocks;
 }
 
 function studentLesson(weekLabel: string, lesson: LessonPlan): DocChild[] {
-	const goal = asICanGoal(lesson);
+	const start = lesson.orientate?.smartStart ?? '';
+	const rankingHint = /rank/i.test(start);
 	const exit = exitTicketFromSmartFinish(lesson.culminate?.smartFinish ?? '');
 	return [
-		heading(
-			`${weekLabel}  ·  Lesson ${lesson.lessonNumber}: ${lesson.title || 'Untitled'}`,
-			HeadingLevel.HEADING_2
-		),
-		...(goal ? labeled('Learning goal', goal) : []),
-		...studentSmartStart(lesson),
-		...(lesson.enhance?.activities ?? []).flatMap(studentActivity),
-		para('SMART finish', { bold: true, before: 160, after: 60 }),
-		...(exit
-			? renderWorkbookActivity(exit)
-			: [
-					...paragraphsFrom(studentSafe(lesson.culminate?.smartFinish ?? '')),
-					...writingLines(4)
-				]),
-		...labeled('Next lesson', studentSafe(lesson.culminate?.nextSteps ?? ''))
+		para(' ', { after: 80 }),
+		lessonBanner(weekLabel, lesson),
+		...startPanel(start, rankingHint ? writingLines(6) : writingLines(4)),
+		...lessonContentBlocks(lesson.lessonContent ?? ''),
+		kicker('Activities', INK),
+		...(lesson.enhance?.activities ?? []).flatMap((activity, index) => studentActivity(activity, index)),
+		...finishPanel(
+			[
+				...(exit ? [] : [{ label: 'To finish', value: lesson.culminate?.smartFinish ?? '' }]),
+				{ label: 'Next lesson', value: lesson.culminate?.nextSteps ?? '' }
+			],
+			exit ? renderWorkbookActivity(exit) : writingLines(4)
+		)
 	];
 }
 
@@ -624,7 +866,7 @@ export async function buildLessonPlansTeacherDocx(
 	for (const [index, week] of weeks.entries()) {
 		if (index > 0) children.push(pageBreak());
 		const weekLabel = `Week ${week.week.value}`;
-		children.push(heading(weekLabel, HeadingLevel.HEADING_1));
+		children.push(kicker(`Week ${week.week.value}`, INK));
 		const theme = text(week.outlineTheme?.value);
 		if (theme) children.push(...labeled('Week outline', theme));
 		for (const lesson of sortedLessons(week)) {

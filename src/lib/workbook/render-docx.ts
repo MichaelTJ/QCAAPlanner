@@ -2,6 +2,7 @@ import {
 	AlignmentType,
 	BorderStyle,
 	HeightRule,
+	LineRuleType,
 	Paragraph,
 	ShadingType,
 	Table,
@@ -50,38 +51,107 @@ function para(
 	});
 }
 
-/** Write-on line: bottom border (empty paragraphs collapse in Word). */
+/** Word ignores newline characters inside one run, so each line is its own paragraph. */
+function paragraphs(
+	content: string,
+	opts: { bold?: boolean; italics?: boolean; after?: number; before?: number; size?: number } = {}
+): Paragraph[] {
+	const lines = content.replaceAll('\r\n', '\n').replace(/\n$/, '').split('\n');
+	if (!lines.some((line) => line.trim())) return [];
+	return lines.map((line, index) =>
+		para(line.trim() || ' ', {
+			bold: opts.bold,
+			italics: opts.italics,
+			size: opts.size,
+			before: index === 0 ? opts.before : 0,
+			after: index === lines.length - 1 ? (opts.after ?? 80) : line.trim() ? 40 : 20
+		})
+	);
+}
+
+function letteredItems(items: string[]): Paragraph[] {
+	return items.flatMap((item, index) =>
+		paragraphs(`${String.fromCharCode(65 + index)}. ${item}`, { after: 40 })
+	);
+}
+
+/** Handwriting line used inside an existing table cell. */
 function writeLine(prefix = ''): Paragraph {
 	return new Paragraph({
-		spacing: { after: 180 },
-		border: {
-			bottom: { style: BorderStyle.SINGLE, size: 8, color: '666666', space: 1 }
+		spacing: {
+			before: 0,
+			after: 40,
+			line: 460,
+			lineRule: LineRuleType.AT_LEAST
 		},
-		children: [run(prefix ? `${prefix} ` : '\u00a0')]
+		border: {
+			bottom: { style: BorderStyle.SINGLE, size: 8, color: '888888', space: 1 }
+		},
+		children: [run(prefix ? `${prefix} ` : '\u00a0', { size: 24 })]
 	});
 }
 
-function writeLines(count: number, numbered = false): Paragraph[] {
-	return Array.from({ length: Math.max(1, count) }, (_, i) =>
-		writeLine(numbered ? `${i + 1}.` : '')
+/** One row per line. Paragraph borders inside a panel cell collapse to a single rule. */
+const HANDWRITING_WIDTH = 8200;
+
+function handwritingTable(labels: string[], width = HANDWRITING_WIDTH): Table {
+	const rows = labels.map(
+		(label) =>
+			new TableRow({
+				cantSplit: true,
+				height: { value: 560, rule: HeightRule.ATLEAST },
+				children: [
+					new TableCell({
+						borders: {
+							top: { style: BorderStyle.NIL, size: 0, color: 'FFFFFF' },
+							left: { style: BorderStyle.NIL, size: 0, color: 'FFFFFF' },
+							right: { style: BorderStyle.NIL, size: 0, color: 'FFFFFF' },
+							bottom: { style: BorderStyle.SINGLE, size: 8, color: '888888' }
+						},
+						width: { size: width, type: WidthType.DXA },
+						margins: { top: 20, bottom: 0, left: 20, right: 20 },
+						children: [
+							new Paragraph({
+								spacing: { before: 0, after: 0 },
+								children: [run(label ? `${label} ` : '\u00a0', { size: 24 })]
+							})
+						]
+					})
+				]
+			})
 	);
+	return new Table({
+		width: { size: width, type: WidthType.DXA },
+		columnWidths: [width],
+		rows
+	});
+}
+
+/** Blank handwriting lines. Numbered puts 1. 2. 3. on each line. */
+export function handwritingLines(count: number, numbered = false, width = HANDWRITING_WIDTH): Table {
+	const total = Math.max(1, count);
+	return handwritingTable(
+		Array.from({ length: total }, (_, index) => (numbered ? `${index + 1}.` : '')),
+		width
+	);
+}
+
+function writeLines(count: number, numbered = false, width = HANDWRITING_WIDTH): Table[] {
+	return [handwritingLines(count, numbered, width)];
 }
 
 /**
  * One sentence-length response = WRITE_LINES_PER_SENTENCE bordered lines.
  * Numbered items: label on first line, continuation lines blank.
  */
-function sentenceResponseLines(count: number, numbered = false): Paragraph[] {
-	const out: Paragraph[] = [];
+function sentenceResponseLines(count: number, numbered = false): DocChild[] {
 	const items = Math.max(1, count);
-	for (let i = 0; i < items; i++) {
-		const prefix = numbered ? `${i + 1}.` : '';
-		out.push(writeLine(prefix));
-		for (let extra = 1; extra < WRITE_LINES_PER_SENTENCE; extra++) {
-			out.push(writeLine());
-		}
-	}
-	return out;
+	return Array.from({ length: items }, (_, index) => {
+		const labels = Array.from({ length: WRITE_LINES_PER_SENTENCE }, (_, line) =>
+			numbered && line === 0 ? `${index + 1}.` : ''
+		);
+		return handwritingTable(labels);
+	});
 }
 
 function thinBorders(color = '666666') {
@@ -137,7 +207,7 @@ function nameDateRow(): Table {
 }
 
 function padCell(
-	children: Paragraph[],
+	children: DocChild[],
 	width: number,
 	opts: {
 		borders?: {
@@ -166,19 +236,14 @@ function padCell(
 }
 
 function textCell(text: string, width: number, opts: { bold?: boolean; blank?: boolean } = {}): TableCell {
-	return padCell(
-		[
-			new Paragraph({
-				spacing: { after: 40 },
-				children: text
-					? [run(text, { bold: opts.bold })]
-					: opts.blank
-						? [run('\u00a0')]
-						: [run(' ')]
-			})
-		],
-		width
-	);
+	const children = text
+		? paragraphs(text, { bold: opts.bold, after: 40 })
+		: [
+				new Paragraph({
+					children: [run(opts.blank ? '\u00a0' : ' ')]
+				})
+			];
+	return padCell(children, width);
 }
 
 /** One-character bordered tick box — more reliable than ☐ glyph. */
@@ -209,7 +274,7 @@ function stimulusBlock(stimulus?: string): DocChild[] {
 							margins: { top: 80, bottom: 80, left: 100, right: 100 },
 							children: [
 								para('Stimulus', { bold: true, size: 18, after: 40 }),
-								para(stimulus, { after: 40 })
+								...paragraphs(stimulus, { after: 40 })
 							]
 						})
 					]
@@ -228,7 +293,7 @@ export function renderWorkbookNameDate(): Table {
 function headingBlock(activity: WorkbookActivity): DocChild[] {
 	const out: DocChild[] = [];
 	if (activity.title) out.push(para(activity.title, { bold: true, before: 40, after: 60 }));
-	if (activity.prompt) out.push(para(activity.prompt, { after: 80 }));
+	if (activity.prompt) out.push(...paragraphs(activity.prompt, { after: 40 }));
 	out.push(...stimulusBlock(activity.stimulus));
 	return out;
 }
@@ -371,7 +436,7 @@ function clozeAnswerKey(blanks: string[]): Table {
 						[new Paragraph({ alignment: AlignmentType.CENTER, children: [run(n)] })],
 						numW
 					),
-					padCell([writeLine(), writeLine()], ansW)
+					padCell([writeLine()], ansW)
 				]
 			})
 	);
@@ -555,11 +620,7 @@ function renderBody(activity: WorkbookActivity): DocChild[] {
 						after: 40
 					})
 				);
-				out.push(
-					para(bank.map((item, i) => `${String.fromCharCode(65 + i)}. ${item}`).join('\n'), {
-						after: 120
-					})
-				);
+				out.push(...letteredItems(bank));
 			}
 			out.push(renderTableWidget(activity.headers, activity.rows));
 			return out;
@@ -574,11 +635,9 @@ function renderBody(activity: WorkbookActivity): DocChild[] {
 					out.push(...sentenceResponseLines(section.lines, true));
 				}
 			} else if (activity.numbered) {
-				out.push(...sentenceResponseLines(activity.lines ?? 3, true));
+				out.push(...writeLines(activity.lines ?? 3, true));
 			} else {
-				// Free written: at least 3 lines for a sentence; honour larger line counts as total lines
-				const total = Math.max(WRITE_LINES_PER_SENTENCE, activity.lines ?? WRITE_LINES_PER_SENTENCE);
-				out.push(...writeLines(total));
+				out.push(...writeLines(Math.max(1, activity.lines ?? 3)));
 			}
 			return out;
 		}
@@ -593,17 +652,10 @@ function renderBody(activity: WorkbookActivity): DocChild[] {
 					bold: true,
 					after: 40
 				}),
-				para(bank.map((b, i) => `${String.fromCharCode(65 + i)}. ${b}`).join('    '), {
-					after: 120
-				})
+				...letteredItems(bank)
 			];
-			out.push(para('Your ranking:', { bold: true, after: 40 }));
-			for (let i = 0; i < activity.slots; i++) {
-				out.push(writeLine(`${i + 1}.`));
-				for (let extra = 1; extra < WRITE_LINES_PER_SENTENCE; extra++) {
-					out.push(writeLine());
-				}
-			}
+			out.push(para('Your ranking:', { bold: true, before: 80, after: 40 }));
+			out.push(handwritingLines(Math.max(1, activity.slots), true));
 			return out;
 		}
 
@@ -612,9 +664,7 @@ function renderBody(activity: WorkbookActivity): DocChild[] {
 			const lines = activity.linesPerBucket ?? 4;
 			const out: DocChild[] = [
 				para('Item bank (use each once):', { bold: true, after: 40 }),
-				para(bank.map((b, i) => `${String.fromCharCode(65 + i)}. ${b}`).join('    '), {
-					after: 120
-				})
+				...letteredItems(bank)
 			];
 			const colCount = Math.min(3, Math.max(1, activity.buckets.length));
 			const colW = Math.floor(PAGE_WIDTH / colCount);
@@ -632,7 +682,7 @@ function renderBody(activity: WorkbookActivity): DocChild[] {
 								children: slice.map((bucket) =>
 									bucket
 										? padCell(
-												[para(bucket, { bold: true, after: 40 }), ...writeLines(lines)],
+												[para(bucket, { bold: true, after: 40 }), ...writeLines(lines, false, colW - 280)],
 												colW
 											)
 										: padCell([para(' ')], colW, { borders: nilBorders() })
@@ -664,12 +714,14 @@ function renderBody(activity: WorkbookActivity): DocChild[] {
 		}
 
 		case 'cloze': {
-			const out: DocChild[] = [
-				new Paragraph({
-					spacing: { after: 120 },
-					children: clozeRuns(activity.text)
-				})
-			];
+			const passage = activity.text.replaceAll('\r\n', '\n').split('\n').filter((line) => line.trim());
+			const out: DocChild[] = (passage.length ? passage : [activity.text]).map(
+				(line) =>
+					new Paragraph({
+						spacing: { after: 80 },
+						children: clozeRuns(line)
+					})
+			);
 			if (activity.wordBank?.length) {
 				const bank = stableScramble(activity.wordBank);
 				out.push(para(`Word bank: ${bank.join(' · ')}`, { italics: true, after: 60 }));
@@ -701,7 +753,7 @@ function renderBody(activity: WorkbookActivity): DocChild[] {
 			const colW = Math.floor(PAGE_WIDTH / 3);
 			const section = (title: string) =>
 				padCell(
-					[para(title, { bold: true, after: 40, size: 18 }), ...writeLines(lines)],
+					[para(title, { bold: true, after: 40, size: 18 }), ...writeLines(lines, false, colW - 280)],
 					colW,
 					{ borders: thinBorders() }
 				);
@@ -780,7 +832,7 @@ function renderBody(activity: WorkbookActivity): DocChild[] {
 						[
 							para(frame.label || `Frame ${i + ci + 1}`, { bold: true, size: 18, after: 40 }),
 							para('(sketch)', { italics: true, size: 16, after: 40 }),
-							...writeLines(linesPer)
+							...writeLines(linesPer, false, colW - 280)
 						],
 						colW
 					);
@@ -1093,7 +1145,7 @@ function renderBody(activity: WorkbookActivity): DocChild[] {
 
 		case 'prose':
 			return [
-				para(activity.text),
+				...paragraphs(activity.text),
 				...writeLines(Math.max(WRITE_LINES_PER_SENTENCE, activity.lines ?? 4))
 			];
 
@@ -1120,6 +1172,6 @@ export function renderWorkbookModelAnswer(activity: WorkbookActivity): DocChild[
 			: JSON.stringify(activity.modelAnswer, null, 2);
 	return [
 		para('Model answer (teacher only)', { bold: true, before: 80, after: 40 }),
-		para(answer, { after: 80 })
+		...paragraphs(answer, { after: 80 })
 	];
 }

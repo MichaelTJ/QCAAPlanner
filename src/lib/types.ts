@@ -203,6 +203,10 @@ export interface LessonPlan {
 	lastGenerated?: string;
 	/** Model id that produced the ASPIRE script (generate pass). */
 	generatedWith?: string;
+	/** Version 2 writes this markdown before the workbook activities. */
+	lessonContent?: string;
+	/** Which workbook generator produced this lesson. Absent means version 1. */
+	generatorVersion?: 'v1' | 'v2';
 	/** Model id that last filled workbook materials (enrich pass). */
 	enrichedWith?: string;
 }
@@ -424,6 +428,12 @@ export interface LessonGenerateRequest {
 	aiNotes: string;
 	/** generate = full ASPIRE scripts; enrich = concrete materials / answer keys on existing lessons. */
 	mode?: 'generate' | 'enrich';
+	/**
+	 * v1 is the one-shot ASPIRE script, then per-activity enrich.
+	 * v2 writes the lesson first, then activities from identify up to create.
+	 * Omitted means v1 so overnight batch scripts stay on the original path.
+	 */
+	generator?: 'v1' | 'v2';
 	/** When set, regenerate only this lesson within the week (others preserved). */
 	lessonNumber?: number;
 	/** Preferred Enhance path for a single-lesson regenerate. */

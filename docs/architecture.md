@@ -6,9 +6,9 @@ QCAA / faculty planning app (SvelteKit). Plans and assessments live as JSON unde
 
 ## Lesson generate / enrich
 
-`src/lib/server/generate-lessons.ts` builds prompts, calls the Gemini cascade, and normalises JSON into `LessonPlan`s. Generate covers a week (three lessons). Enrich expands one Enhance activity at a time with printable `workbookSpec` and answer keys. Lenient JSON repair is in `src/lib/server/repair-json.ts`.
+The lesson plans tab has two workbook versions. Version 2 is the default. It writes lesson markdown first (`lessonContent`), then workbook activities in cognition order (check, identify, describe, explain, apply, analyse, evaluate, justify, create) with `workbookSpec` already filled. That path is `src/lib/lesson-v2.ts` and `src/lib/server/generate-lessons-v2.ts`. Version 1 is the one-shot ASPIRE generate in `src/lib/server/generate-lessons.ts`, then enrich one Enhance activity at a time. Overnight batch scripts stay on version 1 unless they set `generator: 'v2'`. Lenient JSON repair is in `src/lib/server/repair-json.ts`.
 
-UI Generate uses Standard tier. Batch generate may use Flex on the last successful model; enrich stays Standard / Flash-Lite.
+UI Generate uses Standard tier. Batch generate may use Flex on the last successful model; version 1 enrich stays Standard / Flash-Lite.
 
 ## Gemini client
 

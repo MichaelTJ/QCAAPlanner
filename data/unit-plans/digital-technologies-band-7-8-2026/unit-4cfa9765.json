@@ -426,34 +426,59 @@
           "id": "lesson-bce84c0e",
           "lessonNumber": 1,
           "durationMinutes": 60,
-          "title": "Introduction to mBot Hardware Architecture",
+          "title": "mBot Hardware Architecture and Sequential Control",
           "enhancePath": "knowledge-building",
-          "learningGoal": "Investigate mBot hardware components and their functions within a search-and-rescue systems context",
+          "learningGoal": "Apply systems thinking to identify mBot hardware architecture and construct basic sequential drive algorithms.",
+          "lessonContent": "## Learning Objective\n\nBy the end of this lesson, you will be able to apply a systems thinking approach to identify the core hardware components of the mBot platform, explain how physical hardware specifications constrain robot performance, and construct basic sequential algorithms to execute controlled directional movement.\n\n---\n\n## Systems Thinking and mBot Hardware Architecture\n\nRobotics relies on **systems thinking**—understanding how individual components (subsystems) interact within an overall system to achieve a specific goal, such as navigating a search-and-rescue environment. \n\nA robotic system consists of three main hardware classifications:\n\n1. **Control Subsystem (The Brain):** The mBot uses an **mCore control board** based on the ATmega328 microcontroller. It processes program code, receives signals from inputs, and sends precise electric signals to outputs.\n2. **Actuators (The Muscles):** Actuators are output devices that convert electrical energy into physical motion. The mBot utilises two Direct Current (DC) motor actuators connected to drive wheels. Motor output is configured using Pulse Width Modulation (PWM) to control power levels (speed) ranging from -255 to 255.\n3. **Chassis and Power Structure (The Skeleton and Fuel):** The anodised aluminium chassis provides structural integrity, maintaining centre of gravity and protecting internal circuitry. Power is delivered via a 6V AA battery holder or a 3.7V Lithium battery, regulating voltage supply to the mCore board.\n\n```\n[ Input / Code Commands ] ---> [ mCore Control Board ] ---> [ DC Motor Actuators ] ---> [ Mechanical Drive Movement ]\n```\n\n### Hardware Constraints in Search-and-Rescue Scenarios\nIn a search-and-rescue operation, hardware specifications directly dictate task success:\n* **Motor Power Levels:** High power levels can cause wheel slip on smooth surfaces, corrupting positioning accuracy. Low power levels may fail to overcome the static friction of the chassis.\n* **Structural Clearance:** The chassis height limits the terrain profile the robot can successfully traverse without stranding the mCore unit.\n\n---\n\n## Sequential Control and Basic Drive Algorithms\n\nComputers process instructions in a strict, step-by-step sequence known as a **sequential algorithm**. To control physical movement, instructions must specify direction, power level, and duration before transitioning to the next action.\n\n### Directional Movement Logic\n* **Forward / Reverse:** Both left and right DC motors rotate at identical power levels in the same relative direction.\n* **Rotational Movement (Pivot Turn):** Motors rotate in opposite directions. For example, to execute a right pivot turn, the left motor rotates forward while the right motor rotates in reverse.\n\n---\n\n## Practical Example: Basic Drive Sequence\n\nIn this week's practical session, you will connect your mBlock 5 environment to the physical mBot via Bluetooth or USB and execute your first sequential drive program.\n\n### Algorithm (Pseudocode)\n\n```text\nBEGIN Main Program\n    SET Left_Motor TO 100 Power\n    SET Right_Motor TO 100 Power\n    WAIT 2.0 Seconds\n    \n    SET Left_Motor TO 100 Power\n    SET Right_Motor TO -100 Power\n    WAIT 0.5 Seconds\n    \n    SET Left_Motor TO 0 Power\n    SET Right_Motor TO 0 Power\nEND Main Program\n```\n\n### Program Flowchart\n\n```\n  +-------------------+\n  |   When mBot Starts|\n  +---------+---------+\n            |\n            v\n  +-------------------+\n  | Move Forward at   |\n  | Power 100%        |\n  +---------+---------+\n            |\n            v\n  +-------------------+\n  | Wait 2 Seconds    |\n  +---------+---------+\n            |\n            v\n  +-------------------+\n  | Turn Right at     |\n  | Power 100%        |\n  +---------+---------+\n            |\n            v\n  +-------------------+\n  | Wait 0.5 Seconds  |\n  +---------+---------+\n            |\n            v\n  +-------------------+\n  | Stop Moving       |\n  +-------------------+\n```\n\nDuring execution, note how the physical system behaves compared to the theoretical code. Factors such as battery voltage drop and wheel traction mean identical motor power settings may produce slight path drift, requiring hardware calibration.\n\n---\n\n## Summary\n\n* Robotics requires **systems thinking** to understand how the mCore board, DC motor actuators, and physical chassis work together.\n* **Actuators** translate digital logic into physical force; motor power is adjusted using values to govern speed and direction.\n* Programs execute as **sequential algorithms**, where precise timing and motor states dictate drive and turn behaviour.\n* Complete the designated tasks in your workbook to verify your hardware setup and execute your first drive program.",
+          "generatorVersion": "v2",
           "orientate": {
-            "smartStart": "List three everyday electronic devices and name one physical sensor or actuator each device uses to interact with its environment.",
-            "learningGoalDisplay": "I can identify core mBot hardware components and explain how they contribute to robotic system performance"
+            "smartStart": "What microcontroller forms the basis of the mCore control board?",
+            "learningGoalDisplay": "I can identify the main mBot hardware subsystems and write a sequential algorithm to control its physical movement."
           },
           "enhance": {
             "activities": [
               {
-                "id": "lact-29f12b74",
-                "minutes": 10,
-                "timeLabel": "10:00–20:00",
-                "title": "Robotics Terminology Vocabulary",
+                "id": "lact-3209597c",
+                "minutes": 4,
+                "timeLabel": "0:10–0:14",
+                "title": "Check the lesson",
                 "stage": "vocabulary",
-                "teacherDoes": "Introduce core robotics terms using an unpopulated system block diagram on the board. Model the relationship between hardware components and system functions, focusing on how the mCore control board processes signals while DC motors actuate movement. Emphasise that in a search-and-rescue mission, structural resilience and motor specifications dictate whether a robot can negotiate physical obstacles.",
-                "studentsDo": "Read each robotics term in the left column of your workbook table and match it to its correct functional definition by writing the matching definition from the bank into the Match column.",
-                "visibleInstructions": "Match each hardware term to its correct definition using the provided definition bank.",
-                "questioning": "question: Why does a search-and-rescue robot require a rigid aluminium chassis rather than a lightweight plastic frame?\nExpected: To protect internal control electronics from debris impact and structural torsion in disaster environments.\nquestion: How does an actuator differ functionally from a sensor within an autonomous system?\nExpected: An actuator converts electrical signals into physical work or motion, whereas a sensor detects environmental properties and converts them into electrical data.",
-                "scaffolding": "Definitions provided in definition bank: 'The central processing microcontroller board acting as the system brain', 'An actuator that converts electrical energy into rotational movement', 'A sensor used to measure distance by emitting high-frequency ultrasonic sound waves', 'The structural frame that holds and protects all physical components'.",
-                "eLearning": "Ensure student laptops remain closed while hardware definitions and board schematics are reviewed.",
-                "transition": "Pre-warn students that we will now connect these isolated terms into an integrated input-process-output system flow.",
+                "teacherDoes": "Students answer from the lesson they just read. Take the answers up before the next task.",
+                "studentsDo": "1. Which component acts as the control subsystem (brain) of the mBot?\nA. DC Motor Actuators\nB. mCore Control Board\nC. Anodised Aluminium Chassis\nD. 6V AA Battery Holder\n\n2. To execute a right pivot turn, how should the mBot's motor power levels be configured?\nA. Left motor forward, right motor reverse\nB. Left motor reverse, right motor forward\nC. Both motors forward at identical power\nD. Both motors set to zero power",
+                "visibleInstructions": "1. Which component acts as the control subsystem (brain) of the mBot?\nA. DC Motor Actuators\nB. mCore Control Board\nC. Anodised Aluminium Chassis\nD. 6V AA Battery Holder\n\n2. To execute a right pivot turn, how should the mBot's motor power levels be configured?\nA. Left motor forward, right motor reverse\nB. Left motor reverse, right motor forward\nC. Both motors forward at identical power\nD. Both motors set to zero power",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "written",
+                "workbookSpec": {
+                  "type": "written",
+                  "prompt": "1. Which component acts as the control subsystem (brain) of the mBot?\nA. DC Motor Actuators\nB. mCore Control Board\nC. Anodised Aluminium Chassis\nD. 6V AA Battery Holder\n\n2. To execute a right pivot turn, how should the mBot's motor power levels be configured?\nA. Left motor forward, right motor reverse\nB. Left motor reverse, right motor forward\nC. Both motors forward at identical power\nD. Both motors set to zero power",
+                  "modelAnswer": "1. B\n2. A",
+                  "lines": 2,
+                  "numbered": true
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "1. B\n2. A"
+              },
+              {
+                "id": "lact-f2a535f4",
+                "minutes": 4,
+                "timeLabel": "0:14–0:18",
+                "title": "Match the words",
+                "stage": "vocabulary",
+                "teacherDoes": "Students match each word to a definition in the workbook.",
+                "studentsDo": "Match each word to its definition. Write the letter from the bank.",
+                "visibleInstructions": "Match each word to its definition. Write the letter from the bank.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
                 "workbookKind": "table",
                 "workbookSpec": {
                   "type": "table",
-                  "title": "Robotics Hardware Terminology Match",
-                  "prompt": "Match each hardware term to its correct functional definition from the bank.",
-                  "modelAnswer": "mCore Board: The central processing microcontroller board acting as the system brain\nDC Motor: An actuator that converts electrical energy into rotational movement\nUltrasonic Sensor: A sensor used to measure distance by emitting high-frequency ultrasonic sound waves\nChassis: The structural frame that holds and protects all physical components",
+                  "prompt": "Match each word to its definition. Write the letter from the bank.",
+                  "modelAnswer": "1. Systems Thinking — Understanding how individual components interact within an overall system to achieve a specific goal.\n2. Actuators — Output devices that convert electrical energy into physical motion.\n3. Sequential Algorithm — A strict, step-by-step set of instructions processed in order.\n4. mCore — The control board based on the ATmega328 microcontroller that processes program code.",
                   "headers": [
                     "Term",
                     "Match"
@@ -462,7 +487,7 @@
                     [
                       {
                         "mode": "locked",
-                        "value": "mCore Board"
+                        "value": "Systems Thinking"
                       },
                       {
                         "mode": "blank",
@@ -472,7 +497,7 @@
                     [
                       {
                         "mode": "locked",
-                        "value": "DC Motor"
+                        "value": "Actuators"
                       },
                       {
                         "mode": "blank",
@@ -482,7 +507,7 @@
                     [
                       {
                         "mode": "locked",
-                        "value": "Ultrasonic Sensor"
+                        "value": "Sequential Algorithm"
                       },
                       {
                         "mode": "blank",
@@ -492,7 +517,7 @@
                     [
                       {
                         "mode": "locked",
-                        "value": "Chassis"
+                        "value": "mCore"
                       },
                       {
                         "mode": "blank",
@@ -501,84 +526,191 @@
                     ]
                   ],
                   "bank": [
-                    "The structural frame that holds and protects all physical components",
-                    "An actuator that converts electrical energy into rotational movement",
-                    "The central processing microcontroller board acting as the system brain",
-                    "A sensor used to measure distance by emitting high-frequency ultrasonic sound waves"
+                    "Understanding how individual components interact within an overall system to achieve a specific goal.",
+                    "Output devices that convert electrical energy into physical motion.",
+                    "A strict, step-by-step set of instructions processed in order.",
+                    "The control board based on the ATmega328 microcontroller that processes program code."
                   ]
                 },
-                "workbookMaterials": "Hardware vocabulary match table.",
-                "teacherAnswerKey": "mCore Board -> The central processing microcontroller board acting as the system brain\nDC Motor -> An actuator that converts electrical energy into rotational movement\nUltrasonic Sensor -> A sensor used to measure distance by emitting high-frequency ultrasonic sound waves\nChassis -> The structural frame that holds and protects all physical components"
+                "workbookMaterials": "",
+                "teacherAnswerKey": "1. Systems Thinking — Understanding how individual components interact within an overall system to achieve a specific goal.\n2. Actuators — Output devices that convert electrical energy into physical motion.\n3. Sequential Algorithm — A strict, step-by-step set of instructions processed in order.\n4. mCore — The control board based on the ATmega328 microcontroller that processes program code."
               },
               {
-                "id": "lact-35da11fb",
-                "minutes": 15,
-                "timeLabel": "20:00–35:00",
-                "title": "mBot System Architecture Guided Notes",
-                "stage": "guided-notes",
-                "teacherDoes": "Present the mBot architecture schematic demonstrating the flow of power, signals, and control logic. Model how the mCore ATmega328P microcontroller serves as the decision hub between environmental inputs and motor outputs. Lead students through the cloze text by explaining each missing technical keyword in sequence.",
-                "studentsDo": "Complete the cloze passage in your workbook by inserting the correct architectural terms from the word bank into the numbered blanks.",
-                "visibleInstructions": "Complete the cloze sentences in your workbook using the provided word bank.",
-                "questioning": "question: What role does the mCore board perform when processing incoming sensor signals?\nexpected: It executes the uploaded program logic to interpret raw sensor values and determine the appropriate motor command.\nquestion: What failure occurs in the robotic system if an actuator becomes disconnected during operation?\nexpected: The controller continues processing logic, but the physical system cannot execute mechanical movement.",
-                "scaffolding": "Word bank: [mCore, processing, actuator]. Sentence structure: The {{1}} receives signals from sensors, conducts logical {{2}} based on uploaded algorithms, and transmits output signals to each {{3}} to initiate physical movement during search-and-rescue operations.",
-                "eLearning": "Keep laptops closed; direct attention to the central display illustrating signal pathways.",
-                "transition": "Link the theoretical architecture diagram to hands-on physical verification by introducing the hardware audit checklist.",
+                "id": "lact-60a2f96f",
+                "minutes": 4,
+                "timeLabel": "0:18–0:22",
+                "title": "Remember",
+                "stage": "vocabulary",
+                "teacherDoes": "Students complete the passage from the word bank.",
+                "studentsDo": "Fill each gap from the word bank.",
+                "visibleInstructions": "Fill each gap from the word bank.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
                 "workbookKind": "cloze",
                 "workbookSpec": {
                   "type": "cloze",
-                  "title": "mBot System Architecture Architecture Cloze",
-                  "prompt": "Complete the architectural description using words from the bank.",
-                  "modelAnswer": "The mCore receives signals from sensors, conducts logical processing based on uploaded algorithms, and transmits output signals to each actuator to initiate physical movement during search-and-rescue operations.",
-                  "text": "The {{1}} receives signals from sensors, conducts logical {{2}} based on uploaded algorithms, and transmits output signals to each {{3}} to initiate physical movement during search-and-rescue operations.",
+                  "prompt": "Fill each gap from the word bank.",
+                  "modelAnswer": "1. actuators\n2. Pulse Width Modulation (PWM)",
+                  "text": "The mBot utilises two DC motor {{1}} to drive its wheels. Motor output is configured using {{2}} to regulate speed levels between -255 and 255.",
                   "wordBank": [
-                    "mCore",
-                    "processing",
-                    "actuator"
+                    "actuators",
+                    "Pulse Width Modulation (PWM)"
                   ]
                 },
-                "workbookMaterials": "System architecture cloze exercise.",
-                "teacherAnswerKey": "1. mCore\n2. processing\n3. actuator"
+                "workbookMaterials": "",
+                "teacherAnswerKey": "1. actuators\n2. Pulse Width Modulation (PWM)"
               },
               {
-                "id": "lact-5e66fbe0",
-                "minutes": 15,
-                "timeLabel": "35:00–50:00",
-                "title": "Hardware Audit and Physical Readiness Verification",
-                "stage": "generative",
-                "teacherDoes": "Demonstrate the procedure for conducting a systematic physical audit of the unboxed mBot kit. Model how to verify the mechanical integrity of the aluminium chassis, secure motor wire attachments to ports M1 and M2, inspect battery contacts, and check caster wheel rotation. Explain that physical loose connections cause intermittent system failures during autonomous missions.",
-                "studentsDo": "Inspect your physical mBot kit at your station, verify each component against the technical specification items, and tick the boxes in your workbook checklist to confirm operational readiness.",
-                "visibleInstructions": "Inspect your physical mBot kit and tick each verified item on your hardware audit checklist.",
-                "questioning": "q: How might loose motor cabling affect algorithmic execution during a search-and-rescue test?\nExpected: An intermittent electrical connection will cause one motor to stall, resulting in severe trajectory deviation or system failure.\nq: Why must the battery pack be firmly anchored low on the chassis?\nExpected: To maintain a low centre of gravity and prevent the robot from tipping during sudden acceleration or turns.",
-                "scaffolding": "Checklist items to inspect: mCore control board securely fastened to chassis standoffs, Left motor wired to Port M1 and right motor wired to Port M2, 4x AA battery holder connected with firm lead, Front omnidirectional caster wheel spins freely without friction.",
-                "eLearning": "Utilise physical mBot kits on desks; laptops remain closed throughout this physical verification audit.",
-                "transition": "Instruct students to secure all loose components back in the kit tray before moving to the final exit ticket.",
-                "workbookKind": "checklist",
+                "id": "lact-f5a0bde4",
+                "minutes": 5,
+                "timeLabel": "0:22–0:27",
+                "title": "Explain in a couple of sentences",
+                "stage": "guided-notes",
+                "teacherDoes": "Students answer in the workbook using the lesson, not a new explanation.",
+                "studentsDo": "Explain how motor power settings can negatively impact physical positioning accuracy in search-and-rescue operations.",
+                "visibleInstructions": "Explain how motor power settings can negatively impact physical positioning accuracy in search-and-rescue operations.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "written",
                 "workbookSpec": {
-                  "type": "checklist",
-                  "title": "mBot Physical Hardware Audit Checklist",
-                  "prompt": "Verify each physical component on your assigned mBot and tick each item once confirmed operational.",
-                  "modelAnswer": "All items verified and ticked to ensure full operational readiness.",
-                  "items": [
-                    "mCore control board securely fastened to chassis standoffs",
-                    "Left motor wired to Port M1 and right motor wired to Port M2",
-                    "4x AA battery holder connected with firm lead and intact switch",
-                    "Front omnidirectional caster wheel spins freely without friction"
-                  ]
+                  "type": "written",
+                  "prompt": "Explain how motor power settings can negatively impact physical positioning accuracy in search-and-rescue operations.",
+                  "modelAnswer": "Excessively high motor power settings can cause the drive wheels to slip on smooth surfaces, which corrupts positioning accuracy. Conversely, settings that are too low may fail to overcome the static friction of the chassis, preventing movement entirely.",
+                  "lines": 4
                 },
-                "workbookMaterials": "Hardware audit checklist.",
-                "teacherAnswerKey": "All four items ticked: mCore securely mounted, motors wired correctly to M1/M2 ports, battery holder intact, and front caster wheel rotating freely."
+                "workbookMaterials": "",
+                "teacherAnswerKey": "Excessively high motor power settings can cause the drive wheels to slip on smooth surfaces, which corrupts positioning accuracy. Conversely, settings that are too low may fail to overcome the static friction of the chassis, preventing movement entirely."
+              },
+              {
+                "id": "lact-cdec07e1",
+                "minutes": 5,
+                "timeLabel": "0:27–0:32",
+                "title": "Apply this",
+                "stage": "guided-notes",
+                "teacherDoes": "Students answer in the workbook using the lesson, not a new explanation.",
+                "studentsDo": "Apply directional movement logic to state the motor settings required to drive the mBot directly backwards at half speed.",
+                "visibleInstructions": "Apply directional movement logic to state the motor settings required to drive the mBot directly backwards at half speed.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "written",
+                "workbookSpec": {
+                  "type": "written",
+                  "prompt": "Apply directional movement logic to state the motor settings required to drive the mBot directly backwards at half speed.",
+                  "modelAnswer": "Both the left and right DC motors must be set to rotate in reverse at equal power levels. Using the Pulse Width Modulation range, both motors should be set to a power value of -127.",
+                  "lines": 4
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "Both the left and right DC motors must be set to rotate in reverse at equal power levels. Using the Pulse Width Modulation range, both motors should be set to a power value of -127."
+              },
+              {
+                "id": "lact-0bb35eab",
+                "minutes": 5,
+                "timeLabel": "0:32–0:37",
+                "title": "Analyse this",
+                "stage": "generative",
+                "teacherDoes": "Students answer in the workbook using the lesson, not a new explanation.",
+                "studentsDo": "Analyse why an mBot might drift off course during physical testing despite receiving theoretical code for identical motor speeds.",
+                "visibleInstructions": "Analyse why an mBot might drift off course during physical testing despite receiving theoretical code for identical motor speeds.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "written",
+                "workbookSpec": {
+                  "type": "written",
+                  "prompt": "Analyse why an mBot might drift off course during physical testing despite receiving theoretical code for identical motor speeds.",
+                  "modelAnswer": "Physical factors such as uneven battery voltage drop and variations in wheel traction alter real-world execution. These physical hardware variations mean identical programmed signals produce slightly uneven mechanical output across the two motors.",
+                  "lines": 4
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "Physical factors such as uneven battery voltage drop and variations in wheel traction alter real-world execution. These physical hardware variations mean identical programmed signals produce slightly uneven mechanical output across the two motors."
+              },
+              {
+                "id": "lact-d09a78ee",
+                "minutes": 4,
+                "timeLabel": "0:37–0:41",
+                "title": "Evaluate this",
+                "stage": "generative",
+                "teacherDoes": "Students answer in the workbook using the lesson, not a new explanation.",
+                "studentsDo": "Evaluate a student's drive plan that sets wait time to zero seconds between a forward movement command and a turn command.",
+                "visibleInstructions": "Evaluate a student's drive plan that sets wait time to zero seconds between a forward movement command and a turn command.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "written",
+                "workbookSpec": {
+                  "type": "written",
+                  "prompt": "Evaluate a student's drive plan that sets wait time to zero seconds between a forward movement command and a turn command.",
+                  "modelAnswer": "The proposed plan is ineffective because the mCore board executes sequential code instantly without pausing. Setting the duration to zero seconds prevents the motors from running the forward command for any measurable time before immediately transitioning to the turn.",
+                  "lines": 4
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "The proposed plan is ineffective because the mCore board executes sequential code instantly without pausing. Setting the duration to zero seconds prevents the motors from running the forward command for any measurable time before immediately transitioning to the turn."
+              },
+              {
+                "id": "lact-3516f3fc",
+                "minutes": 4,
+                "timeLabel": "0:41–0:45",
+                "title": "Justify a choice",
+                "stage": "generative",
+                "teacherDoes": "Students answer in the workbook using the lesson, not a new explanation.",
+                "studentsDo": "Justify the selection of an anodised aluminium chassis for a mobile robotic system operating in rough terrain.",
+                "visibleInstructions": "Justify the selection of an anodised aluminium chassis for a mobile robotic system operating in rough terrain.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "written",
+                "workbookSpec": {
+                  "type": "written",
+                  "prompt": "Justify the selection of an anodised aluminium chassis for a mobile robotic system operating in rough terrain.",
+                  "modelAnswer": "An aluminium chassis provides high structural integrity that protects internal circuitry like the mCore board from impacts. Furthermore, its rigid frame maintains a stable centre of gravity, preventing the robot from tipping on uneven surfaces.",
+                  "lines": 4
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "An aluminium chassis provides high structural integrity that protects internal circuitry like the mCore board from impacts. Furthermore, its rigid frame maintains a stable centre of gravity, preventing the robot from tipping on uneven surfaces."
+              },
+              {
+                "id": "lact-d796ac9d",
+                "minutes": 5,
+                "timeLabel": "0:45–0:50",
+                "title": "Create something new",
+                "stage": "generative",
+                "teacherDoes": "Students make something new from the lesson. Collect the paragraph.",
+                "studentsDo": "Write a pseudocode algorithm for a sequential program that drives the mBot forward for 3 seconds, pivots left for 1 second, and then stops completely.",
+                "visibleInstructions": "Write a pseudocode algorithm for a sequential program that drives the mBot forward for 3 seconds, pivots left for 1 second, and then stops completely.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "written",
+                "workbookSpec": {
+                  "type": "written",
+                  "prompt": "Write a pseudocode algorithm for a sequential program that drives the mBot forward for 3 seconds, pivots left for 1 second, and then stops completely.",
+                  "modelAnswer": "BEGIN Main Program\n  SET Left_Motor TO 150 Power\n  SET Right_Motor TO 150 Power\n  WAIT 3.0 Seconds\n  \n  SET Left_Motor TO -150 Power\n  SET Right_Motor TO 150 Power\n  WAIT 1.0 Seconds\n  \n  SET Left_Motor TO 0 Power\n  SET Right_Motor TO 0 Power\nEND Main Program",
+                  "lines": 8
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "BEGIN Main Program\n  SET Left_Motor TO 150 Power\n  SET Right_Motor TO 150 Power\n  WAIT 3.0 Seconds\n  \n  SET Left_Motor TO -150 Power\n  SET Right_Motor TO 150 Power\n  WAIT 1.0 Seconds\n  \n  SET Left_Motor TO 0 Power\n  SET Right_Motor TO 0 Power\nEND Main Program"
               }
             ]
           },
           "culminate": {
-            "smartFinish": "Complete the 3-2-1 exit ticket in your workbook: 3 core hardware components identified, 2 functions of the mCore microcontroller, and 1 potential hardware failure in search-and-rescue.",
-            "summarise": "We investigated the mBot architecture through a systems thinking lens, auditing how the mCore processor, actuators, and chassis interact to enable physical robotic performance.",
-            "nextSteps": "In Lesson 2, we will establish live digital communication between your computer and the mCore board to execute your first sequential drive algorithms."
+            "smartFinish": "Finish the create task in your workbook.",
+            "summarise": "Robotic systems rely on the integration of control, actuator, and chassis subsystems to convert programmed instructions into physical motion. Designing effective drive programs requires constructing precise sequential algorithms while accounting for physical hardware constraints.",
+            "nextSteps": "Using Loops for Efficient Movement and Geometric Shapes"
           },
-          "resources": "mBot hardware kits, architectural schematics, student workbooks, projection display.",
-          "lastGenerated": "2026-10-16T01:14:03.866Z",
-          "generatedWith": "gemini-3.8-flash",
-          "enrichedWith": "gemini-3.5-flash-lite"
+          "resources": "mBot kits, mBlock 5 software, hardware component diagrams, USB-to-Bluetooth adapters, firmware update guide.",
+          "lastGenerated": "2026-11-30T23:38:28.692Z",
+          "generatedWith": "gemini-3.6-flash",
+          "enrichedWith": "gemini-3.6-flash"
         },
         {
           "id": "lesson-16fa4832",

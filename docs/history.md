@@ -2,6 +2,10 @@
 
 Line cap: 300
 
+## 2026-12 — Version 2 is the lesson-plans default
+
+Workbook generation writes the lesson first, then activities from identify through create. Version 1 remains on the tab for the one-shot ASPIRE script plus enrich. The overnight batch stays on version 1.
+
 ## 2026-12 — Combined 9–10 is its own catalogue
 
 Digital and Design Technologies 9–10 is not an alias of Digital Technologies or of Design Technologies. The name contains both words, so matching it as whichever check runs first would drop one set of criteria. The catalogue, band plan, units, and instruments carry both, and classwork keeps a design pathway and a digital pathway.

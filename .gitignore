@@ -28,4 +28,5 @@ vite.config.ts.timestamp-*
 
 # Batch runner state (resume locally)
 data/lesson-batch-progress.json
+data/preview/
 data/agent-lessons/
