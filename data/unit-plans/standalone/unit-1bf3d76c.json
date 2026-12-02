@@ -369,39 +369,910 @@
           "id": "lesson-event-guide-1",
           "lessonNumber": 1,
           "durationMinutes": 60,
-          "title": "Two pathways for the event guide",
-          "enhancePath": "skill-building",
-          "learningGoal": "Start a designed visitor experience and a programmed schedule for the same brief",
+          "title": "Defining the Event Guide Brief",
+          "enhancePath": "knowledge-building",
+          "learningGoal": "Interpret a client brief to establish success criteria and initiate design or digital planning strategies.",
+          "lessonContent": "## Lesson 1: Defining the Event Guide Brief\n\n### Learning Objective\nBy the end of this lesson, you will be able to interpret the client brief for a digital event guide, establish shared success criteria, and commence initial planning according to your chosen pathway (Design or Digital Technologies).\n\n*   **Design Technologies (AC9TDE10P01):** Critically analyse factors, including social, ethical, and sustainability considerations, to define the needs of the event visitors.\n*   **Digital Technologies (AC9TDI10P01):** Define the problem by deconstructing the event guide requirements into functional components and identifying the data inputs required for the system.\n\n---\n\n## Defining the Shared Problem\nIn this unit, we are designing and building a digital event guide. Regardless of your chosen pathway, every project begins with a **Client Brief**. This is the statement of the problem we are solving. \n\nOur goal is to create a digital experience that helps attendees navigate an event schedule, locate key zones, and receive real-time updates. Defining the problem correctly is the most critical step; if we do not understand *who* the user is and *what* they need, the final product will fail to meet its purpose.\n\n### Success Criteria\nSuccess criteria are the \"rules of the road\" for your project. They are measurable, specific standards that allow us to evaluate whether the final solution actually works. Because we are working on a shared problem, we have shared criteria that apply to everyone:\n\n1.  **Accessibility:** Is the information easy to read and navigate for all users?\n2.  **Functionality:** Does the guide provide accurate information (schedules, maps, updates)?\n3.  **User Experience (UX):** Is the interface intuitive, or does it frustrate the user?\n\nEvery design sketch or line of code you produce this week must be checked against these three criteria.\n\n---\n\n## Pathway Practical Work\n\nToday, we branch into our specific roles to tackle the brief.\n\n### Design Pathway: Investigating the Visitor Experience\nYour focus is on the human element. You are investigating the *visitor needs*. \n*   **The Task:** You are creating a \"User Persona\"—a fictional profile of a typical event attendee. \n*   **Activity:** Sketch the visitor’s journey through the event. Where do they get lost? What do they look for first? Use your workbook to create annotated sketches of the screen layouts that would solve these frustrations. Focus on the *look and feel* of the interface.\n\n### Digital Technologies Pathway: Deconstructing the System\nYour focus is on the logic and functionality. You are defining the *technical parameters* of the schedule.\n*   **The Task:** You are deconstructing the event guide into a data model. \n*   **Activity:** Write an algorithm (in pseudocode or a flow chart) that describes how the user selects an event session. What happens when they click a button? How is that data retrieved? Use your workbook to map out the logic of the system before you start writing actual code.\n\n---\n\n## Practical Example: The \"Interactive List\"\nConsider the event schedule. \n\n*   **The Design perspective:** How should this list look? Should it be a scrolling list, a grid of tiles, or a calendar view? Sketching these options helps you decide which is most user-friendly.\n*   **The Digital perspective:** How does the program retrieve this data? If you have 50 events, you cannot hard-code each one individually. You need to define an array or a database structure that holds the event data (time, location, description) and then write the code to display it dynamically.\n\n---\n\n## Summary\nIn this lesson, you transitioned from the general project brief to specific, actionable planning. \n*   **Designers** are mapping the user’s journey through visual sketches and UX strategies.\n*   **Developers** are mapping the system’s logic through algorithms and data structures.\n\nEnsure all your work—whether sketches or flowcharts—is recorded in your workbook. We will use these planning documents to build your prototypes in the next lesson.",
+          "generatorVersion": "v2",
           "orientate": {
-            "smartStart": "Name one thing a visitor needs from an event guide.",
-            "learningGoalDisplay": "I can start a designed solution and a programmed solution for the same brief."
+            "smartStart": "Define the primary purpose of a Client Brief in a design or digital technology project.",
+            "learningGoalDisplay": "I can deconstruct a client brief and apply success criteria to my chosen technological pathway."
           },
           "enhance": {
             "activities": [
               {
-                "id": "lact-event-guide-1",
-                "minutes": 20,
-                "timeLabel": "10-30",
-                "title": "Split practical",
-                "stage": "you-do",
-                "teacherDoes": "Model a sketch and a short program for the same event guide.",
-                "studentsDo": "Design pathway sketches the visitor experience. Digital pathway programs the first schedule list.",
-                "visibleInstructions": "Design students sketch the experience. Digital Technologies students code the schedule list.",
-                "questioning": "How does your product meet the shared criteria?",
-                "scaffolding": "Shared criteria checklist.",
+                "id": "lact-0ccc231f",
+                "minutes": 4,
+                "timeLabel": "0:10–0:14",
+                "title": "Check the lesson",
+                "stage": "vocabulary",
+                "teacherDoes": "Students answer from the lesson they just read. Take the answers up before the next task.",
+                "studentsDo": "1. Which component is considered the most critical step in the initial phase of an event guide project?\nA. Selecting the colour palette\nB. Defining the problem accurately\nC. Writing the final program code\nD. Testing the prototype\n\n2. What is the primary purpose of defining 'success criteria' in this unit?\nA. To provide measurable standards for evaluation\nB. To set a fixed deadline for the project\nC. To limit the number of features included\nD. To determine the programming language used\n\n3. When adopting the Design Technologies pathway, what is the main objective of creating a 'User Persona'?\nA. To write efficient database queries\nB. To debug existing code errors\nC. To understand visitor needs and pain points\nD. To calculate system hardware requirements\n\n4. In the Digital Technologies pathway, why is it necessary to map out logic before coding?\nA. To change the visual interface design\nB. To ignore user feedback entirely\nC. To avoid hard-coding data elements individually\nD. To ensure the project stays within budget",
+                "visibleInstructions": "1. Which component is considered the most critical step in the initial phase of an event guide project?\nA. Selecting the colour palette\nB. Defining the problem accurately\nC. Writing the final program code\nD. Testing the prototype\n\n2. What is the primary purpose of defining 'success criteria' in this unit?\nA. To provide measurable standards for evaluation\nB. To set a fixed deadline for the project\nC. To limit the number of features included\nD. To determine the programming language used\n\n3. When adopting the Design Technologies pathway, what is the main objective of creating a 'User Persona'?\nA. To write efficient database queries\nB. To debug existing code errors\nC. To understand visitor needs and pain points\nD. To calculate system hardware requirements\n\n4. In the Digital Technologies pathway, why is it necessary to map out logic before coding?\nA. To change the visual interface design\nB. To ignore user feedback entirely\nC. To avoid hard-coding data elements individually\nD. To ensure the project stays within budget",
+                "questioning": "",
+                "scaffolding": "",
                 "eLearning": "",
-                "transition": "Swap and check the other pathway.",
-                "workbookMaterials": "Criteria checklist",
-                "teacherAnswerKey": "A sketch and a working list both address visitor needs."
+                "transition": "",
+                "workbookKind": "written",
+                "workbookSpec": {
+                  "type": "written",
+                  "prompt": "1. Which component is considered the most critical step in the initial phase of an event guide project?\nA. Selecting the colour palette\nB. Defining the problem accurately\nC. Writing the final program code\nD. Testing the prototype\n\n2. What is the primary purpose of defining 'success criteria' in this unit?\nA. To provide measurable standards for evaluation\nB. To set a fixed deadline for the project\nC. To limit the number of features included\nD. To determine the programming language used\n\n3. When adopting the Design Technologies pathway, what is the main objective of creating a 'User Persona'?\nA. To write efficient database queries\nB. To debug existing code errors\nC. To understand visitor needs and pain points\nD. To calculate system hardware requirements\n\n4. In the Digital Technologies pathway, why is it necessary to map out logic before coding?\nA. To change the visual interface design\nB. To ignore user feedback entirely\nC. To avoid hard-coding data elements individually\nD. To ensure the project stays within budget",
+                  "modelAnswer": "1. B\n2. A\n3. C\n4. C",
+                  "lines": 4,
+                  "numbered": true
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "1. B\n2. A\n3. C\n4. C"
+              },
+              {
+                "id": "lact-f2535f33",
+                "minutes": 4,
+                "timeLabel": "0:14–0:18",
+                "title": "Match the words",
+                "stage": "vocabulary",
+                "teacherDoes": "Students match each word to a definition in the workbook.",
+                "studentsDo": "Match each word to its definition. Write the letter from the bank.",
+                "visibleInstructions": "Match each word to its definition. Write the letter from the bank.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "table",
+                "workbookSpec": {
+                  "type": "table",
+                  "prompt": "Match each word to its definition. Write the letter from the bank.",
+                  "modelAnswer": "1. Client Brief — The statement of the problem and requirements for the project.\n2. Success Criteria — Measurable standards used to evaluate the final solution.\n3. User Persona — A fictional profile used to investigate visitor needs.\n4. Algorithm — A sequence of logical steps used to define system functionality.",
+                  "headers": [
+                    "Term",
+                    "Match"
+                  ],
+                  "rows": [
+                    [
+                      {
+                        "mode": "locked",
+                        "value": "Client Brief"
+                      },
+                      {
+                        "mode": "blank",
+                        "value": ""
+                      }
+                    ],
+                    [
+                      {
+                        "mode": "locked",
+                        "value": "Success Criteria"
+                      },
+                      {
+                        "mode": "blank",
+                        "value": ""
+                      }
+                    ],
+                    [
+                      {
+                        "mode": "locked",
+                        "value": "User Persona"
+                      },
+                      {
+                        "mode": "blank",
+                        "value": ""
+                      }
+                    ],
+                    [
+                      {
+                        "mode": "locked",
+                        "value": "Algorithm"
+                      },
+                      {
+                        "mode": "blank",
+                        "value": ""
+                      }
+                    ]
+                  ],
+                  "bank": [
+                    "The statement of the problem and requirements for the project.",
+                    "Measurable standards used to evaluate the final solution.",
+                    "A fictional profile used to investigate visitor needs.",
+                    "A sequence of logical steps used to define system functionality."
+                  ]
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "1. Client Brief — The statement of the problem and requirements for the project.\n2. Success Criteria — Measurable standards used to evaluate the final solution.\n3. User Persona — A fictional profile used to investigate visitor needs.\n4. Algorithm — A sequence of logical steps used to define system functionality."
+              },
+              {
+                "id": "lact-35dc0405",
+                "minutes": 4,
+                "timeLabel": "0:18–0:22",
+                "title": "Remember",
+                "stage": "vocabulary",
+                "teacherDoes": "Students complete the passage from the word bank.",
+                "studentsDo": "Fill each gap from the word bank.",
+                "visibleInstructions": "Fill each gap from the word bank.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "cloze",
+                "workbookSpec": {
+                  "type": "cloze",
+                  "prompt": "Fill each gap from the word bank.",
+                  "modelAnswer": "1. user experience\n2. logic",
+                  "text": "To create an effective event guide, we must balance {{1}} and functionality. The {{2}} of the system requires us to structure data logically rather than hard-coding items.",
+                  "wordBank": [
+                    "user experience",
+                    "logic"
+                  ]
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "1. user experience\n2. logic"
+              },
+              {
+                "id": "lact-8fd6f652",
+                "minutes": 5,
+                "timeLabel": "0:22–0:27",
+                "title": "Explain in a couple of sentences",
+                "stage": "guided-notes",
+                "teacherDoes": "Students finish Because, But, and So from the lesson.",
+                "studentsDo": "Why must all design sketches and code be checked against the three shared success criteria (Accessibility, Functionality, UX)?",
+                "visibleInstructions": "Why must all design sketches and code be checked against the three shared success criteria (Accessibility, Functionality, UX)?",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "stems",
+                "workbookSpec": {
+                  "type": "stems",
+                  "prompt": "Why must all design sketches and code be checked against the three shared success criteria (Accessibility, Functionality, UX)?",
+                  "modelAnswer": "Because: The criteria serve as the objective 'rules of the road' for the project.\nBut: It can be tempting to focus only on creative features or complex code.\nSo: Regular checks ensure the final solution effectively meets the user needs identified in the brief.",
+                  "stems": [
+                    "Because",
+                    "But",
+                    "So"
+                  ]
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "Because: The criteria serve as the objective 'rules of the road' for the project.\nBut: It can be tempting to focus only on creative features or complex code.\nSo: Regular checks ensure the final solution effectively meets the user needs identified in the brief."
+              },
+              {
+                "id": "lact-58a260e7",
+                "minutes": 5,
+                "timeLabel": "0:27–0:32",
+                "title": "Apply this",
+                "stage": "guided-notes",
+                "teacherDoes": "Students write what happens at each printed step.",
+                "studentsDo": "Outline the steps for initial planning in your chosen pathway.",
+                "visibleInstructions": "Outline the steps for initial planning in your chosen pathway.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "trace",
+                "workbookSpec": {
+                  "type": "trace",
+                  "prompt": "Outline the steps for initial planning in your chosen pathway.",
+                  "modelAnswer": "1. Identify the primary user needs or data requirements. — Students research and document either the visitor persona or the specific data inputs required for the system.\n2. Develop a visual or logical representation of the solution. — Students produce annotated sketches (Design) or pseudocode flowcharts (Digital).\n3. Evaluate plan against success criteria. — Students review their plan against the accessibility, functionality, and UX standards.",
+                  "steps": [
+                    "Identify the primary user needs or data requirements.",
+                    "Develop a visual or logical representation of the solution.",
+                    "Evaluate plan against success criteria."
+                  ]
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "1. Identify the primary user needs or data requirements. — Students research and document either the visitor persona or the specific data inputs required for the system.\n2. Develop a visual or logical representation of the solution. — Students produce annotated sketches (Design) or pseudocode flowcharts (Digital).\n3. Evaluate plan against success criteria. — Students review their plan against the accessibility, functionality, and UX standards."
+              },
+              {
+                "id": "lact-4b0492d4",
+                "minutes": 5,
+                "timeLabel": "0:32–0:37",
+                "title": "Analyse this",
+                "stage": "generative",
+                "teacherDoes": "Students circle the mistake and write the correction.",
+                "studentsDo": "Identify the error in this initial approach to an event schedule.",
+                "visibleInstructions": "Identify the error in this initial approach to an event schedule.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "mistake",
+                "workbookSpec": {
+                  "type": "mistake",
+                  "prompt": "Identify the error in this initial approach to an event schedule.",
+                  "modelAnswer": "Error: The approach uses hard-coding, which is inefficient, difficult to maintain, and does not allow for dynamic data updates.\nFix: Use an array or database structure to store event data (time, location, description) and write a loop to display items dynamically.",
+                  "sample": "Step 1: Hard-code every event session name into the main menu.\nStep 2: Add buttons for each session manually."
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "Error: The approach uses hard-coding, which is inefficient, difficult to maintain, and does not allow for dynamic data updates.\nFix: Use an array or database structure to store event data (time, location, description) and write a loop to display items dynamically."
+              },
+              {
+                "id": "lact-ece38af8",
+                "minutes": 4,
+                "timeLabel": "0:37–0:41",
+                "title": "Evaluate this",
+                "stage": "generative",
+                "teacherDoes": "Students write points for and against, then decide.",
+                "studentsDo": "Assess the importance of User Experience (UX) in the event guide design.",
+                "visibleInstructions": "Assess the importance of User Experience (UX) in the event guide design.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "balance",
+                "workbookSpec": {
+                  "type": "balance",
+                  "prompt": "Assess the importance of User Experience (UX) in the event guide design.",
+                  "modelAnswer": "For:\n- Intuitive navigation prevents user frustration and ensures accessibility.\nAgainst:\n- Focusing heavily on UX design might delay the implementation of backend functionality.\nDecision: UX is essential because even a technically perfect app will fail if users cannot access the information they need quickly.",
+                  "leftLabel": "For",
+                  "rightLabel": "Against",
+                  "lines": 3
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "For:\n- Intuitive navigation prevents user frustration and ensures accessibility.\nAgainst:\n- Focusing heavily on UX design might delay the implementation of backend functionality.\nDecision: UX is essential because even a technically perfect app will fail if users cannot access the information they need quickly."
+              },
+              {
+                "id": "lact-348219ba",
+                "minutes": 4,
+                "timeLabel": "0:41–0:45",
+                "title": "Justify a choice",
+                "stage": "generative",
+                "teacherDoes": "Students write a claim, the evidence, and the reasoning.",
+                "studentsDo": "Justify why Design and Digital pathways must both be grounded in the same client brief.",
+                "visibleInstructions": "Justify why Design and Digital pathways must both be grounded in the same client brief.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "cer",
+                "workbookSpec": {
+                  "type": "cer",
+                  "prompt": "Justify why Design and Digital pathways must both be grounded in the same client brief.",
+                  "modelAnswer": "Claim: Both pathways must address the same core requirements to produce a cohesive solution.\nEvidence: The brief provides the specific constraints and visitor needs that define what a successful guide looks like.\nReasoning: If design and development are disconnected from the same brief, the final interface and the functional system will not match, leading to an ineffective product."
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "Claim: Both pathways must address the same core requirements to produce a cohesive solution.\nEvidence: The brief provides the specific constraints and visitor needs that define what a successful guide looks like.\nReasoning: If design and development are disconnected from the same brief, the final interface and the functional system will not match, leading to an ineffective product."
+              },
+              {
+                "id": "lact-ebb69bc6",
+                "minutes": 5,
+                "timeLabel": "0:45–0:50",
+                "title": "Create something new",
+                "stage": "generative",
+                "teacherDoes": "Students plan a goal, the steps, and how they will check it.",
+                "studentsDo": "Create a planning document for your chosen pathway.",
+                "visibleInstructions": "Create a planning document for your chosen pathway.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "brief",
+                "workbookSpec": {
+                  "type": "brief",
+                  "prompt": "Create a planning document for your chosen pathway.",
+                  "modelAnswer": "Goal: Develop a foundational plan (sketch or algorithm) that satisfies the project brief.\nSteps: 1. Review the brief requirements. 2. Draft the user persona or data model. 3. Annotate the design or logic to show alignment with success criteria.\nCheck: Does my plan explicitly address accessibility, functionality, and UX?",
+                  "parts": [
+                    "Goal",
+                    "Steps",
+                    "How I will check"
+                  ]
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "Goal: Develop a foundational plan (sketch or algorithm) that satisfies the project brief.\nSteps: 1. Review the brief requirements. 2. Draft the user persona or data model. 3. Annotate the design or logic to show alignment with success criteria.\nCheck: Does my plan explicitly address accessibility, functionality, and UX?"
               }
             ]
           },
           "culminate": {
-            "smartFinish": "Write one sentence on what your pathway produced.",
-            "summarise": "Same brief, two products: a designed solution and a programmed solution.",
-            "nextSteps": "Next lesson both groups test their product against the shared criteria."
+            "smartFinish": "Finish the create task in your workbook.",
+            "summarise": "We have established the shared requirements for our event guide project by analysing the core problem. Students have now begun initial planning via user-centred design sketches or algorithmic system modelling.",
+            "nextSteps": "The next lesson involves developing tangible prototypes, where designers will wireframe interfaces and developers will begin implementing code structures."
           },
-          "resources": "Paper and laptops"
+          "resources": "",
+          "lastGenerated": "2026-12-01T22:34:13.436Z",
+          "generatedWith": "gemini-3.1-flash-lite",
+          "enrichedWith": "gemini-3.1-flash-lite"
+        },
+        {
+          "id": "lesson-c6a33dd2",
+          "lessonNumber": 2,
+          "durationMinutes": 60,
+          "title": "Iterating Solutions and Defining User Experience",
+          "enhancePath": "knowledge-building",
+          "learningGoal": "Refine event guide approaches by developing pathway-specific success criteria",
+          "lessonContent": "## Lesson 2: Iterating Solutions and Defining User Experience\n\n**Learning Objective:**\nBy the end of this lesson, you will refine your initial approach to the event guide brief by developing specific design criteria or programmatic logic. You will document your progress in your workbook, ensuring that your work aligns with the shared success criteria established in Lesson 1.\n\n**Curriculum Alignment:**\n*   **Design Technologies (AC9TDE10P01):** Critically analyse factors, including social, ethical and sustainability considerations, to investigate the design brief.\n*   **Digital Technologies (AC9TDI10P01):** Define and decompose complex problems to design, implement, and modify digital solutions.\n\n## The Theory: From Brief to Criteria\n\nWhen we solve a problem in a digital context, \"success\" looks different depending on your pathway, but the goal remains the same: meeting the needs of the user. \n\nIn Lesson 1, we established the core requirements of our event guide. Today, we move from the abstract \"what we need to do\" to \"how we will measure our success.\" \n\nFor **Design Technologies students**, success criteria focus on the *User Experience (UX)*. This involves considering how a visitor interacts with the interface, the clarity of the navigation, and the aesthetic appeal of the layout. You are designing a journey. Your criteria must include specific constraints, such as accessibility standards (e.g., readability, contrast) and visitor flow.\n\nFor **Digital Technologies students**, success criteria focus on *Functional Requirements*. This involves the logic of the code, the reliability of data input, and the efficiency of the algorithm. You are building a system. Your criteria must include technical constraints, such as data handling, interactivity, and the ability to update the schedule dynamically.\n\nEven though your practical work differs, both groups must ask: *Does this solution actually solve the visitor’s problem of navigating the event efficiently?*\n\n## Practical Work: Pathway Activities\n\nComplete the following tasks in your workbook.\n\n**Design Pathway: Mapping the User Experience**\n1.  **Investigate Needs:** Create a user persona in your workbook—a profile of a typical event attendee. What are their pain points when navigating an event? \n2.  **Sketching:** Begin your initial wireframes. Use sketches to map the flow of the event guide. Where is the \"Schedule\" button? How does a user return to the home screen? \n3.  **Refine Criteria:** Update your criteria list from Lesson 1. Add specific design constraints (e.g., \"The event map must be accessible within two clicks\").\n\n**Digital Pathway: Algorithmic Logic**\n1.  **Define the Problem:** Decompose the event schedule into smaller logical parts. What data does the system need to store? (e.g., Session Name, Time, Location).\n2.  **Draft the Algorithm:** Write a pseudocode or flowchart in your workbook that describes how the guide retrieves and displays information. \n3.  **Implementation:** Begin coding your first interactive list. Focus on a simple structure that allows a user to click a session name to view more details. Test this interaction against your criteria for \"usability.\"\n\n## Practical Example: The \"Navigational Loop\"\n\nConsider the event guide's \"Home\" screen. \n*   **Design Students:** Your task is to draw how the home screen looks. Does it place the most important information (the current session) at the top? Your sketch should show where the eye moves first.\n*   **Digital Students:** Your task is to write the code that ensures the \"Back\" button returns the user to the home screen every time. Your pseudocode might look like: `IF 'Back' button clicked THEN load(Home_Screen)`.\n\nBoth of these tasks represent the same goal: ensuring the user doesn't get \"lost\" in the interface.\n\n## Summary\nIn today's lesson, you have moved from theory to practice. Design students have started wireframing the interface, focusing on human-centred design principles. Digital students have started the foundational coding logic, focusing on system functionality. Ensure all sketches, pseudocode, and updated success criteria are clearly documented in your workbook, as these will form the basis of your assessment portfolio.",
+          "generatorVersion": "v2",
+          "orientate": {
+            "smartStart": "State one primary difference between User Experience (UX) and Functional Requirements.",
+            "learningGoalDisplay": "I can create success criteria that address both User Experience and Functional Requirements."
+          },
+          "enhance": {
+            "activities": [
+              {
+                "id": "lact-30dccd98",
+                "minutes": 4,
+                "timeLabel": "0:10–0:14",
+                "title": "Check the lesson",
+                "stage": "vocabulary",
+                "teacherDoes": "Students answer from the lesson they just read. Take the answers up before the next task.",
+                "studentsDo": "1. What is the primary focus of success criteria for Design Technologies students?\nA. Code efficiency\nB. User Experience (UX)\nC. Data storage reliability\nD. Algorithmic logic\n\n2. When decomposing a problem in Digital Technologies, what should a student identify first?\nA. The colour palette\nB. The required data parts\nC. The aesthetic font\nD. The user persona",
+                "visibleInstructions": "1. What is the primary focus of success criteria for Design Technologies students?\nA. Code efficiency\nB. User Experience (UX)\nC. Data storage reliability\nD. Algorithmic logic\n\n2. When decomposing a problem in Digital Technologies, what should a student identify first?\nA. The colour palette\nB. The required data parts\nC. The aesthetic font\nD. The user persona",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "written",
+                "workbookSpec": {
+                  "type": "written",
+                  "prompt": "1. What is the primary focus of success criteria for Design Technologies students?\nA. Code efficiency\nB. User Experience (UX)\nC. Data storage reliability\nD. Algorithmic logic\n\n2. When decomposing a problem in Digital Technologies, what should a student identify first?\nA. The colour palette\nB. The required data parts\nC. The aesthetic font\nD. The user persona",
+                  "modelAnswer": "1. B\n2. B",
+                  "lines": 2,
+                  "numbered": true
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "1. B\n2. B"
+              },
+              {
+                "id": "lact-f722ddaf",
+                "minutes": 4,
+                "timeLabel": "0:14–0:18",
+                "title": "Match the words",
+                "stage": "vocabulary",
+                "teacherDoes": "Students match each word to a definition in the workbook.",
+                "studentsDo": "Match each word to its definition. Write the letter from the bank.",
+                "visibleInstructions": "Match each word to its definition. Write the letter from the bank.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "table",
+                "workbookSpec": {
+                  "type": "table",
+                  "prompt": "Match each word to its definition. Write the letter from the bank.",
+                  "modelAnswer": "1. User Experience — The interaction and journey a visitor has with a digital interface.\n2. Functional Requirements — The technical constraints and logic necessary for the system to operate.\n3. Decomposition — Breaking a complex problem into smaller, manageable logical parts.\n4. Wireframes — Sketches used to map the flow and layout of the digital guide.",
+                  "headers": [
+                    "Term",
+                    "Match"
+                  ],
+                  "rows": [
+                    [
+                      {
+                        "mode": "locked",
+                        "value": "User Experience"
+                      },
+                      {
+                        "mode": "blank",
+                        "value": ""
+                      }
+                    ],
+                    [
+                      {
+                        "mode": "locked",
+                        "value": "Functional Requirements"
+                      },
+                      {
+                        "mode": "blank",
+                        "value": ""
+                      }
+                    ],
+                    [
+                      {
+                        "mode": "locked",
+                        "value": "Decomposition"
+                      },
+                      {
+                        "mode": "blank",
+                        "value": ""
+                      }
+                    ],
+                    [
+                      {
+                        "mode": "locked",
+                        "value": "Wireframes"
+                      },
+                      {
+                        "mode": "blank",
+                        "value": ""
+                      }
+                    ]
+                  ],
+                  "bank": [
+                    "The interaction and journey a visitor has with a digital interface.",
+                    "The technical constraints and logic necessary for the system to operate.",
+                    "Breaking a complex problem into smaller, manageable logical parts.",
+                    "Sketches used to map the flow and layout of the digital guide."
+                  ]
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "1. User Experience — The interaction and journey a visitor has with a digital interface.\n2. Functional Requirements — The technical constraints and logic necessary for the system to operate.\n3. Decomposition — Breaking a complex problem into smaller, manageable logical parts.\n4. Wireframes — Sketches used to map the flow and layout of the digital guide."
+              },
+              {
+                "id": "lact-f15cc204",
+                "minutes": 4,
+                "timeLabel": "0:18–0:22",
+                "title": "Remember",
+                "stage": "vocabulary",
+                "teacherDoes": "Students complete the passage from the word bank.",
+                "studentsDo": "Fill each gap from the word bank.",
+                "visibleInstructions": "Fill each gap from the word bank.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "cloze",
+                "workbookSpec": {
+                  "type": "cloze",
+                  "prompt": "Fill each gap from the word bank.",
+                  "modelAnswer": "1. user journey\n2. algorithmic logic",
+                  "text": "When developing the event guide, Design students prioritise {{1}} to ensure visitors navigate efficiently, while Digital students focus on {{2}} to ensure the information processes correctly.",
+                  "wordBank": [
+                    "user journey",
+                    "algorithmic logic"
+                  ]
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "1. user journey\n2. algorithmic logic"
+              },
+              {
+                "id": "lact-976adf21",
+                "minutes": 5,
+                "timeLabel": "0:22–0:27",
+                "title": "Explain in a couple of sentences",
+                "stage": "guided-notes",
+                "teacherDoes": "Students finish Because, But, and So from the lesson.",
+                "studentsDo": "Why must both Design and Digital students document their progress in their workbooks?",
+                "visibleInstructions": "Why must both Design and Digital students document their progress in their workbooks?",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "stems",
+                "workbookSpec": {
+                  "type": "stems",
+                  "prompt": "Why must both Design and Digital students document their progress in their workbooks?",
+                  "modelAnswer": "Because: Documentation acts as evidence of the iterative design process required for assessment portfolios.\nBut: It is not just about keeping records; it is about refining thinking through drafting and planning.\nSo: Students can ensure their final solution aligns with the established success criteria from Lesson 1.",
+                  "stems": [
+                    "Because",
+                    "But",
+                    "So"
+                  ]
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "Because: Documentation acts as evidence of the iterative design process required for assessment portfolios.\nBut: It is not just about keeping records; it is about refining thinking through drafting and planning.\nSo: Students can ensure their final solution aligns with the established success criteria from Lesson 1."
+              },
+              {
+                "id": "lact-7c4a112d",
+                "minutes": 5,
+                "timeLabel": "0:27–0:32",
+                "title": "Apply this",
+                "stage": "guided-notes",
+                "teacherDoes": "Students write what happens at each printed step.",
+                "studentsDo": "Refining the Event Guide process",
+                "visibleInstructions": "Refining the Event Guide process",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "trace",
+                "workbookSpec": {
+                  "type": "trace",
+                  "prompt": "Refining the Event Guide process",
+                  "modelAnswer": "1. Identify a specific user constraint for the event guide. — Teacher checks for specific, measurable constraints (e.g., 'must be readable in sunlight').\n2. Draft an initial algorithm or user flow sketch. — Teacher confirms alignment with the defined success criteria.\n3. Review the interaction against the navigational goal. — Teacher verifies the solution addresses the visitor's efficiency problem.",
+                  "steps": [
+                    "Identify a specific user constraint for the event guide.",
+                    "Draft an initial algorithm or user flow sketch.",
+                    "Review the interaction against the navigational goal."
+                  ]
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "1. Identify a specific user constraint for the event guide. — Teacher checks for specific, measurable constraints (e.g., 'must be readable in sunlight').\n2. Draft an initial algorithm or user flow sketch. — Teacher confirms alignment with the defined success criteria.\n3. Review the interaction against the navigational goal. — Teacher verifies the solution addresses the visitor's efficiency problem."
+              },
+              {
+                "id": "lact-953676bf",
+                "minutes": 5,
+                "timeLabel": "0:32–0:37",
+                "title": "Analyse this",
+                "stage": "generative",
+                "teacherDoes": "Students circle the mistake and write the correction.",
+                "studentsDo": "Identify the error in this Digital Technologies pseudocode segment intended to return a user to the home screen.",
+                "visibleInstructions": "Identify the error in this Digital Technologies pseudocode segment intended to return a user to the home screen.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "mistake",
+                "workbookSpec": {
+                  "type": "mistake",
+                  "prompt": "Identify the error in this Digital Technologies pseudocode segment intended to return a user to the home screen.",
+                  "modelAnswer": "Error: The logic lacks a specific destination or screen name, making the instruction ambiguous.\nFix: IF 'Back' button clicked THEN load(Home_Screen)",
+                  "sample": "WHEN button clicked:\n  IF click = true THEN go to page"
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "Error: The logic lacks a specific destination or screen name, making the instruction ambiguous.\nFix: IF 'Back' button clicked THEN load(Home_Screen)"
+              },
+              {
+                "id": "lact-55f5d2b3",
+                "minutes": 4,
+                "timeLabel": "0:37–0:41",
+                "title": "Evaluate this",
+                "stage": "generative",
+                "teacherDoes": "Students write points for and against, then decide.",
+                "studentsDo": "Is it more effective to prioritise User Experience (UX) over technical function during the design phase?",
+                "visibleInstructions": "Is it more effective to prioritise User Experience (UX) over technical function during the design phase?",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "balance",
+                "workbookSpec": {
+                  "type": "balance",
+                  "prompt": "Is it more effective to prioritise User Experience (UX) over technical function during the design phase?",
+                  "modelAnswer": "For:\n- Prioritising UX ensures the product is usable and meets the primary user need first.\nAgainst:\n- Prioritising technical function ensures the system actually works, preventing a broken product.\nDecision: A balanced approach is best; UX without function is unbuilt, but function without UX is unusable.",
+                  "leftLabel": "For",
+                  "rightLabel": "Against",
+                  "lines": 3
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "For:\n- Prioritising UX ensures the product is usable and meets the primary user need first.\nAgainst:\n- Prioritising technical function ensures the system actually works, preventing a broken product.\nDecision: A balanced approach is best; UX without function is unbuilt, but function without UX is unusable."
+              },
+              {
+                "id": "lact-64b20733",
+                "minutes": 4,
+                "timeLabel": "0:41–0:45",
+                "title": "Justify a choice",
+                "stage": "generative",
+                "teacherDoes": "Students write a claim, the evidence, and the reasoning.",
+                "studentsDo": "Justify why establishing success criteria before coding or sketching is essential.",
+                "visibleInstructions": "Justify why establishing success criteria before coding or sketching is essential.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "cer",
+                "workbookSpec": {
+                  "type": "cer",
+                  "prompt": "Justify why establishing success criteria before coding or sketching is essential.",
+                  "modelAnswer": "Claim: Defining criteria early prevents feature creep and keeps the design focused.\nEvidence: Without criteria, designers may add unnecessary elements that confuse the navigation.\nReasoning: Criteria provide a measurable standard that both Design and Digital students use to validate their solutions against the brief."
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "Claim: Defining criteria early prevents feature creep and keeps the design focused.\nEvidence: Without criteria, designers may add unnecessary elements that confuse the navigation.\nReasoning: Criteria provide a measurable standard that both Design and Digital students use to validate their solutions against the brief."
+              },
+              {
+                "id": "lact-a269775c",
+                "minutes": 5,
+                "timeLabel": "0:45–0:50",
+                "title": "Create something new",
+                "stage": "generative",
+                "teacherDoes": "Students plan a goal, the steps, and how they will check it.",
+                "studentsDo": "Create a plan for your next development phase.",
+                "visibleInstructions": "Create a plan for your next development phase.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "brief",
+                "workbookSpec": {
+                  "type": "brief",
+                  "prompt": "Create a plan for your next development phase.",
+                  "modelAnswer": "Goal: Outline the next three tasks for your chosen pathway.\nSteps: 1. Identify one specific constraint. 2. Draft the logic/layout. 3. Test against user flow.\nCheck: Does the plan directly address a constraint from the success criteria?",
+                  "parts": [
+                    "Goal",
+                    "Steps",
+                    "How I will check"
+                  ]
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "Goal: Outline the next three tasks for your chosen pathway.\nSteps: 1. Identify one specific constraint. 2. Draft the logic/layout. 3. Test against user flow.\nCheck: Does the plan directly address a constraint from the success criteria?"
+              }
+            ]
+          },
+          "culminate": {
+            "smartFinish": "Finish the create task in your workbook.",
+            "summarise": "Design pathways focus on human-centred interaction and aesthetic layout, while Digital pathways focus on algorithmic efficiency and data handling. Both approaches ensure the event guide successfully meets the user's navigational needs.",
+            "nextSteps": "The next lesson will focus on prototyping interface designs and debugging initial digital code structures."
+          },
+          "resources": "",
+          "lastGenerated": "2026-12-01T22:34:13.436Z",
+          "generatedWith": "gemini-3.1-flash-lite",
+          "enrichedWith": "gemini-3.1-flash-lite"
+        },
+        {
+          "id": "lesson-2f4a804d",
+          "lessonNumber": 3,
+          "durationMinutes": 60,
+          "title": "Evaluating Solutions and Finalising Planning",
+          "enhancePath": "knowledge-building",
+          "learningGoal": "Justify design or digital decisions by evaluating plans against shared success criteria",
+          "lessonContent": "## Lesson 3: Evaluating Solutions and Finalising Planning\n\n### Learning Objective\nBy the end of this lesson, you will be able to justify your design or digital decisions by evaluating your initial plans against the shared success criteria, ensuring both the user experience and the technical functionality meet the project requirements.\n\n### Key Concepts\n\n#### Defining Success in a Shared Problem\nIn this unit, we are working towards a single goal: an effective event guide. However, success looks different depending on your pathway. In Lesson 1 and 2, we established that a successful event guide must be usable, accessible, and informative. Today, we focus on *validation*. \n\nValidation is the process of checking if your proposed solution actually solves the problem defined in the brief. For both Design and Digital Technologies students, this involves comparing your current work (sketches or code) against the shared success criteria. If your criteria stated that the guide must be \"intuitive for a first-time visitor,\" your evaluation must prove how your specific design choice or algorithm achieves this.\n\n#### Design Technologies: UX and User Flow\nFor Design students, this lesson focuses on refining the user experience (UX). You are responsible for the logic of how a user navigates the event. We are looking for \"user flow\"—the path a visitor takes from opening the guide to finding the event they need. Your evaluation should critique your sketches: Does the layout reduce cognitive load? Is the information architecture clear?\n\n#### Digital Technologies: Algorithmic Efficiency\nFor Digital students, this lesson focuses on the efficiency of your code. An algorithm that works is good, but an efficient algorithm is better. We are testing the logic behind your interactive schedule. Can the user sort or filter events easily? Your evaluation should critique your program: Is the code structured logically? Does it handle data input (like user selection) correctly?\n\n### Practical Example\n\n**The Scenario:** Our shared brief requires the event guide to feature a \"Live Schedule\" that updates when a user selects a time block.\n\n*   **Design Pathway Example:** You have sketched a wireframe where the schedule is a scrolling list. Your evaluation against the success criteria shows that while the list is easy to read, it does not allow for quick searching. You must now refine your design to include a \"filter by category\" button to better meet the \"ease of navigation\" criterion.\n*   **Digital Pathway Example:** You have written an algorithm to display a list of events. When you test this code, you notice that the search function takes too long to respond. You must now optimize your code (perhaps by using a more efficient sorting algorithm or data structure) to ensure the program meets the \"responsive performance\" criterion.\n\n### Summary\nToday, we shift from planning to refining. You must review your work against the shared criteria established earlier in the week.\n\n*   **Design Technologies students (AC9TDE10P01):** You are investigating how your user experience design meets the needs of visitors. Ensure your sketches reflect critical feedback and clearly defined layout solutions.\n*   **Digital Technologies students (AC9TDI10P01):** You are evaluating your interactive schedule program. Ensure your algorithms are efficient and that the program performs as expected when users interact with it.\n\nRecord your evaluation findings in your workbook before the end of the lesson.",
+          "generatorVersion": "v2",
+          "orientate": {
+            "smartStart": "What is the process of checking if your proposed solution actually solves the problem defined in the brief?",
+            "learningGoalDisplay": "I can evaluate my work against success criteria and refine my design or code."
+          },
+          "enhance": {
+            "activities": [
+              {
+                "id": "lact-8d48d478",
+                "minutes": 4,
+                "timeLabel": "0:10–0:14",
+                "title": "Check the lesson",
+                "stage": "vocabulary",
+                "teacherDoes": "Students answer from the lesson they just read. Take the answers up before the next task.",
+                "studentsDo": "1. What is the primary focus of the evaluation phase for both Design and Digital Technologies students?\nA. Creating new content without criteria\nB. Validating the solution against success criteria\nC. Ignoring feedback to save time\nD. Changing the project brief entirely\n\n2. Which aspect of the project does a Design Technologies student focus on when evaluating user flow?\nA. Optimising sorting algorithms\nB. Reducing cognitive load for visitors\nC. Debugging server-side errors\nD. Increasing file size for high resolution\n\n3. What is the primary goal of algorithmic efficiency in the Digital Technologies pathway?\nA. To ensure the program is responsive and handles data input correctly\nB. To make the code look as complex as possible\nC. To eliminate the need for a user interface\nD. To replace all user interaction with automation\n\n4. In the scenario provided, why would a Design student add a 'filter by category' button?\nA. To satisfy personal design preferences\nB. To increase the complexity of the wireframe\nC. To improve navigation and meet ease of use criteria\nD. To remove the need for a scrolling list",
+                "visibleInstructions": "1. What is the primary focus of the evaluation phase for both Design and Digital Technologies students?\nA. Creating new content without criteria\nB. Validating the solution against success criteria\nC. Ignoring feedback to save time\nD. Changing the project brief entirely\n\n2. Which aspect of the project does a Design Technologies student focus on when evaluating user flow?\nA. Optimising sorting algorithms\nB. Reducing cognitive load for visitors\nC. Debugging server-side errors\nD. Increasing file size for high resolution\n\n3. What is the primary goal of algorithmic efficiency in the Digital Technologies pathway?\nA. To ensure the program is responsive and handles data input correctly\nB. To make the code look as complex as possible\nC. To eliminate the need for a user interface\nD. To replace all user interaction with automation\n\n4. In the scenario provided, why would a Design student add a 'filter by category' button?\nA. To satisfy personal design preferences\nB. To increase the complexity of the wireframe\nC. To improve navigation and meet ease of use criteria\nD. To remove the need for a scrolling list",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "written",
+                "workbookSpec": {
+                  "type": "written",
+                  "prompt": "1. What is the primary focus of the evaluation phase for both Design and Digital Technologies students?\nA. Creating new content without criteria\nB. Validating the solution against success criteria\nC. Ignoring feedback to save time\nD. Changing the project brief entirely\n\n2. Which aspect of the project does a Design Technologies student focus on when evaluating user flow?\nA. Optimising sorting algorithms\nB. Reducing cognitive load for visitors\nC. Debugging server-side errors\nD. Increasing file size for high resolution\n\n3. What is the primary goal of algorithmic efficiency in the Digital Technologies pathway?\nA. To ensure the program is responsive and handles data input correctly\nB. To make the code look as complex as possible\nC. To eliminate the need for a user interface\nD. To replace all user interaction with automation\n\n4. In the scenario provided, why would a Design student add a 'filter by category' button?\nA. To satisfy personal design preferences\nB. To increase the complexity of the wireframe\nC. To improve navigation and meet ease of use criteria\nD. To remove the need for a scrolling list",
+                  "modelAnswer": "1. B\n2. B\n3. A\n4. C",
+                  "lines": 4,
+                  "numbered": true
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "1. B\n2. B\n3. A\n4. C"
+              },
+              {
+                "id": "lact-8d7eae3e",
+                "minutes": 4,
+                "timeLabel": "0:14–0:18",
+                "title": "Match the words",
+                "stage": "vocabulary",
+                "teacherDoes": "Students match each word to a definition in the workbook.",
+                "studentsDo": "Match each word to its definition. Write the letter from the bank.",
+                "visibleInstructions": "Match each word to its definition. Write the letter from the bank.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "table",
+                "workbookSpec": {
+                  "type": "table",
+                  "prompt": "Match each word to its definition. Write the letter from the bank.",
+                  "modelAnswer": "1. Validation — The process of checking if a solution actually solves the defined problem.\n2. User Flow — The path a visitor takes from opening the guide to finding the event.\n3. Cognitive Load — The amount of mental effort required to navigate the guide.\n4. Efficiency — Ensuring an algorithm performs tasks without unnecessary processing time.",
+                  "headers": [
+                    "Term",
+                    "Match"
+                  ],
+                  "rows": [
+                    [
+                      {
+                        "mode": "locked",
+                        "value": "Validation"
+                      },
+                      {
+                        "mode": "blank",
+                        "value": ""
+                      }
+                    ],
+                    [
+                      {
+                        "mode": "locked",
+                        "value": "User Flow"
+                      },
+                      {
+                        "mode": "blank",
+                        "value": ""
+                      }
+                    ],
+                    [
+                      {
+                        "mode": "locked",
+                        "value": "Cognitive Load"
+                      },
+                      {
+                        "mode": "blank",
+                        "value": ""
+                      }
+                    ],
+                    [
+                      {
+                        "mode": "locked",
+                        "value": "Efficiency"
+                      },
+                      {
+                        "mode": "blank",
+                        "value": ""
+                      }
+                    ]
+                  ],
+                  "bank": [
+                    "The process of checking if a solution actually solves the defined problem.",
+                    "The path a visitor takes from opening the guide to finding the event.",
+                    "The amount of mental effort required to navigate the guide.",
+                    "Ensuring an algorithm performs tasks without unnecessary processing time."
+                  ]
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "1. Validation — The process of checking if a solution actually solves the defined problem.\n2. User Flow — The path a visitor takes from opening the guide to finding the event.\n3. Cognitive Load — The amount of mental effort required to navigate the guide.\n4. Efficiency — Ensuring an algorithm performs tasks without unnecessary processing time."
+              },
+              {
+                "id": "lact-aed0dd13",
+                "minutes": 4,
+                "timeLabel": "0:18–0:22",
+                "title": "Remember",
+                "stage": "vocabulary",
+                "teacherDoes": "Students complete the passage from the word bank.",
+                "studentsDo": "Fill each gap from the word bank.",
+                "visibleInstructions": "Fill each gap from the word bank.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "cloze",
+                "workbookSpec": {
+                  "type": "cloze",
+                  "prompt": "Fill each gap from the word bank.",
+                  "modelAnswer": "1. user experience\n2. algorithmic efficiency",
+                  "text": "For Design Technologies students, the objective is to improve the {{1}} to ensure the information architecture is clear. Meanwhile, Digital Technologies students must critique their code to ensure {{2}} to meet responsiveness requirements.",
+                  "wordBank": [
+                    "user experience",
+                    "algorithmic efficiency"
+                  ]
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "1. user experience\n2. algorithmic efficiency"
+              },
+              {
+                "id": "lact-58df0e58",
+                "minutes": 5,
+                "timeLabel": "0:22–0:27",
+                "title": "Explain in a couple of sentences",
+                "stage": "guided-notes",
+                "teacherDoes": "Students finish Because, But, and So from the lesson.",
+                "studentsDo": "Explain why it is necessary to re-evaluate your work against success criteria even if the design 'looks good'.",
+                "visibleInstructions": "Explain why it is necessary to re-evaluate your work against success criteria even if the design 'looks good'.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "stems",
+                "workbookSpec": {
+                  "type": "stems",
+                  "prompt": "Explain why it is necessary to re-evaluate your work against success criteria even if the design 'looks good'.",
+                  "modelAnswer": "Because: Because an aesthetically pleasing design might still fail to meet the functional requirements or usability standards defined in the brief.\nBut: But relying only on intuition often leads to overlooking navigation errors or performance bottlenecks.\nSo: So, systematic validation is required to prove that the final product successfully solves the user's problem.",
+                  "stems": [
+                    "Because",
+                    "But",
+                    "So"
+                  ]
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "Because: Because an aesthetically pleasing design might still fail to meet the functional requirements or usability standards defined in the brief.\nBut: But relying only on intuition often leads to overlooking navigation errors or performance bottlenecks.\nSo: So, systematic validation is required to prove that the final product successfully solves the user's problem."
+              },
+              {
+                "id": "lact-1d3ea0a4",
+                "minutes": 5,
+                "timeLabel": "0:27–0:32",
+                "title": "Apply this",
+                "stage": "guided-notes",
+                "teacherDoes": "Students write what happens at each printed step.",
+                "studentsDo": "Outline the steps to refine your event guide based on today's evaluation findings.",
+                "visibleInstructions": "Outline the steps to refine your event guide based on today's evaluation findings.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "trace",
+                "workbookSpec": {
+                  "type": "trace",
+                  "prompt": "Outline the steps to refine your event guide based on today's evaluation findings.",
+                  "modelAnswer": "1. Identify a specific criterion from your initial plan. — Student selects one criteria (e.g., 'intuitive navigation').\n2. Compare your current design or code against this criterion. — Student identifies a gap (e.g., 'search function is slow' or 'layout is cluttered').\n3. Propose a specific refinement to resolve the gap. — Student suggests a solution (e.g., 'adding a search filter' or 'reducing menu items').",
+                  "steps": [
+                    "Identify a specific criterion from your initial plan.",
+                    "Compare your current design or code against this criterion.",
+                    "Propose a specific refinement to resolve the gap."
+                  ]
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "1. Identify a specific criterion from your initial plan. — Student selects one criteria (e.g., 'intuitive navigation').\n2. Compare your current design or code against this criterion. — Student identifies a gap (e.g., 'search function is slow' or 'layout is cluttered').\n3. Propose a specific refinement to resolve the gap. — Student suggests a solution (e.g., 'adding a search filter' or 'reducing menu items')."
+              },
+              {
+                "id": "lact-aa4f8769",
+                "minutes": 5,
+                "timeLabel": "0:32–0:37",
+                "title": "Analyse this",
+                "stage": "generative",
+                "teacherDoes": "Students circle the mistake and write the correction.",
+                "studentsDo": "Analyse the following 'faulty' evaluation entry and suggest a correction.",
+                "visibleInstructions": "Analyse the following 'faulty' evaluation entry and suggest a correction.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "mistake",
+                "workbookSpec": {
+                  "type": "mistake",
+                  "prompt": "Analyse the following 'faulty' evaluation entry and suggest a correction.",
+                  "modelAnswer": "Error: The evaluation is subjective, focuses on personal preference rather than user needs, and does not refer back to specific success criteria.\nFix: My guide meets the success criterion of 'easy navigation' because the user flow only requires three clicks to reach event details. Testing shows this reduces user cognitive load compared to the previous draft.",
+                  "sample": "My guide works well because I like the colors.\nIt is easy enough for me to use."
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "Error: The evaluation is subjective, focuses on personal preference rather than user needs, and does not refer back to specific success criteria.\nFix: My guide meets the success criterion of 'easy navigation' because the user flow only requires three clicks to reach event details. Testing shows this reduces user cognitive load compared to the previous draft."
+              },
+              {
+                "id": "lact-0c715c5e",
+                "minutes": 4,
+                "timeLabel": "0:37–0:41",
+                "title": "Evaluate this",
+                "stage": "generative",
+                "teacherDoes": "Students write points for and against, then decide.",
+                "studentsDo": "Critique your current event guide project.",
+                "visibleInstructions": "Critique your current event guide project.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "balance",
+                "workbookSpec": {
+                  "type": "balance",
+                  "prompt": "Critique your current event guide project.",
+                  "modelAnswer": "For:\n- I have identified clear alignment between my specific design feature and a success criterion.\nAgainst:\n- I may have overlooked the technical efficiency of my algorithm while focusing on the visual layout.\nDecision: I need to balance visual clarity with performance optimization to fully meet the project requirements.",
+                  "leftLabel": "For",
+                  "rightLabel": "Against",
+                  "lines": 3
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "For:\n- I have identified clear alignment between my specific design feature and a success criterion.\nAgainst:\n- I may have overlooked the technical efficiency of my algorithm while focusing on the visual layout.\nDecision: I need to balance visual clarity with performance optimization to fully meet the project requirements."
+              },
+              {
+                "id": "lact-4baa00c8",
+                "minutes": 4,
+                "timeLabel": "0:41–0:45",
+                "title": "Justify a choice",
+                "stage": "generative",
+                "teacherDoes": "Students write a claim, the evidence, and the reasoning.",
+                "studentsDo": "Justify why your chosen feature is the most important part of the event guide.",
+                "visibleInstructions": "Justify why your chosen feature is the most important part of the event guide.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "cer",
+                "workbookSpec": {
+                  "type": "cer",
+                  "prompt": "Justify why your chosen feature is the most important part of the event guide.",
+                  "modelAnswer": "Claim: The search filter is the most critical feature of the event guide.\nEvidence: User feedback indicated that finding specific event times was the primary frustration during testing.\nReasoning: By implementing an efficient search filter, the design directly addresses the user need for accessibility and informs the user quickly, satisfying the 'informative' success criterion."
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "Claim: The search filter is the most critical feature of the event guide.\nEvidence: User feedback indicated that finding specific event times was the primary frustration during testing.\nReasoning: By implementing an efficient search filter, the design directly addresses the user need for accessibility and informs the user quickly, satisfying the 'informative' success criterion."
+              },
+              {
+                "id": "lact-b37bfd49",
+                "minutes": 5,
+                "timeLabel": "0:45–0:50",
+                "title": "Create something new",
+                "stage": "generative",
+                "teacherDoes": "Students plan a goal, the steps, and how they will check it.",
+                "studentsDo": "Draft an action plan for finalising your project.",
+                "visibleInstructions": "Draft an action plan for finalising your project.",
+                "questioning": "",
+                "scaffolding": "",
+                "eLearning": "",
+                "transition": "",
+                "workbookKind": "brief",
+                "workbookSpec": {
+                  "type": "brief",
+                  "prompt": "Draft an action plan for finalising your project.",
+                  "modelAnswer": "Goal: Prepare the final event guide solution for submission.\nSteps: 1. Review all feedback against criteria. 2. Implement final refinements. 3. Perform a final test run.\nCheck: Does the final solution meet all mandatory criteria defined in Lesson 1?",
+                  "parts": [
+                    "Goal",
+                    "Steps",
+                    "How I will check"
+                  ]
+                },
+                "workbookMaterials": "",
+                "teacherAnswerKey": "Goal: Prepare the final event guide solution for submission.\nSteps: 1. Review all feedback against criteria. 2. Implement final refinements. 3. Perform a final test run.\nCheck: Does the final solution meet all mandatory criteria defined in Lesson 1?"
+              }
+            ]
+          },
+          "culminate": {
+            "smartFinish": "Finish the create task in your workbook.",
+            "summarise": "We focus on validation by comparing current sketches or code against established success criteria. This shift from planning to refining ensures that the final event guide meets user needs and technical requirements.",
+            "nextSteps": "We will move into the implementation and final presentation phase of the event guide project."
+          },
+          "resources": "",
+          "lastGenerated": "2026-12-01T22:34:13.436Z",
+          "generatedWith": "gemini-3.1-flash-lite",
+          "enrichedWith": "gemini-3.1-flash-lite"
         }
       ]
     }
